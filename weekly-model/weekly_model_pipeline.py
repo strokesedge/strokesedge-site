@@ -2297,6 +2297,7 @@ SITE_LINKS = {
     "analysis": "https://strokesedge.com/analysis.html",
     "methodology": "https://strokesedge.com/methodology.html",
     "gumroad": "https://strokesedge.gumroad.com/l/buehoc",
+    "weekly_pass": "https://buy.stripe.com/eVqfZg5No9lr5eU1R64Rq02",  # Stripe Weekly Pass, replaced Gumroad 2026-11
     "bmac": "https://buymeacoffee.com/strokesedge/membership",
 }
 
@@ -3567,7 +3568,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     close = ["---",
              f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
              f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  Methodology: {SITE_LINKS['methodology']}",
-             f"Weekly model workbook: {SITE_LINKS['gumroad']} ($7)",
+             f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)",
              MEMBERSHIP_LINE, "",
              "Not financial advice. Gamble responsibly."]
 
@@ -3695,7 +3696,7 @@ def generate_substack_article_legacy(event: dict, ctx: dict) -> Path:
         f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
-        f"Weekly model workbook: {SITE_LINKS['gumroad']} ($7)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
+        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
         "",
         "Not financial advice. Gamble responsibly.",
     ]
@@ -3944,7 +3945,7 @@ def generate_dfs_article(event: dict, ctx: dict) -> Path | None:
         f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
-        f"Weekly model workbook: {SITE_LINKS['gumroad']} ($7)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
+        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
         "",
         "Not financial advice. Gamble responsibly. DFS lineups reflect model output and salary "
         "efficiency, not guarantees of performance.",
