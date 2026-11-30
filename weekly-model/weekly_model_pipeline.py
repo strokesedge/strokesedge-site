@@ -2299,6 +2299,7 @@ SITE_LINKS = {
     "gumroad": "https://strokesedge.gumroad.com/l/buehoc",
     "weekly_pass": "https://buy.stripe.com/eVqfZg5No9lr5eU1R64Rq02",  # Stripe Weekly Pass, replaced Gumroad 2026-11
     "bmac": "https://buymeacoffee.com/strokesedge/membership",
+    "membership_stripe": "https://buy.stripe.com/eVq00idfQ8hn6iY67m4Rq03",  # Stripe monthly membership, replaced Buy Me a Coffee
 }
 
 
@@ -3696,7 +3697,7 @@ def generate_substack_article_legacy(event: dict, ctx: dict) -> Path:
         f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
-        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
+        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['membership_stripe']} ($19.99/mo)",
         "",
         "Not financial advice. Gamble responsibly.",
     ]
@@ -3945,7 +3946,7 @@ def generate_dfs_article(event: dict, ctx: dict) -> Path | None:
         f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
-        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['bmac']} ($21/mo)",
+        f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['membership_stripe']} ($19.99/mo)",
         "",
         "Not financial advice. Gamble responsibly. DFS lineups reflect model output and salary "
         "efficiency, not guarantees of performance.",
