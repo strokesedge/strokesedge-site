@@ -11,12 +11,12 @@ change.
 """
 
 TOURNAMENT = {
-    "name": "The RSM Classic",
+    "name": "Hero World Challenge",
     "year": 2026,
-    "course_file": "course-sea-island-seaside.html",
-    "analysis_file": "analysis-the-rsm-classic-2026.html",
+    "course_file": "course-albany.html",
+    "analysis_file": "analysis-hero-world-challenge-2026.html",
     "methodology_file": "methodology.html",
-    "hashtag": "#TheRSMClassic",
+    "hashtag": "#HeroWorldChallenge",
 }
 
 # site pages live under "Strokes Edge Website HTML/" inside the repo, not
@@ -34,9 +34,9 @@ SITE_REPO = r"C:\Users\bkopp\strokesedge-site\Strokes Edge Website HTML"
 # not published as a specific number/hole on the course page, so left out
 # rather than guessed (chart_gen.py treats both as optional).
 COURSE_STATS = {
-    "par": 70,
-    "yardage": 7157,
-    "location": "St. Simons Island, GA",
+    "par": 72,
+    "yardage": 7449,
+    "location": "New Providence, The Bahamas",
 }
 
 # Full StrokesEdge model workbook ran for this event (real Data Golf
@@ -45,9 +45,9 @@ COURSE_STATS = {
 # trail). Top 5 weights, transcribed from analysis.html's "What Stats
 # Matter This Week" section as published, matching the live site exactly.
 MODEL_WEIGHTS = [
-    ("SG: Approach", 32),
-    ("SG: Putting", 14),
-    ("SG: Around the Green", 9),
-    ("SG: Off the Tee", 7),
-    ("Birdie or Better %", 7),
+    ("SG: Approach", 22),
+    ("SG: Off the Tee", 16),
+    ("SG: Putting", 12),
+    ("Course-Fit Approach", 10),
+    ("Course History", 8),
 ]

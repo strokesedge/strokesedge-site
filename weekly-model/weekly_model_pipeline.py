@@ -200,6 +200,17 @@ FACTOR_CATALOG = {
     "rough_recovery_over150": "Rough Recovery, >150yd, SG-per-shot (Data Golf approach-skill)",
 }
 
+# Finish-market pair used by the "finish" pick tier, odds columns and the odds-readiness check.
+# Default Top 10 / Top 20. Small no-cut fields (Hero World Challenge, 20 players) override this to
+# Top 5 / Top 10 via state.json["overrides"]["finish_markets"], since a Top 20 market in a 20-man
+# field is the whole field and books do not post it (seen 2026-11-30).
+FINISH_A, FINISH_B = 10, 20
+
+
+def finish_label(sep: str = " / ") -> str:
+    return f"Top {FINISH_A}{sep}Top {FINISH_B}"
+
+
 def apply_event_overrides(state: dict) -> None:
     """Per-event overrides stored in state.json["overrides"] (added 2026-11-16 for The RSM Classic,
     whose Seaside Course was renovated in 2026). Persisting them in state means a scheduled firing
@@ -207,8 +218,11 @@ def apply_event_overrides(state: dict) -> None:
       sg_blend_skill / sg_blend_l30 : replace the 60/40 SG blend for this event only.
       pre_renovation_labels         : relabel course-history and course-fit factors as pre-renovation data.
     Mutates module globals and FACTOR_CATALOG, so call it before build_player_metrics()/workbooks."""
-    global SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT
+    global SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT, FINISH_A, FINISH_B
     ov = state.get("overrides") or {}
+    if ov.get("finish_markets"):
+        FINISH_A, FINISH_B = (int(str(m).replace("top_", "")) for m in ov["finish_markets"])
+        TIER_LABELS["top10_top20"] = finish_label().upper()
     if "sg_blend_skill" in ov and "sg_blend_l30" in ov:
         SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT = float(ov["sg_blend_skill"]), float(ov["sg_blend_l30"])
         for k, name in (("sg_app_blend", "SG: Approach"), ("sg_putt_blend", "SG: Putting"),
@@ -429,6 +443,12 @@ COURSE_NAME_OVERRIDES = {
     "the rsm classic": "Sea Island Golf Club (Seaside and Plantation Courses)",
 }
 COURSE_CONTEXT_NOTES = {
+    "hero world challenge": ("A 20-player invitational with no cut, played at Albany in the Bahamas, the same venue "
+                             "every year since 2015, with many players returning year to year. Most of this year's "
+                             "field has not played a competitive round in the last 30 days. For that reason the model "
+                             "raised Course History and Course Experience this week (to 12% combined) instead of "
+                             "trimming them, and scores SG off Data Golf's skill ratings without a last-30-days form "
+                             "blend. Do not state past winners, past results, or the course architect."),
     "the rsm classic": ("The field plays two Sea Island courses, Seaside and Plantation. Seaside was restored by "
                         "Love Golf Design and reopened October 19, 2026: about 152 yards were added (now 7,157 yards, "
                         "par 70), the greens were rebuilt, the bunkers restored, and new paspalum tees, fairways and "
@@ -1316,7 +1336,7 @@ def check_markets(tour: str) -> dict:
     shipping at all."""
     markets = {}
     outrights_ready = True
-    for market in ("win", "top_5", "top_10", "top_20"):
+    for market in dict.fromkeys(("win", "top_5", f"top_{FINISH_A}", f"top_{FINISH_B}")):
         resp = dg_outrights(tour, market)
         ok = _has_real_odds(resp)
         markets[f"outrights_{market}"] = {"ready": ok, "response": resp}
@@ -1467,7 +1487,9 @@ def assign_pick_tiers(l2_results: dict, l3: dict, market_data: dict) -> dict:
 
     # Top 10 / Top 20: next-best L2-pass players by L1 rank, not already used.
     remaining = [d for d in passers if d not in used]
-    tiers["top10_top20"] = remaining[:6]
+    # Small fields (Hero World Challenge, 20 players): 6 finish picks would be 30% of the field and reach
+    # median-ranked players with no edge, so cap at 4 when 30 or fewer players are scored.
+    tiers["top10_top20"] = remaining[:4 if len(l3) <= 30 else 6]
     used.update(tiers["top10_top20"])
 
     # Matchup: only if matchups market is ready. Compares each match's two
@@ -1885,8 +1907,8 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     year = date.fromisoformat(event["start_date"]).year
 
     win_idx = _odds_index(market_data, "outrights_win")
-    top10_idx = _odds_index(market_data, "outrights_top_10")
-    top20_idx = _odds_index(market_data, "outrights_top_20")
+    top10_idx = _odds_index(market_data, f"outrights_top_{FINISH_A}")
+    top20_idx = _odds_index(market_data, f"outrights_top_{FINISH_B}")
 
     wb = Workbook()
     tmp_chart_files = []
@@ -1934,7 +1956,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
                 "FADE (outright)", metrics[dg_id]["player_name"], _fmt_odds(win_idx.get(dg_id)),
                 f"#{rank_of.get(dg_id, '—')}",
                 f"{l3[dg_id]['win_edge_pct']:+.2f}%" if l3[dg_id]["win_edge_pct"] is not None else "—",
-                "FADE OUTRIGHT ONLY — Top 10/20 still viable. " +
+                f"FADE OUTRIGHT ONLY — {finish_label('/')} still viable. " +
                 player_rationale(dg_id, metrics, l1_results, l2_results, l3, n=2),
             ], highlight_cols={2, 4})
             set_cell_style(ws, row, 1, COLOR_FADE_RED)  # tier label reads "FADE (outright)" — flag it red
@@ -2001,7 +2023,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     headers = ["TIER", "PLAYER", "BET TYPE", "ODDS (FD)", "STAKE", "MDL RK", "EDGE%", "VERDICT", "RATIONALE", "L2"]
     picks_card_header_row = write_header_row(ws, headers)
     bet_type = {"ew_winner": "Outright / E-W", "longshot_value": "Outright",
-                "top10_top20": "Top 10/20 Finish", "matchup": "Tournament Matchup", "fade": "Outright Only"}
+                "top10_top20": f"{finish_label('/')} Finish", "matchup": "Tournament Matchup", "fade": "Outright Only"}
     for tier_key in ("ew_winner", "longshot_value", "top10_top20"):
         for dg_id in tiers[tier_key]:
             write_data_row(ws, [
@@ -2040,7 +2062,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
             "FADE", metrics[dg_id]["player_name"], bet_type["fade"], _fmt_odds(win_idx.get(dg_id)),
             "—", f"#{rank_of.get(dg_id, '—')}",
             f"{l3[dg_id]['win_edge_pct']:+.2f}%" if l3[dg_id]["win_edge_pct"] is not None else "—",
-            "FADE", "FADE OUTRIGHT ONLY — Top 10/20 still viable. " +
+            "FADE", f"FADE OUTRIGHT ONLY — {finish_label('/')} still viable. " +
             player_rationale(dg_id, metrics, l1_results, l2_results, l3),
             # Was hardcoded "FAIL" — safe only while fade required L2 FAIL
             # by construction. Now a fade can be an L2-PASS player priced
@@ -2078,7 +2100,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     write_plain_row(ws, [])
     factor_keys = [w["key"] for w in weights]
     headers = (["RK", "MDL RK", "PLAYER", "L1 SCORE", "MDL PROB%", "MKT PROB%", "WIN EDGE"]
-               + [k.upper() for k in factor_keys] + ["WIN ODDS (FD)", "TOP 10 ODDS (FD)", "TOP 20 ODDS (FD)"])
+               + [k.upper() for k in factor_keys] + ["WIN ODDS (FD)", f"TOP {FINISH_A} ODDS (FD)", f"TOP {FINISH_B} ODDS (FD)"])
     write_header_row(ws, headers)
     win_edge_col = 6  # 0-indexed offset of WIN EDGE
     odds_cols = {len(headers) - 3, len(headers) - 2, len(headers) - 1}  # last 3 columns
@@ -2113,7 +2135,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     write_plain_row(ws, [])
     dfs_index = ctx.get("dfs_index", {})
     headers = (["RK", "PLAYER", "DK SALARY"] + [k.upper() for k in factor_keys]
-               + ["L2 GATE", "MDL PROB%", "MKT PROB%", "WIN EDGE", "WIN ODDS (FD)", "TOP 10 ODDS (FD)", "TOP 20 ODDS (FD)"])
+               + ["L2 GATE", "MDL PROB%", "MKT PROB%", "WIN EDGE", "WIN ODDS (FD)", f"TOP {FINISH_A} ODDS (FD)", f"TOP {FINISH_B} ODDS (FD)"])
     write_header_row(ws, headers)
     dk_salary_col = 2  # 0-indexed offset of the DK SALARY column (RK=0, PLAYER=1, DK SALARY=2)
     l2_gate_col = 3 + len(factor_keys)  # 0-indexed offset of the L2 GATE column (shifted for DK SALARY)
@@ -2143,7 +2165,7 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     write_title_row(ws, f"STROKESEDGE — {event['event_name'].upper()} {year} | WATCH LIST (OUTSIDE REGRESSION)", 12)
     write_plain_row(ws, ["Players without a reliable Data Golf strokes-gained sample. Not scored in L1 regression."])
     write_plain_row(ws, [])
-    write_header_row(ws, ["PLAYER", "WIN ODDS (FD)", "TOP 20 ODDS (FD)", "TOTAL SG", "NOTE"])
+    write_header_row(ws, ["PLAYER", "WIN ODDS (FD)", f"TOP {FINISH_B} ODDS (FD)", "TOTAL SG", "NOTE"])
     for dg_id, m in metrics.items():
         if m["sample_ok"]:
             continue
@@ -2417,7 +2439,7 @@ def render_full_picks_card_section(event: dict, ctx: dict, win_idx: dict, rank_o
     if tiers["fade"]:
         for dg_id in tiers["fade"]:
             lines.append(f"- {metrics[dg_id]['player_name']} ({_fmt_odds(win_idx.get(dg_id))}) — "
-                         f"FADE OUTRIGHT ONLY, Top 10/20 still viable. {writeups[dg_id]['long']}")
+                         f"FADE OUTRIGHT ONLY, {finish_label('/')} still viable. {writeups[dg_id]['long']}")
     else:
         lines.append("- No short favorites (odds <= +2000, negative edge) identified this week.")
     lines.append("")
@@ -3134,7 +3156,8 @@ LOCATION: {location}
 PAR: {par}
 YARDAGE: {yardage}
 WEATHER: {weather_text}
-MODEL UNIVERSE: {n_scored} players scored, {n_pass} pass all four Winner DNA gates
+FIELD SIZE: {field_size} players in the field (use this exact number if you mention field size)
+MODEL UNIVERSE: {n_scored} players scored, {n_pass} pass all {n_gates} Winner DNA gates
 TOP MODEL PICK: {top_pick_name} ({top_pick_odds}), L1 score {top_pick_l1:.1f}
 HEAVIEST MODEL WEIGHTS: {top_weights}
 COURSE HISTORY + EXPERIENCE WEIGHT THIS WEEK: {course_history_weight} combined, COURSE-FIT COMPONENTS: {fit_weight} combined{course_context}
@@ -3144,7 +3167,7 @@ CARD PLAYERS (percentiles in the scored field, the ONLY player facts you may use
 BLOCKS:
 - COURSE_QUIRK: ONE short paragraph (3-4 sentences) on the course quirk that makes this week hard to model. Use only the VERIFIED COURSE CONTEXT if one is given; otherwise stay general. Do not compare how the courses play (turf, green speed, difficulty), do not say "half the field" or describe any rotation, and do not state course history or past winners.
 - WEATHER_NARRATIVE: ONE paragraph on what this forecast does to the model's assumptions, naming which card players it helps and which it hurts, using only the percentiles in the card table above.
-- COURSE_HISTORY_NOTE: 3-5 sentences on why course history is weighted the way it is this week, in the model's own terms (the weights above). FACT you must respect: Data Golf's course-fit components are built partly from past results at the course (they were exactly zero at a course with no Tour history), so they are not independent of course history and are reduced for the same reason. Never say the fit components measure yardage, turf, wind or any physical course demand. Do not state past winners or past results.
+- COURSE_HISTORY_NOTE: 3-5 sentences on why course history is weighted the way it is this week, in the model's own terms (the weights above). FACT you must respect: Data Golf's course-fit components are built partly from past results at the course (they were exactly zero at a course with no Tour history), so they are not independent of course history. Describe the direction of this week's history weighting only as the weights above and any VERIFIED COURSE CONTEXT state it; never claim it was cut or raised otherwise. Never say the fit components measure yardage, turf, wind or any physical course demand. Do not state past winners or past results.
 - CLOSING: 2-4 sentences on the single stat or tension that drives this week's model (for example how much weight sits on one category versus another). Do not restate the top pick's odds.
 
 STYLE, non-negotiable:
@@ -3246,7 +3269,7 @@ def verify_article_v2(event, article_md, ctx, figs, unverified_notes) -> str:
     lines = [f"BUILD VERIFICATION: {event['event_name']} {event.get('start_date', '')[:4]} "
              f"(workbook {Path(ctx['workbook_path']).name})", ""]
     bad = 0
-    col = {"win": "WIN ODDS (FD)", "top10": "TOP 10 ODDS (FD)", "top20": "TOP 20 ODDS (FD)"}
+    col = {"win": "WIN ODDS (FD)", "top10": f"TOP {FINISH_A} ODDS (FD)", "top20": f"TOP {FINISH_B} ODDS (FD)"}
     lines.append("Odds figures (player | market | article | workbook | result)")
     for f in figs:
         if f["kind"] != "odds":
@@ -3310,8 +3333,8 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     metrics, l1_results, l2_results, l3 = ctx["metrics"], ctx["l1_results"], ctx["l2_results"], ctx["l3"]
     market_data, tiers = ctx["market_data"], ctx["tiers"]
     win_idx = _odds_index(market_data, "outrights_win")
-    t10_idx = _odds_index(market_data, "outrights_top_10")
-    t20_idx = _odds_index(market_data, "outrights_top_20")
+    t10_idx = _odds_index(market_data, f"outrights_top_{FINISH_A}")
+    t20_idx = _odds_index(market_data, f"outrights_top_{FINISH_B}")
     ranked = sorted((d for d in l3 if l2_results.get(d, {}).get("pass")), key=lambda d: l3[d]["l1_score"], reverse=True)
     rank_of = {d: i + 1 for i, d in enumerate(ranked)}
     paid = _paid_event(event)
@@ -3344,7 +3367,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     def fin(d):
         a = reg_odds(d, "top10", _fmt_odds(t10_idx.get(d)))
         b = reg_odds(d, "top20", _fmt_odds(t20_idx.get(d)))
-        return f"Top 10 {a}, Top 20 {b}"
+        return f"Top {FINISH_A} {a}, Top {FINISH_B} {b}"
 
     # ---- writeups (one Claude call, same retry/fallback discipline as before) ----
     top3 = ranked[:3]
@@ -3378,6 +3401,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     prompt = ARTICLE_NARRATIVE_PROMPT_V2.format(
         event_name=name, course_name=course, location=event.get("location") or "unknown", weather_text=wtxt,
         par=facts.get("par") or "unknown", yardage=facts.get("yardage") or "unknown", n_scored=n_scored, n_pass=n_pass,
+        field_size=field_size, n_gates=len(ctx["gates"]),
         top_pick_name=fl(ranked[0]), top_pick_odds=_fmt_odds(win_idx.get(ranked[0])), top_pick_l1=l1_results[ranked[0]]["l1_score"],
         top_weights=", ".join(f"{FACTOR_CATALOG.get(w['key'], w['key']).split(' (')[0]} {w['weight_pct']:g}%" for w in top_w[:4]),
         course_history_weight=f"{hist_w:g}%", fit_weight=f"{fit_w:g}%", course_context=_course_context_block(event),
@@ -3431,7 +3455,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     if tiers["longshot_value"]:
         qp.append("- **Longshot / Value (0.5 unit):** " + "; ".join(f"{fl(d)} {win(d)}" for d in tiers["longshot_value"]))
     if tiers["top10_top20"]:
-        qp.append("- **Top 10 / Top 20 (1 unit):** " + "; ".join(f"{fl(d)} ({fin(d)})" for d in tiers["top10_top20"]))
+        qp.append(f"- **{finish_label()} (1 unit):** " + "; ".join(f"{fl(d)} ({fin(d)})" for d in tiers["top10_top20"]))
     if tiers["matchup"]:
         qp.append("- **Matchups (1 unit):** " + "; ".join(f"{fl(m['favor'])} over {fl(m['against'])}" for m in tiers["matchup"]))
     if tiers["fade"]:
@@ -3440,7 +3464,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
 
     # ---- model framework (universe first, then weights, then gates) ----
     ff = _first_fail(ctx, metrics, l1_results, l2_results)
-    uni = (f"**The model universe.** {n_scored} players were scored and {n_pass} pass all four Winner DNA gates "
+    uni = (f"**The model universe.** {n_scored} players were scored and {n_pass} pass all {len(ctx['gates'])} Winner DNA gates "
            f"({n_pass / n_scored * 100:.0f}% of the scored field).")
     if ff:
         uni += (f" The highest-ranked player who fails is {fl(ff['id'])}, ranked #{ff['rank']} by L1 score at {ff['l1']:.1f}: "
@@ -3474,7 +3498,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
                 card.append(f"- {nm(d)} ({win(d)}): {writeups[d]['short']}")
             card.append("")
     if tiers["top10_top20"]:
-        card.append("**TOP 10 / TOP 20**")
+        card.append(f"**{finish_label().upper()}**")
         for d in tiers["top10_top20"]:
             card.append(f"- {nm(d)} ({fin(d)}): {writeups[d]['short']}")
         card.append("")
@@ -3507,10 +3531,10 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
     n = {k: len(tiers[k]) for k in ("ew_winner", "longshot_value", "top10_top20", "matchup", "fade")}
     total = sum(n[k] * STAKE_UNITS[k] for k in n)
     parts = [f"{n['ew_winner']} E/W at 1 unit = {n['ew_winner'] * 1:g}", f"{n['longshot_value']} longshot at 0.5 = {n['longshot_value'] * 0.5:g}",
-             f"{n['top10_top20']} Top 10 / Top 20 at 1 = {n['top10_top20'] * 1:g}", f"{n['matchup']} matchup at 1 = {n['matchup'] * 1:g}",
+             f"{n['top10_top20']} {finish_label()} at 1 = {n['top10_top20'] * 1:g}", f"{n['matchup']} matchup at 1 = {n['matchup'] * 1:g}",
              f"{n['fade']} fades at 0 = 0"]
     staking = ["## 05 — Staking the Card", "",
-               "Standard stakes: E/W Winner 1 unit, Longshot / Value 0.5 unit, Top 10 / Top 20 1 unit, Matchup 1 unit, Fades 0.", "",
+               "Standard stakes: E/W Winner 1 unit, Longshot / Value 0.5 unit, " + finish_label() + " 1 unit, Matchup 1 unit, Fades 0.", "",
                "This week's card: " + "; ".join(parts) + f". Total at full stakes: {total:g} units.", "",
                "Venue adjustment: none in effect this week.", ""]
     history = ["## 06 — Course History Note", "", narr["course_history_note"], ""]
@@ -3532,12 +3556,12 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
            f"**Who is the model's top-ranked player for the {name}?**",
            f"{top_name} ({win(ranked[0])}), L1 score {l1_results[ranked[0]]['l1_score']:.1f}.", "",
            f"**Who is the best longshot at the {name}?**",
-           (f"{fl(value_id)} at {win(value_id)}, a {l3[value_id]['win_edge_pct']:+.2f} point model edge." if value_id else "No positive-edge longshot cleared the gates this week."), "",
+           (f"{fl(tiers['longshot_value'][0])} at {win(tiers['longshot_value'][0])}, a {l3[tiers['longshot_value'][0]]['win_edge_pct']:+.2f} point model edge." if tiers["longshot_value"] else "No positive-edge longshot cleared the gates this week."), "",
            f"**Who does the model fade at the {name}?**",
            ("Outright winner only: " + fade_txt + ". Their finish markets remain viable." if fades else "No fades this week."), "",
            "**How does the StrokesEdge model score players?**",
            f"{top_w[0]['weight_pct']:g}% of the score is {FACTOR_CATALOG.get(top_w[0]['key'], top_w[0]['key']).split(' (')[0]}, "
-           f"and four Winner DNA gates set who is eligible for outright bets.", "",
+           f"and {len(ctx['gates'])} Winner DNA gates set who is eligible for outright bets.", "",
            "**Is the full card free or paid this week?**", free_a]
 
     close = ["---",
@@ -4367,6 +4391,7 @@ def _step_l1l2_complete(event: dict, state: dict, test_mode: bool) -> None:
 
 def process_event(event: dict, test_mode: bool = False) -> None:
     state = load_state(event)
+    apply_event_overrides(state)  # idempotent; finish markets / SG blend must be set before any step runs
     step_at_start = state["step"]
     logger.info(f"[{event['slug']}] current step: {step_at_start}")
 
@@ -4447,6 +4472,7 @@ def main() -> None:
                              f"via detect_events_this_week() (i.e. before/during tournament week).")
                 return
             state = load_state(event)
+            apply_event_overrides(state)
             if "metrics" not in state:
                 logger.error(f"[{event['slug']}] --rebuild aborted — state.json has no metrics/l1_results "
                              f"yet (L1/L2 never ran for this event). Nothing to rebuild from.")

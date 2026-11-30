@@ -61,9 +61,12 @@ def load_published_picks():
         header = re.match(r"^\*\*([A-Z0-9 /]+)\*\*$", line)
         if header:
             tier = header.group(1).strip()
+            # Finish tier is TOP 10 / TOP 20 normally, TOP 5 / TOP 10 in small fields (Hero World Challenge).
+            if re.fullmatch(r"TOP \d+ / TOP \d+", tier):
+                tier = "TOP 10 / TOP 20"
             continue
         if tier in TIER_LABELS:
-            entry = re.match(r"^- ([^()]+?) \(\s*(?:[+-]?\d+|Top 10 [+-]?\d+, Top 20 [+-]?\d+)\s*\)", line)
+            entry = re.match(r"^- ([^()]+?) \(\s*(?:[+-]?\d+|Top \d+ [+-]?\d+, Top \d+ [+-]?\d+)\s*\)", line)
             if entry:
                 picks.append({"tier": tier, "tier_label": TIER_LABELS[tier], "dg_name": entry.group(1).strip()})
     return picks or None
