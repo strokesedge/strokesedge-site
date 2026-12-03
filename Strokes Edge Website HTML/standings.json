@@ -1,0 +1,310 @@
+{
+ "tournament": "Hero World Challenge",
+ "course": "Albany GC, Bahamas",
+ "status": "IN_PROGRESS",
+ "round": 1,
+ "updatedAt": "2026-12-03T17:24:35.117612Z",
+ "source": "PGA Tour official scoring (orchestrator.pgatour.com, LeaderboardCompressedV3, tournament R2026478)",
+ "players": [
+  {
+   "pos": "1",
+   "name": "Michael Brennan",
+   "total": "-3",
+   "thru": "6",
+   "today": "-3",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T2",
+   "name": "Akshay Bhatia",
+   "total": "-2",
+   "thru": "7",
+   "today": "-2",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T2",
+   "name": "Sam Burns",
+   "total": "-2",
+   "thru": "3",
+   "today": "-2",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T4",
+   "name": "Chris Gotterup",
+   "total": "-1",
+   "thru": "3",
+   "today": "-1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T4",
+   "name": "Rickie Fowler",
+   "total": "-1",
+   "thru": "3",
+   "today": "-1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T4",
+   "name": "Keegan Bradley",
+   "total": "-1",
+   "thru": "3",
+   "today": "-1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T7",
+   "name": "Si Woo Kim",
+   "total": "E",
+   "thru": "7",
+   "today": "E",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T7",
+   "name": "Jacob Bridgeman",
+   "total": "E",
+   "thru": "4",
+   "today": "E",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T7",
+   "name": "Justin Thomas",
+   "total": "E",
+   "thru": "2",
+   "today": "E",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T7",
+   "name": "Tom Kim",
+   "total": "E",
+   "thru": "1",
+   "today": "E",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T7",
+   "name": "Scottie Scheffler",
+   "total": "E",
+   "thru": "1",
+   "today": "E",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T12",
+   "name": "Ryan Gerard",
+   "total": "+1",
+   "thru": "6",
+   "today": "+1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T12",
+   "name": "Sepp Straka",
+   "total": "+1",
+   "thru": "5",
+   "today": "+1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T12",
+   "name": "Robert MacIntyre",
+   "total": "+1",
+   "thru": "5",
+   "today": "+1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T12",
+   "name": "J.J. Spaun",
+   "total": "+1",
+   "thru": "4",
+   "today": "+1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "T12",
+   "name": "Tiger Woods",
+   "total": "+1",
+   "thru": "2",
+   "today": "+1",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "-",
+   "name": "Xander Schauffele",
+   "total": "-",
+   "thru": "",
+   "today": "",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "-",
+   "name": "Matt Fitzpatrick",
+   "total": "-",
+   "thru": "",
+   "today": "",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "ACTIVE"
+  },
+  {
+   "pos": "-",
+   "name": "Cameron Young",
+   "total": "-",
+   "thru": "",
+   "today": "",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "NOT_STARTED"
+  },
+  {
+   "pos": "-",
+   "name": "Hideki Matsuyama",
+   "total": "-",
+   "thru": "",
+   "today": "",
+   "rounds": [
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "currentRound": 1,
+   "state": "NOT_STARTED"
+  }
+ ]
+}
