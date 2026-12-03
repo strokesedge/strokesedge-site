@@ -1,0 +1,10 @@
+name = "strokesedge-live"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+# Optional: serve the JSON same-origin at https://strokesedge.com/live-data
+# instead of the workers.dev URL. If you enable this route, set the page's
+# CONFIG.endpoint in live.html to "/live-data" (or the full URL) and redeploy
+# the site. Leave it commented out to use the workers.dev URL.
+# routes = [{ pattern = "strokesedge.com/live-data", zone_name = "strokesedge.com" }]
