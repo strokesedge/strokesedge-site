@@ -140,6 +140,51 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:860px){.stat-row{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="stylesheet" href="se-theme.css?v=20261117">
+<style>
+/* Live this week block (Pick Tracker) */
+.pt-h{margin-top:.5rem}
+.live-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center;margin:1rem 0 .25rem;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--txt2);letter-spacing:.04em}
+.live-pill{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:#0b0f0c;background:var(--g);border-radius:20px;padding:4px 12px;font-weight:500}
+.live-pill .dot{width:8px;height:8px;border-radius:50%;background:#0b0f0c;animation:pulse 1.6s infinite}
+.live-pill.off{background:var(--bg3);color:var(--txt2);border:1px solid var(--bdr2)}
+.live-pill.off .dot{background:var(--txt3);animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 .4rem}
+.legend span{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid var(--bdr2);color:var(--txt2)}
+.legend .lg-bet{border-color:rgba(255,255,255,.35);color:var(--txt)}
+.legend .lg-cash,.legend .lg-won{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.45);color:var(--g)}
+.legend .lg-close,.legend .lg-placed{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.5);color:var(--y)}
+.legend .lg-lost{background:rgba(224,82,82,.07);border-color:rgba(224,82,82,.35);color:#d99}
+#pt-table{min-width:660px;font-size:14.5px;margin:0}
+#pt-table th{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--bdr)}
+#pt-table td{padding:.6rem .6rem;border-bottom:1px solid var(--bdr2);vertical-align:middle;color:var(--txt2)}
+#pt-table td.pos,#pt-table td.score{font-family:'DM Mono',monospace;font-weight:500}
+#pt-table td.score{color:var(--g)}
+#pt-table td.neg{color:var(--g)}
+#pt-table td.over{color:#e08a8a}
+#pt-table .pname{font-weight:500;color:var(--txt)}
+#pt-table td.sticky,#pt-table th.sticky{position:sticky;left:0;background:var(--bg2);z-index:2}
+#pt-table td.sticky2,#pt-table th.sticky2{position:sticky;left:42px;background:var(--bg2);z-index:2}
+#pt-table tr.pt-bet td{background:rgba(255,255,255,.045)}
+#pt-table tr.pt-bet td.sticky,#pt-table tr.pt-bet td.sticky2{background:#131a16}
+#pt-table tr.pt-cash td,#pt-table tr.pt-won td{background:rgba(0,230,118,.1)}
+#pt-table tr.pt-cash td.sticky,#pt-table tr.pt-cash td.sticky2,#pt-table tr.pt-won td.sticky,#pt-table tr.pt-won td.sticky2{background:#0d2018}
+#pt-table tr.pt-close td,#pt-table tr.pt-placed td{background:rgba(255,181,71,.11)}
+#pt-table tr.pt-close td.sticky,#pt-table tr.pt-close td.sticky2,#pt-table tr.pt-placed td.sticky,#pt-table tr.pt-placed td.sticky2{background:#2b2410}
+#pt-table tr.pt-lost td{background:rgba(224,82,82,.05)}
+#pt-table tr.pt-lost td.sticky,#pt-table tr.pt-lost td.sticky2{background:#221114}
+#pt-table tr.pt-lost .pname{color:var(--txt2)}
+.pt-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;border:1px solid var(--bdr2);color:var(--txt2);margin:1px 2px 1px 0}
+.pt-tag.cash,.pt-tag.won{border-color:rgba(0,230,118,.55);color:var(--g)}
+.pt-tag.close,.pt-tag.placed{border-color:rgba(255,181,71,.55);color:var(--y)}
+.pt-tag.lost{border-color:rgba(224,82,82,.45);color:#d99}
+.pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--txt3)}
+.pt-dot.cash,.pt-dot.won{background:var(--g)}
+.pt-dot.close,.pt-dot.placed{background:var(--y)}
+.pt-dot.lost{background:var(--r)}
+.live-note{font-size:12.5px;color:var(--txt3);margin-top:.6rem;line-height:1.6}
+@media(max-width:640px){#pt-table{font-size:13.5px;min-width:600px}#pt-table td,#pt-table th{padding:.5rem .45rem}}
+</style>
 </head>
 <body>
 <nav>
@@ -192,6 +237,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="eyebrow">Public record</div>
 <h1>Pick <span>Tracker.</span></h1>
 <p class="lede">Every bet we have logged, wins and losses, read live from the tracker sheet.</p>
+
+<h2 class="pt-h">Live this week</h2>
+<div id="pt-live" aria-live="polite"><p class="live-note">Loading this week&rsquo;s standings&hellip;</p></div>
 
 <div id="trk-stats" aria-live="polite"><div class="stat-row"><div><b>&hellip;</b><span>Net result</span></div><div><b>&hellip;</b><span>ROI on settled bets</span></div><div><b>&hellip;</b><span>Cashed - lost</span></div><div><b>&hellip;</b><span>Tournaments</span></div></div></div>
 <noscript><p>The tracker reads the live bet record with JavaScript. Enable it to see the numbers.</p></noscript>
@@ -370,6 +418,144 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function fail(){$('trk-stats').innerHTML='<p>The live record could not load right now. Please try again shortly.</p>'}
   fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()}).then(paint)
     .catch(function(){fetch('https://corsproxy.io/?'+encodeURIComponent(D)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(paint).catch(fail)});
+})();
+</script>
+
+<script>
+/* Live this week: standings from /live-data with this tournament's tracker-sheet bets overlaid.
+   Bet data comes from the same published sheet CSV the tracker below reads, so the two never disagree. */
+(function(){
+  var D='https://docs.google.com/spreadsheets/d/e/2PACX-1vRn7eBjHWBs4nag5K5QHxnKiyeC-UEobNINAfjmEKsnBgX6aqm3lEZCY1i4lg5t5Lwy3I2p8ZLrR4Gc/pub?gid=0&single=true&output=csv';
+  var FEED='/live-data';
+  var NL=String.fromCharCode(10);
+  var box=document.getElementById('pt-live');
+  if(!box)return;
+  function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function oddsFmt(o){o=String(o==null?'':o).trim();return /^-?[0-9]+$/.test(o)&&parseInt(o,10)>0?'+'+o:o}
+  function normName(n){return String(n||'').toLowerCase().replace(/[^a-z]/g,'')}
+  function normTourn(t){return String(t||'').toLowerCase().replace(/\s+(19|20)\d{2}\s*$/,'').replace(/[^a-z0-9]/g,'')}
+  function betLine(t){
+    var l=String(t||'').toLowerCase();
+    var m=l.match(/top\s*(5|10|20|30|40)/);
+    if(m)return parseInt(m[1],10);
+    if(l.indexOf('winner')>-1&&l.indexOf('e/w')===-1&&l.indexOf('each-way')===-1&&l.indexOf('each way')===-1)return 1;
+    return 0;
+  }
+  function betLabel(t){
+    var s=String(t||'').trim();
+    var m=s.toLowerCase().match(/top\s*(5|10|20|30|40)/);
+    if(m)return 'Top '+m[1];
+    if(/winner/i.test(s)&&!/e\/w/i.test(s)&&!/each/i.test(s))return 'Winner';
+    return s;
+  }
+  function posNum(p){var m=String(p||'').match(/(\d+)/);return m?parseInt(m[1],10):NaN}
+  function scoreCls(t){if(t==null||t==='-'||t==='')return '';if(t==='E')return '';return String(t).charAt(0)==='-'?'neg':'over'}
+  function roundCell(p,i){
+    var r=(p.rounds||[])[i];
+    if(r&&r!=='-'&&r!=='')return esc(r);
+    if(i===((p.currentRound||1)-1)&&p.today)return esc(p.today);
+    return '&ndash;';
+  }
+  function resultOf(r){return String(r.result||'').toLowerCase().trim()}
+  function isOpen(r){var s=resultOf(r);return s===''||s==='open'}
+  function betState(pos,ln){
+    var pn=posNum(pos);
+    if(!ln||isNaN(pn))return '';
+    if(pn<=ln)return 'cash';
+    if(pn-ln<=3)return 'close';
+    return 'out';
+  }
+  var RANK={cash:3,close:2,out:1,'':0};
+  var FRANK={won:3,placed:2,lost:1};
+  var sheetRows=null,feed=null,timer=null;
+  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+  function parseSheet(csv){
+    var L=csv.trim().split(NL),H=line(L[0]).map(function(h){return h.trim().toLowerCase()}),rows=[];
+    for(var i=1;i<L.length;i++){if(!L[i].trim())continue;var v=line(L[i]),o={};H.forEach(function(h,k){o[h]=(v[k]||'').trim()});if(o.player)rows.push(o)}
+    return rows;
+  }
+  function render(){
+    if(!feed||!sheetRows)return;
+    var ft=normTourn(feed.tournament);
+    var rows=sheetRows.filter(function(r){return normTourn(r.tournament)===ft});
+    if(!feed.players||!feed.players.length||!rows.length){
+      box.innerHTML='<p class="live-note">No live event right now. This block lights up when the next tournament tees off and its bets are on the tracker.</p>';
+      stopTimer();return;
+    }
+    var open=rows.filter(isOpen);
+    var finalMode=(feed.status==='COMPLETED')||open.length===0;
+    var byName={};
+    rows.forEach(function(r){var k=normName(r.player);(byName[k]=byName[k]||[]).push(r)});
+    var pillCls='live-pill'+(feed.status==='IN_PROGRESS'?'':' off');
+    var pillTxt=feed.status==='IN_PROGRESS'?'LIVE':(feed.status==='COMPLETED'?'FINAL':'NOT STARTED');
+    var upd='';
+    if(feed.updatedAt){try{upd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(feed.updatedAt))+' ET'}catch(e){upd=feed.updatedAt}}
+    var h='<div class="live-meta"><span class="'+pillCls+'"><span class="dot"></span><span>'+pillTxt+'</span></span>'
+      +'<span>'+esc(feed.tournament)+(feed.course?' &middot; '+esc(feed.course):'')+'</span>'
+      +'<span>Round '+(feed.round||1)+' of 4</span>'
+      +'<span>Last updated <b style="color:var(--txt)">'+esc(upd||'…')+'</b></span>'
+      +(finalMode?'':'<span>Auto-refreshes every 60 seconds</span>')+'</div>';
+    if(finalMode){
+      h+='<div class="legend" aria-label="Bet outcome key"><span class="lg-bet">On the tracker</span><span class="lg-won">Won</span><span class="lg-placed">Placed</span><span class="lg-lost">Lost</span></div>';
+    }else{
+      h+='<div class="legend" aria-label="Bet status key"><span class="lg-bet">On the tracker</span><span class="lg-cash">Cashing now</span><span class="lg-close">Within 3 places</span></div>';
+    }
+    h+='<div class="tablewrap"><table id="pt-table"><thead><tr>'
+      +'<th class="sticky">Pos</th><th class="sticky2">Player</th><th>Score</th><th>Thru</th>'
+      +'<th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>Our bets</th>'
+      +'</tr></thead><tbody>';
+    feed.players.forEach(function(p){
+      var bets=byName[normName(p.name)]||[];
+      var rowCls='',tags='';
+      if(bets.length){
+        if(finalMode){
+          var best='';
+          bets.forEach(function(b){
+            var res=resultOf(b);
+            var st=res==='won'?'won':res==='placed'?'placed':res==='lost'?'lost':'';
+            if(st&&(FRANK[st]||0)>(FRANK[best]||0))best=st;
+            tags+='<span class="pt-tag '+st+'">'+(st?'<span class="pt-dot '+st+'"></span>':'')+esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds))+'</span> ';
+          });
+          rowCls=best?('pt-'+best):'pt-bet';
+        }else{
+          var bestS='';
+          bets.forEach(function(b){
+            if(!isOpen(b))return;
+            var st=betState(p.pos,betLine(b.type));
+            if((RANK[st]||0)>(RANK[bestS]||0))bestS=st;
+            tags+='<span class="pt-tag '+st+'">'+(st?'<span class="pt-dot '+st+'"></span>':'')+esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds))+'</span> ';
+          });
+          rowCls=bestS==='cash'?'pt-cash':bestS==='close'?'pt-close':'pt-bet';
+        }
+      }
+      h+='<tr class="'+rowCls+'">'
+        +'<td class="pos sticky">'+esc(p.pos||'-')+'</td>'
+        +'<td class="pname sticky2">'+esc(p.name)+'</td>'
+        +'<td class="score '+scoreCls(p.total)+'">'+esc(p.total||'-')+'</td>'
+        +'<td>'+(p.thru?esc(p.thru):'&ndash;')+'</td>'
+        +'<td>'+roundCell(p,0)+'</td><td>'+roundCell(p,1)+'</td>'
+        +'<td>'+roundCell(p,2)+'</td><td>'+roundCell(p,3)+'</td>'
+        +'<td>'+tags+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<p class="live-note">Highlighted rows are the bets on the public tracker for this tournament, with the type and price logged on the sheet. '
+      +(finalMode?'These are the final standings.':'Green means the bet is in a cashing position right now; amber means it is within three places of the line.')
+      +' Standings: PGA Tour official scoring.</p>';
+    box.innerHTML=h;
+    if(finalMode)stopTimer();
+  }
+  function loadFeed(){
+    return fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j;render()});
+  }
+  function loadSheet(){
+    return fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()})
+      .catch(function(){return fetch('https://corsproxy.io/?'+encodeURIComponent(D)).then(function(r){if(!r.ok)throw 0;return r.text()})})
+      .then(function(csv){sheetRows=parseSheet(csv);render()});
+  }
+  function cycle(){loadFeed().catch(function(){});loadSheet().catch(function(){})}
+  cycle();
+  timer=setInterval(cycle,60000);
 })();
 </script>
 </body>
