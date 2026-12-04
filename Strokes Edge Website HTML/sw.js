@@ -1,13 +1,17 @@
-/* StrokesEdge service worker — se-cache-v1
+/* StrokesEdge service worker — se-cache-v2
    Conservative caching:
    - Only GET requests are handled; everything else passes through.
    - Cross-origin requests are never intercepted (Stripe, Substack, Google,
      including the published Google Sheet CSV the pick tracker reads).
    - /live-data (live scoring feed) and /standings.json are NETWORK-ONLY:
      live data must never be served stale.
+   - /push/* (Web Push endpoints, served by the strokesedge-push Worker)
+     is never intercepted.
    - Static same-origin assets (CSS, JS, images, fonts, icons) are cache-first.
-   - Page navigations are network-first with a cache fallback. */
-var CACHE_NAME = 'se-cache-v1';
+   - Page navigations are network-first with a cache fallback.
+   Web Push (v2): 'push' shows the notification from the JSON payload
+   ({title, body, url}); 'notificationclick' focuses or opens the payload URL. */
+var CACHE_NAME = 'se-cache-v2';
 var PRECACHE_URLS = [
   '/',
   '/se-theme.css',
@@ -49,6 +53,9 @@ self.addEventListener('fetch', function (event) {
   /* Never intercept cross-origin traffic. */
   if (url.origin !== self.location.origin) return;
 
+  /* Push endpoints belong to the push Worker: never intercept. */
+  if (url.pathname.indexOf('/push/') === 0) return;
+
   /* Live data: network only, never cached. */
   if (NETWORK_ONLY_PATHS.indexOf(url.pathname) !== -1) return;
 
@@ -87,4 +94,51 @@ self.addEventListener('fetch', function (event) {
       })
     );
   }
+});
+
+/* ---- Web Push ------------------------------------------------------------ */
+
+self.addEventListener('push', function (event) {
+  var data = {};
+  if (event.data) {
+    try {
+      data = event.data.json();
+    } catch (e) {
+      data = { body: event.data.text() };
+    }
+  }
+  var title = data.title || 'StrokesEdge';
+  var options = {
+    body: data.body || '',
+    icon: '/favicon-512x512.png',
+    badge: '/favicon-512x512.png',
+    tag: 'strokesedge-alert',
+    data: { url: data.url || '/live' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || '/live';
+  var targetUrl = new URL(target, self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      var i, client;
+      for (i = 0; i < clientList.length; i++) {
+        client = clientList[i];
+        if (client.url === targetUrl && 'focus' in client) return client.focus();
+      }
+      for (i = 0; i < clientList.length; i++) {
+        client = clientList[i];
+        if (new URL(client.url).origin === self.location.origin && 'navigate' in client) {
+          return client.navigate(targetUrl).then(function (navigated) {
+            return navigated && navigated.focus ? navigated.focus() : navigated;
+          });
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+      return null;
+    })
+  );
 });
