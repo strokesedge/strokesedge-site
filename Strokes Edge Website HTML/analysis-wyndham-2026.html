@@ -21,43 +21,140 @@
   }
   var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
   if (path !== '/live' && path !== '/membership') return;
-  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) return;
-  var KEY = 'se-pwa-dismissed';
-  function dismissed() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
-  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
-  if (dismissed()) return;
-  function showBanner(html) {
-    if (document.getElementById('se-install-banner')) return null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
     var d = document.createElement('div');
-    d.id = 'se-install-banner';
+    d.id = id;
     d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
-    d.innerHTML = html + '<button type="button" class="se-install-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
-    d.querySelector('.se-install-close').addEventListener('click', function () { remember(); d.remove(); });
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
     document.body.appendChild(d);
     return d;
   }
-  var deferredPrompt = null;
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    var d = showBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Live tracker and weekly model picks, right on your home screen. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Install the app</button>');
-    if (!d) return;
-    d.querySelector('.se-install-go').addEventListener('click', function () {
-      d.remove();
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function (choice) {
-        if (choice && choice.outcome === 'accepted') remember();
-        deferredPrompt = null;
+
+  /* ---- Install banner (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  function showInstallBanner(html) {
+    return makeBar('se-install-banner', html, function () { installStore.set(); });
+  }
+  if (!standalone && !installStore.get()) {
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab) ab.remove();
+      var d = showInstallBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Live tracker and weekly model picks, right on your home screen. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Install the app</button>');
+      if (!d) return;
+      d.querySelector('.se-install-go').addEventListener('click', function () {
+        d.remove();
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') installStore.set();
+          deferredPrompt = null;
+        });
       });
     });
-  });
-  var ua = window.navigator.userAgent || '';
-  if (/iphone|ipad|ipod/i.test(ua)) {
-    window.addEventListener('load', function () {
-      showBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge: tap Share, then Add to Home Screen.');
+    if (isIOS) {
+      window.addEventListener('load', function () {
+        showInstallBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge: tap Share, then Add to Home Screen.');
+      });
+    }
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
     });
   }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
 })();
 </script>
 <meta name="description" content="Wyndham Championship 2026 picks: Sedgefield Country Club course profile, strokes gained model weights, and top model outputs. StrokesEdge quant model.">
