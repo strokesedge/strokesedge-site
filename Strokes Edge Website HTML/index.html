@@ -455,6 +455,30 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 .links .nav-menu a{display:block;padding:9px 18px;white-space:nowrap}
 .mob .mob-head{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);padding:16px 0 2px}
 
+/* funnel additions (Dec 4, 2026): live strip, app section, subscribe band */
+.live-strip{border-block:1px solid var(--line2);background:var(--deep);margin-top:28px}
+.ls-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:14px}
+.ls-tag{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);display:inline-flex;align-items:center;gap:8px}
+.ls-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.ls-ev{font:600 15px/1.3 var(--f-body);color:var(--bone)}
+.ls-top{font:400 14px/1.4 var(--f-body);color:var(--dim)}
+.ls-top b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+.ls-link{margin-left:auto;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);text-decoration:none;border-bottom:1px solid var(--mint);padding-bottom:3px;white-space:nowrap}
+.ls-link:hover{color:var(--bone);border-color:var(--bone)}
+@media(max-width:640px){.ls-link{margin-left:0}}
+.app{padding-block:84px 8px}
+.app-lead{margin:0;color:var(--dim);max-width:560px;font-size:19px}
+.app-lead strong{color:var(--bone);font-weight:400}
+.feats{display:grid;gap:12px;margin-top:32px}
+.feat-row{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:22px}
+.feat-row h3{margin:0 0 8px;font:700 20px/1.2 var(--f-display);font-stretch:106%;letter-spacing:-.02em}
+.feat-row p{margin:0;color:#b9c9bf;font-size:17px}
+@media(min-width:861px){.feats{grid-template-columns:repeat(3,1fr)}}
+.sub-band{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 24px;display:grid;gap:20px;align-items:center}
+.sub-band h3{margin:0 0 10px;font:800 clamp(26px,5vw,38px)/1 var(--f-display);font-stretch:108%;letter-spacing:-.03em}
+.sub-band h3 em{font:italic 400 1.05em/.95 var(--f-serif);color:var(--mint);letter-spacing:-.01em}
+.sub-band p{margin:0;color:#b9c9bf;font-size:18px;max-width:52ch}
+@media(min-width:861px){.sub-band{grid-template-columns:1.15fr .85fr;padding:38px 36px}.sub-band .btn{width:100%;max-width:360px;justify-self:end}}
 .page-hero{display:block;width:100%;height:auto;border-radius:8px;margin:1.5rem 0;border:1px solid rgba(140,140,140,.35)}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
@@ -536,6 +560,15 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 </section>
 <div class="wrap"><img class="page-hero" src="pga-tour-betting-picks-hero.webp" alt="A golfer putting on the 18th green in front of a packed grandstand at a PGA Tour event at golden hour" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"></div>
 
+<div class="live-strip" id="live-strip" hidden>
+  <div class="wrap ls-in">
+    <span class="ls-tag" id="ls-tag">Live</span>
+    <span class="ls-ev" id="ls-ev"></span>
+    <span class="ls-top" id="ls-top"></span>
+    <a class="ls-link" id="ls-link" href="picks">Live pick tracker <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
 <!--WEEK:desk--><section class="desk" id="desk">
   <div class="wrap">
     <div class="desk-h">
@@ -557,6 +590,26 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
     </div>
   </div>
 </section><!--/WEEK:desk-->
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="eb">The app</div>
+    <h2>StrokesEdge, <em>on your home screen.</em></h2>
+    <p class="app-lead">The site is now an app. <strong>Install it once and the tracker, the alerts and the weekly code live on your phone</strong>, next to everything else.</p>
+    <div class="feats">
+      <div class="feat-row"><h3>Live tracker, every 60 seconds</h3><p>The full field, updating on its own while the round is on. The chart itself is free for everyone.</p></div>
+      <div class="feat-row"><h3>Push alerts that matter</h3><p>One alert when the weekly model card drops, and one if a pick is in contention on Sunday. Nothing else, ever.</p></div>
+      <div class="feat-row"><h3>The weekly code</h3><p>Enter the week&rsquo;s code on the tracker and our placed bets light up green on the chart as they play.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">How: tap Add to Home Screen from your browser. No app store.</p>
+    <div class="sub-band">
+      <div>
+        <h3>Get the free preview <em>every week.</em></h3>
+        <p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. Free subscribers also receive the weekly tracker code.</p>
+      </div>
+      <a class="btn fill" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack <span class="a">&rarr;</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="ed" id="method">
   <div class="wrap ed-grid">
@@ -575,7 +628,9 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
     <h2>Every bet, <em>in public.</em></h2>
     <div>
       <p>We log each bet with its odds, stake and result, losses included. <span id="betcount"></span></p>
-      <a class="lnk" href="picks.html">Open the pick tracker <span>→</span></a>
+      <p style="margin-top:16px">During a tournament the tracker is a live chart, free for everyone. The weekly code lights our placed bets up in green on it, and lets you track your own picks in your own color alongside them.</p>
+      <a class="lnk" href="picks.html">Open the live tracker <span>→</span></a>
+      <a class="lnk" href="membership.html" style="margin-left:26px">See membership <span>→</span></a>
     </div>
   </div>
 </section>
@@ -796,6 +851,35 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   }
   fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()}).then(paint).catch(function(){
     fetch('https://corsproxy.io/?'+encodeURIComponent(D)).then(function(r){return r.text()}).then(paint).catch(function(){})});
+})();
+</script>
+<script>
+(function(){
+  var strip=document.getElementById('live-strip');if(!strip)return;
+  var tag=document.getElementById('ls-tag'),ev=document.getElementById('ls-ev'),top=document.getElementById('ls-top'),link=document.getElementById('ls-link');
+  function quiet(){
+    tag.style.display='none';
+    ev.textContent='No live event right now';
+    top.textContent='The live tracker returns with the next tournament.';
+    link.innerHTML='Pick tracker <span aria-hidden="true">\u2192</span>';
+    strip.hidden=false;
+  }
+  function render(d){
+    var ps=(d&&d.players)||[];
+    if(!d||!d.tournament||!ps.length){quiet();return}
+    tag.style.display='';
+    tag.textContent=d.status==='IN_PROGRESS'?'Live':'Latest';
+    ev.textContent=d.tournament+(d.round?' \u00b7 Round '+d.round:'');
+    top.textContent='';
+    ps.slice(0,3).forEach(function(p,i){
+      if(i)top.appendChild(document.createTextNode(' \u00b7 '));
+      top.appendChild(document.createTextNode(p.pos+'. '+p.name+' '));
+      var b=document.createElement('b');b.textContent=p.total;top.appendChild(b);
+    });
+    strip.hidden=false;
+  }
+  function load(){fetch('/live-data',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){})}
+  load();setInterval(load,60000);
 })();
 </script>
 <script src="se-signup.js?v=20261117" defer></script>
