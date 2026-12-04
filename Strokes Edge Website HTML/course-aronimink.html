@@ -180,35 +180,80 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
     return d;
   }
 
-  /* ---- Install banner (hidden when already installed / standalone) ---- */
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
   var installStore = store('se-pwa-dismissed');
-  function showInstallBanner(html) {
-    return makeBar('se-install-banner', html, function () { installStore.set(); });
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
   }
-  if (path !== '/' && !standalone && !installStore.get()) {
-    var deferredPrompt = null;
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
+      if (installStore.get()) return;
       var ab = document.getElementById('se-alerts-bar');
-      if (ab) ab.remove();
-      var d = showInstallBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Live tracker and weekly model picks, right on your home screen. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Install the app</button>');
-      if (!d) return;
-      d.querySelector('.se-install-go').addEventListener('click', function () {
-        d.remove();
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === 'accepted') installStore.set();
-          deferredPrompt = null;
-        });
-      });
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
     });
-    if (isIOS) {
-      window.addEventListener('load', function () {
-        showInstallBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge: tap Share, then Add to Home Screen.');
-      });
-    }
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
   }
 
   /* ---- Push alerts ---- */
