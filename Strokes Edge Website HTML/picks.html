@@ -364,6 +364,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pt-picks td{padding:.6rem .6rem;border-bottom:1px solid var(--bdr2);vertical-align:middle;color:var(--txt2)}
 .pt-picks .pname{font-weight:500;color:var(--txt)}
 .pt-picks td.st-cash{color:var(--g);font-weight:500}
+/* Model card group: one muted grey treatment so placed bets stand apart from card names. */
+.pt-picks.muted td{color:var(--txt3)}
+.pt-picks.muted .pname{color:var(--txt2);font-weight:400}
+.card-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);margin-left:7px}
 .you-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--txt3);margin-right:6px}
 .fades{list-style:none;margin:0;padding:0;font-size:14px;color:var(--txt2);line-height:1.9}
 @media(max-width:640px){.pt-picks{font-size:13.5px;min-width:420px}}
@@ -669,6 +673,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   function oddsFmt(o){o=String(o==null?'':o).trim();return /^-?[0-9]+$/.test(o)&&parseInt(o,10)>0?'+'+o:o}
+  function stakeFmt(w){w=String(w==null?'':w).trim();if(!w)return '&ndash;';return esc(w.charAt(0)==='$'?w:'$'+w)}
   function normName(n){return String(n||'').toLowerCase().replace(/[^a-z]/g,'')}
   function normTourn(t){return String(t||'').toLowerCase().replace(/\s+(19|20)\d{2}\s*$/,'').replace(/[^a-z0-9]/g,'')}
   function betLine(t){
@@ -818,10 +823,10 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     return '';
   }
 
-  /* UNLOCKED: a clean list of the StrokesEdge picks — the model card plus the bets on the
-     tracker sheet — with live positions and plain-word statuses. One accent only (site
-     green, for Cashing/Won); fades sit in a plain list underneath; your own picks get
-     their own small list under ours. */
+  /* UNLOCKED: two groups. "Placed bets" — the real bets from the tracker sheet, with
+     stakes, full-strength styling, one accent only (site green, for Cashing/Won).
+     "Model card" — card names with no placed bet, in one muted grey treatment. Fades sit
+     in a plain list underneath; your own picks get their own small list under ours. */
   function renderLive(){
     if(!feed)return;
     var rows=tournRows();
@@ -840,39 +845,54 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       if(!p)return '';
       return statusWord(finalMode?finalState(p.pos,line):liveState(p.pos,line),finalMode);
     }
-    var picks=[],betPlayers={},i=0;
+    var bets=[],cards=[],betPlayers={},i=0;
     rows.forEach(function(b){
       betPlayers[normName(b.player)]=true;
-      picks.push({player:b.player,pick:esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds)),line:betLine(b.type),result:resultOf(b),ord:i++});
+      bets.push({player:b.player,pick:esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds)),stake:stakeFmt(b.wager),line:betLine(b.type),result:resultOf(b),ord:i++});
     });
     Object.keys(MODEL).forEach(function(name){
       var m=MODEL[name];
       if(!m.tier||betPlayers[normName(name)])return;
-      if(m.tier==='best')picks.push({player:name,pick:'Winner '+esc(m.odds),line:1,result:'',ord:i++});
-      else if(m.tier==='ew')picks.push({player:name,pick:'Each-way '+esc(m.odds),line:5,result:'',ord:i++});
-      else if(m.tier==='fin')picks.push({player:name,pick:'Top 5 '+(m.top5?esc(m.top5):''),line:5,result:'',ord:i++});
-      else if(m.tier==='watch')picks.push({player:name,pick:'Watch list',line:0,result:'',ord:i++});
+      if(m.tier==='best')cards.push({player:name,pick:'Winner '+esc(m.odds),line:1,result:'',ord:i++});
+      else if(m.tier==='ew')cards.push({player:name,pick:'Each-way '+esc(m.odds),line:5,result:'',ord:i++});
+      else if(m.tier==='fin')cards.push({player:name,pick:'Top 5 '+(m.top5?esc(m.top5):''),line:5,result:'',ord:i++});
+      else if(m.tier==='watch')cards.push({player:name,pick:'Watch list',line:0,result:'',ord:i++});
     });
-    picks.forEach(function(r){
-      var p=posBy[normName(r.player)];
-      r.pn=p?posNum(p.pos):NaN;
-      r.status=statusOf(r.line,r.result,r.player);
-    });
-    picks.sort(function(a,b){
-      var an=isNaN(a.pn)?9999:a.pn,bn=isNaN(b.pn)?9999:b.pn;
-      if(an!==bn)return an-bn;
-      return a.ord-b.ord;
-    });
-    var h=metaHtml(finalMode,false);
-    h+='<div class="tablewrap"><table class="pt-picks"><thead><tr><th>Player</th><th>Pick</th><th>Now</th><th>Status</th></tr></thead><tbody>';
-    if(!picks.length){
-      h+='<tr><td colspan="4">No picks on the board yet.</td></tr>';
+    function prep(list){
+      list.forEach(function(r){
+        var p=posBy[normName(r.player)];
+        r.pn=p?posNum(p.pos):NaN;
+        r.status=statusOf(r.line,r.result,r.player);
+      });
+      list.sort(function(a,b){
+        var an=isNaN(a.pn)?9999:a.pn,bn=isNaN(b.pn)?9999:b.pn;
+        if(an!==bn)return an-bn;
+        return a.ord-b.ord;
+      });
     }
-    picks.forEach(function(r){
-      var green=(r.status==='Cashing'||r.status==='Won');
-      h+='<tr><td class="pname">'+esc(r.player)+'</td><td>'+r.pick+'</td><td>'+nowOf(r.player)+'</td><td'+(green?' class="st-cash"':'')+'>'+(r.status||'&ndash;')+'</td></tr>';
-    });
-    h+='</tbody></table></div>';
+    prep(bets);prep(cards);
+    var h=metaHtml(finalMode,false);
+    h+='<h3 class="picks-sub">Placed bets</h3>';
+    if(!bets.length){
+      h+='<p class="live-note" style="margin-top:0">No bets placed yet this week.</p>';
+    }else{
+      h+='<div class="tablewrap"><table class="pt-picks"><thead><tr><th>Player</th><th>Bet</th><th>Stake</th><th>Now</th><th>Status</th></tr></thead><tbody>';
+      bets.forEach(function(r){
+        var green=(r.status==='Cashing'||r.status==='Won');
+        h+='<tr><td class="pname">'+esc(r.player)+'</td><td>'+r.pick+'</td><td>'+r.stake+'</td><td>'+nowOf(r.player)+'</td><td'+(green?' class="st-cash"':'')+'>'+(r.status||'&ndash;')+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
+    h+='<h3 class="picks-sub">Model card</h3>';
+    if(!cards.length){
+      h+='<p class="live-note" style="margin-top:0">No model card names beyond the placed bets this week.</p>';
+    }else{
+      h+='<div class="tablewrap"><table class="pt-picks muted"><thead><tr><th>Player</th><th>Pick</th><th>Now</th><th>Status</th></tr></thead><tbody>';
+      cards.forEach(function(r){
+        h+='<tr><td class="pname">'+esc(r.player)+'<span class="card-tag">Card</span></td><td>'+r.pick+'</td><td>'+nowOf(r.player)+'</td><td>'+(r.status||'&ndash;')+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
     var fades=Object.keys(MODEL).filter(function(n){return MODEL[n].tier==='fade'});
     if(fades.length){
       h+='<h3 class="picks-sub">Fades (outright only)</h3><ul class="fades">';
