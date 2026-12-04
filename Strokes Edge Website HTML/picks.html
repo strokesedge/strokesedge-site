@@ -356,6 +356,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #pt-table td.sticky2,#pt-table th.sticky2{position:sticky;left:42px;background:var(--bg2);z-index:2}
 .live-note{font-size:12.5px;color:var(--txt3);margin-top:.6rem;line-height:1.6}
 @media(max-width:640px){#pt-table{font-size:13.5px;min-width:600px}#pt-table td,#pt-table th{padding:.5rem .45rem}}
+/* Mobile scroll fix (Dec 4, 2026): the live tables slide sideways on phones. Momentum
+   touch scrolling is declared here so the live section does not depend on the theme
+   file for it, and the tables use separated borders because WebKit will not hold
+   position:sticky cells in a collapsed-border table. */
+#pt-live .tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#pt-table,.pt-picks{border-collapse:separate;border-spacing:0}
 /* Unlocked picks list (simplified Dec 4, 2026): a plain list of the StrokesEdge picks with
    live positions and plain-word statuses. One accent only — site green marks Cashing/Won. */
 .picks-sub{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin:1.4rem 0 .5rem}
@@ -874,7 +880,14 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     }else{
       h+='<p class="live-note">Standings: PGA Tour official scoring, updating every 60 seconds. Our picks light up on this chart with the weekly code below.</p>';
     }
+    /* Preserve the chart's sideways scroll across re-renders: this block rebuilds its
+       innerHTML on every 60-second refresh and on every panel interaction, and a fresh
+       .tablewrap always starts at scrollLeft 0, which snapped the standings back to the
+       left edge mid-swipe on phones. */
+    var keepX=0,oldW=mainEl().querySelector('.tablewrap');
+    if(oldW)keepX=oldW.scrollLeft;
     mainEl().innerHTML=h;
+    if(keepX){var newW=mainEl().querySelector('.tablewrap');if(newW)newW.scrollLeft=keepX;}
     if(finalMode)stopTimer();
   }
 
@@ -992,7 +1005,15 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       h+='</tbody></table></div>';
     }
     h+='<p class="live-note">Standings: PGA Tour official scoring. <strong>Not financial advice. Gamble responsibly.</strong></p>';
+    /* Same scroll preservation as the chart: keep each list table where the reader
+       left it when the block re-renders. */
+    var oldWs=el.querySelectorAll('.tablewrap'),keepXs=[];
+    for(var q=0;q<oldWs.length;q++)keepXs.push(oldWs[q].scrollLeft);
     el.innerHTML=h;
+    if(keepXs.length){
+      var newWs=el.querySelectorAll('.tablewrap');
+      for(var q2=0;q2<keepXs.length&&q2<newWs.length;q2++)newWs[q2].scrollLeft=keepXs[q2];
+    }
   }
 
   /* Bottom panel: before the code it is the code entry; after the code it is the
