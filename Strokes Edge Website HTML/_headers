@@ -4,6 +4,9 @@
 /robots.txt
   Content-Type: text/plain
 
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
 # Downloads are for subscribers (linked from the welcome email), keep them out of search results
 /downloads/*
   X-Robots-Tag: noindex

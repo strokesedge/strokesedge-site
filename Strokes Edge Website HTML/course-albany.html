@@ -7,6 +7,59 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/live' && path !== '/membership') return;
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) return;
+  var KEY = 'se-pwa-dismissed';
+  function dismissed() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
+  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  if (dismissed()) return;
+  function showBanner(html) {
+    if (document.getElementById('se-install-banner')) return null;
+    var d = document.createElement('div');
+    d.id = 'se-install-banner';
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-install-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-install-close').addEventListener('click', function () { remember(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var d = showBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Live tracker and weekly model picks, right on your home screen. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Install the app</button>');
+    if (!d) return;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      d.remove();
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') remember();
+        deferredPrompt = null;
+      });
+    });
+  });
+  var ua = window.navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) {
+    window.addEventListener('load', function () {
+      showBanner('<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge: tap Share, then Add to Home Screen.');
+    });
+  }
+})();
+</script>
 <title>Albany Betting Guide — Hero World Challenge | StrokesEdge</title>
 <meta name="description" content="Albany course guide for the 2026 Hero World Challenge: par 72, 7,449 yards, a 20-player no-cut field, and the approach and course-history stats the model uses.">
 <meta name="robots" content="index, follow">
