@@ -34,7 +34,7 @@
     });
   }
   var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
-  if (path !== '/live' && path !== '/membership') return;
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
   var ua = window.navigator.userAgent || '';
   var isIOS = /iphone|ipad|ipod/i.test(ua);
@@ -61,7 +61,7 @@
   function showInstallBanner(html) {
     return makeBar('se-install-banner', html, function () { installStore.set(); });
   }
-  if (!standalone && !installStore.get()) {
+  if (path !== '/' && !standalone && !installStore.get()) {
     var deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
