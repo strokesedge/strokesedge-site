@@ -299,12 +299,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .live-pill.off{background:var(--bg3);color:var(--txt2);border:1px solid var(--bdr2)}
 .live-pill.off .dot{background:var(--txt3);animation:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 .4rem}
-.legend span{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid var(--bdr2);color:var(--txt2)}
-.legend .lg-bet{border-color:rgba(255,255,255,.35);color:var(--txt)}
-.legend .lg-cash,.legend .lg-won{background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.45);color:var(--g)}
-.legend .lg-close,.legend .lg-placed{background:rgba(255,181,71,.1);border-color:rgba(255,181,71,.5);color:var(--y)}
-.legend .lg-lost{background:rgba(224,82,82,.07);border-color:rgba(224,82,82,.35);color:#d99}
 #pt-table{min-width:660px;font-size:14.5px;margin:0}
 #pt-table th{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--bdr)}
 #pt-table td{padding:.6rem .6rem;border-bottom:1px solid var(--bdr2);vertical-align:middle;color:var(--txt2)}
@@ -315,69 +309,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #pt-table .pname{font-weight:500;color:var(--txt)}
 #pt-table td.sticky,#pt-table th.sticky{position:sticky;left:0;background:var(--bg2);z-index:2}
 #pt-table td.sticky2,#pt-table th.sticky2{position:sticky;left:42px;background:var(--bg2);z-index:2}
-#pt-table tr.pt-bet td{background:rgba(255,255,255,.045)}
-#pt-table tr.pt-bet td.sticky,#pt-table tr.pt-bet td.sticky2{background:#131a16}
-#pt-table tr.pt-cash td,#pt-table tr.pt-won td{background:rgba(0,230,118,.1)}
-#pt-table tr.pt-cash td.sticky,#pt-table tr.pt-cash td.sticky2,#pt-table tr.pt-won td.sticky,#pt-table tr.pt-won td.sticky2{background:#0d2018}
-#pt-table tr.pt-close td,#pt-table tr.pt-placed td{background:rgba(255,181,71,.11)}
-#pt-table tr.pt-close td.sticky,#pt-table tr.pt-close td.sticky2,#pt-table tr.pt-placed td.sticky,#pt-table tr.pt-placed td.sticky2{background:#2b2410}
-#pt-table tr.pt-lost td{background:rgba(224,82,82,.05)}
-#pt-table tr.pt-lost td.sticky,#pt-table tr.pt-lost td.sticky2{background:#221114}
-#pt-table tr.pt-lost .pname{color:var(--txt2)}
-.pt-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;border:1px solid var(--bdr2);color:var(--txt2);margin:1px 2px 1px 0}
-.pt-tag.cash,.pt-tag.won{border-color:rgba(0,230,118,.55);color:var(--g)}
-.pt-tag.close,.pt-tag.placed{border-color:rgba(255,181,71,.55);color:var(--y)}
-.pt-tag.lost{border-color:rgba(224,82,82,.45);color:#d99}
-.pt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--txt3)}
-.pt-dot.cash,.pt-dot.won{background:var(--g)}
-.pt-dot.close,.pt-dot.placed{background:var(--y)}
-.pt-dot.lost{background:var(--r)}
 .live-note{font-size:12.5px;color:var(--txt3);margin-top:.6rem;line-height:1.6}
 @media(max-width:640px){#pt-table{font-size:13.5px;min-width:600px}#pt-table td,#pt-table th{padding:.5rem .45rem}}
-/* Model overlay, ported from the retired /live page (tracker consolidation, Dec 4, 2026) */
-.legend .lg-best{background:rgba(255,181,71,.16);border-color:rgba(255,181,71,.55);color:var(--y)}
-.legend .lg-ew{background:rgba(106,184,58,.14);border-color:rgba(106,184,58,.5);color:#a5d98a}
-.legend .lg-fin{background:rgba(0,230,118,.09);border-color:rgba(0,230,118,.4);color:var(--g)}
-.legend .lg-fade{background:rgba(224,82,82,.09);border-color:rgba(224,82,82,.4);color:#d99}
-.legend .lg-watch{background:rgba(255,181,71,.06);border-color:rgba(255,181,71,.35);color:var(--y)}
-#pt-table tr.m-best td{background:rgba(255,181,71,.13)}
-#pt-table tr.m-best td.sticky,#pt-table tr.m-best td.sticky2{background:#2b2410}
-#pt-table tr.m-best .pname{color:var(--y)}
-#pt-table tr.m-ew td{background:rgba(106,184,58,.12)}
-#pt-table tr.m-ew td.sticky,#pt-table tr.m-ew td.sticky2{background:#16280f}
-#pt-table tr.m-fin td{background:rgba(0,230,118,.06)}
-#pt-table tr.m-fin td.sticky,#pt-table tr.m-fin td.sticky2{background:#0d2018}
-#pt-table tr.m-fade td{background:rgba(224,82,82,.06)}
-#pt-table tr.m-fade td.sticky,#pt-table tr.m-fade td.sticky2{background:#221114}
-#pt-table tr.m-fade .pname{color:var(--txt2)}
-.tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
-.tag-best{background:var(--y);color:#141005;font-weight:600}
-.tag-ew{border:1px solid rgba(106,184,58,.65);color:#a5d98a}
-.tag-fin{border:1px solid rgba(0,230,118,.5);color:var(--g)}
-.tag-fade{border:1px solid rgba(224,82,82,.5);color:#d99}
-.tag-watch{border:1px solid rgba(255,181,71,.55);color:var(--y)}
-.mprob{display:block;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--txt3);margin-top:2px}
-.mrank{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3)}
-#pt-table td.odds{font-family:'DM Mono',monospace}
-/* Your picks: the visitor's own picks, stored on their device only. Blue marks them off from the StrokesEdge tags. */
-.tag-you{background:#7cc4ff;color:#0a1520;font-weight:600}
-#pt-table tr.u-pick td.sticky{box-shadow:inset 3px 0 0 #7cc4ff}
-#pt-table tr.u-cash td{background:rgba(0,230,118,.1)}
-#pt-table tr.u-cash td.sticky,#pt-table tr.u-cash td.sticky2{background:#0d2018}
-#pt-table tr.u-close td{background:rgba(255,181,71,.11)}
-#pt-table tr.u-close td.sticky,#pt-table tr.u-close td.sticky2{background:#2b2410}
-#pt-table tr.u-on td{background:rgba(124,196,255,.07)}
-#pt-table tr.u-on td.sticky,#pt-table tr.u-on td.sticky2{background:#131c26}
-#pt-table tr.u-won td{background:rgba(0,230,118,.1)}
-#pt-table tr.u-won td.sticky,#pt-table tr.u-won td.sticky2{background:#0d2018}
-#pt-table tr.u-placed td{background:rgba(255,181,71,.11)}
-#pt-table tr.u-placed td.sticky,#pt-table tr.u-placed td.sticky2{background:#2b2410}
-#pt-table tr.u-lost td{background:rgba(224,82,82,.05)}
-#pt-table tr.u-lost td.sticky,#pt-table tr.u-lost td.sticky2{background:#221114}
+/* Unlocked picks list (simplified Dec 4, 2026): a plain list of the StrokesEdge picks with
+   live positions and plain-word statuses. One accent only — site green marks Cashing/Won. */
+.picks-sub{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin:1.4rem 0 .5rem}
+.pt-picks{min-width:480px;font-size:14.5px;margin:0}
+.pt-picks th{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--bdr)}
+.pt-picks td{padding:.6rem .6rem;border-bottom:1px solid var(--bdr2);vertical-align:middle;color:var(--txt2)}
+.pt-picks .pname{font-weight:500;color:var(--txt)}
+.pt-picks td.st-cash{color:var(--g);font-weight:500}
+.you-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--txt3);margin-right:6px}
+.fades{list-style:none;margin:0;padding:0;font-size:14px;color:var(--txt2);line-height:1.9}
+@media(max-width:640px){.pt-picks{font-size:13.5px;min-width:420px}}
 .mypicks select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr);border-radius:2px;padding:12px 10px;font:400 14px/1.2 'DM Mono',monospace}
 .mypicks .code-form input{flex:0 1 170px;min-width:130px;text-transform:none;letter-spacing:.02em}
-.mp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;padding:5px 6px 5px 12px;border-radius:20px;border:1px solid rgba(124,196,255,.55);color:#cfe8ff;margin:2px 4px 2px 0}
-.mp-chip button{background:none;border:0;color:#7cc4ff;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}
+.mp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;padding:5px 6px 5px 12px;border-radius:20px;border:1px solid var(--bdr2);color:var(--txt2);margin:2px 4px 2px 0}
+.mp-chip button{background:none;border:0;color:var(--txt2);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}
 .mp-empty{font-size:14px;color:var(--txt2)}
 </style>
 </head>
@@ -619,8 +567,9 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 <script>
 /* Live tracker, consolidated onto the Pick Tracker on Dec 4, 2026 (the old /live page now
    redirects here). Standings come from /live-data (PGA Tour official scoring via the
-   strokesedge-live Worker). The full experience — 60-second refresh, the model card overlay
-   and the tracker-sheet bet overlay — unlocks with the weekly subscriber code. Without the
+   strokesedge-live Worker). The full experience — 60-second refresh and a clean list of
+   the StrokesEdge picks (model card plus tracker-sheet bets) — unlocks with the weekly
+   subscriber code. Without the
    code the page renders the standings once as a static snapshot of the plain leaderboard,
    with no model or pick overlay, plus the code panel. The gate is a product gate, not
    security: the /live-data feed itself is public. */
@@ -647,15 +596,16 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 
   /* Model card, baked in from the verified Hero workbook (Model Rankings).
      odds = pre-tournament win odds (FanDuel via the model card).
+     top5 = the finish tier's Top 5 price from the same Model Rankings sheet.
      prob = model win probability %. tier: best | ew | fin | fade | watch */
   var MODEL = {
     "Scottie Scheffler":  {tier:"best", odds:"+210",   prob:45.11},
     "Xander Schauffele":  {tier:"ew",   odds:"+1000",  prob:9.75},
     "Si Woo Kim":         {tier:"ew",   odds:"+1600",  prob:6.98},
-    "Tom Kim":            {tier:"fin",  odds:"+2000",  prob:6.48},
-    "J.J. Spaun":         {tier:"fin",  odds:"+1500",  prob:5.66},
-    "Cameron Young":      {tier:"fin",  odds:"+1300",  prob:5.00},
-    "Matt Fitzpatrick":   {tier:"fin",  odds:"+1600",  prob:2.94},
+    "Tom Kim":            {tier:"fin",  odds:"+2000",  prob:6.48, top5:"+250"},
+    "J.J. Spaun":         {tier:"fin",  odds:"+1500",  prob:5.66, top5:"+195"},
+    "Cameron Young":      {tier:"fin",  odds:"+1300",  prob:5.00, top5:"+185"},
+    "Matt Fitzpatrick":   {tier:"fin",  odds:"+1600",  prob:2.94, top5:"+200"},
     "Sam Burns":          {tier:"fade", odds:"+1300",  prob:1.96},
     "Chris Gotterup":     {tier:"fade", odds:"+1600",  prob:1.71},
     "Hideki Matsuyama":   {tier:"fade", odds:"+2000",  prob:1.38},
@@ -669,13 +619,6 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     "Robert MacIntyre":   {tier:"",     odds:"+2200",  prob:0.99, rank:17},
     "Rickie Fowler":      {tier:"",     odds:"+5500",  prob:0.94, rank:18},
     "Keegan Bradley":     {tier:"",     odds:"+3500",  prob:0.69, rank:19}
-  };
-  var TAGS = {
-    best:'<span class="tag tag-best">&#9733; Best bet</span>',
-    ew:'<span class="tag tag-ew">Each-way</span>',
-    fin:'<span class="tag tag-fin">Finish tier</span>',
-    fade:'<span class="tag tag-fade">Fade (outright)</span>',
-    watch:'<span class="tag tag-watch">Watch list</span>'
   };
 
   function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
@@ -706,9 +649,6 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function resultOf(r){return String(r.result||'').toLowerCase().trim()}
   function isOpen(r){var s=resultOf(r);return s===''||s==='open'}
-  var RANK={cash:3,close:2,out:1,'':0};
-  var FRANK={won:3,placed:2,lost:1};
-
   var unlocked=false,feed=null,sheetRows=null,timer=null,userPicks=loadUserPicks();
 
   function loadUserPicks(){
@@ -814,88 +754,102 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     wireCodeForm();
   }
 
-  /* UNLOCKED: full live tracker — model overlay plus tracker-sheet bet overlay plus your picks. */
+  function statusWord(st,finalMode){
+    if(finalMode){
+      if(st==='won')return 'Won';
+      if(st==='placed')return 'Placed';
+      if(st==='lost')return 'Lost';
+      return '';
+    }
+    if(st==='cash')return 'Cashing';
+    if(st==='close')return 'Close';
+    if(st==='out')return 'Out';
+    return '';
+  }
+  function resultWord(res){
+    if(res==='won')return 'Won';
+    if(res==='placed')return 'Placed';
+    if(res==='lost')return 'Lost';
+    return '';
+  }
+
+  /* UNLOCKED: a clean list of the StrokesEdge picks — the model card plus the bets on the
+     tracker sheet — with live positions and plain-word statuses. One accent only (site
+     green, for Cashing/Won); fades sit in a plain list underneath; your own picks get
+     their own small list under ours. */
   function renderLive(){
     if(!feed)return;
     var rows=tournRows();
     var finalMode=isFinal(rows);
-    var byName={};
-    rows.forEach(function(r){var k=normName(r.player);(byName[k]=byName[k]||[]).push(r)});
-    var userBy={};
-    userPicks.forEach(function(p){var k=normName(p.player);(userBy[k]=userBy[k]||[]).push(p)});
+    var posBy={};
+    (feed.players||[]).forEach(function(p){posBy[normName(p.name)]=p});
+    function nowOf(name){
+      var p=posBy[normName(name)];
+      if(!p)return '&ndash;';
+      return esc(p.pos||'-')+' &middot; '+esc(p.total||'-');
+    }
+    function statusOf(line,result,name){
+      var w=resultWord(result);
+      if(w)return w;
+      var p=posBy[normName(name)];
+      if(!p)return '';
+      return statusWord(finalMode?finalState(p.pos,line):liveState(p.pos,line),finalMode);
+    }
+    var picks=[],betPlayers={},i=0;
+    rows.forEach(function(b){
+      betPlayers[normName(b.player)]=true;
+      picks.push({player:b.player,pick:esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds)),line:betLine(b.type),result:resultOf(b),ord:i++});
+    });
+    Object.keys(MODEL).forEach(function(name){
+      var m=MODEL[name];
+      if(!m.tier||betPlayers[normName(name)])return;
+      if(m.tier==='best')picks.push({player:name,pick:'Winner '+esc(m.odds),line:1,result:'',ord:i++});
+      else if(m.tier==='ew')picks.push({player:name,pick:'Each-way '+esc(m.odds),line:5,result:'',ord:i++});
+      else if(m.tier==='fin')picks.push({player:name,pick:'Top 5 '+(m.top5?esc(m.top5):''),line:5,result:'',ord:i++});
+      else if(m.tier==='watch')picks.push({player:name,pick:'Watch list',line:0,result:'',ord:i++});
+    });
+    picks.forEach(function(r){
+      var p=posBy[normName(r.player)];
+      r.pn=p?posNum(p.pos):NaN;
+      r.status=statusOf(r.line,r.result,r.player);
+    });
+    picks.sort(function(a,b){
+      var an=isNaN(a.pn)?9999:a.pn,bn=isNaN(b.pn)?9999:b.pn;
+      if(an!==bn)return an-bn;
+      return a.ord-b.ord;
+    });
     var h=metaHtml(finalMode,false);
-    h+='<div class="legend" aria-label="Model color key"><span class="lg-best">Best bet</span><span class="lg-ew">Each-way tier</span><span class="lg-fin">Finish tier (Top 5/10)</span><span class="lg-fade">Fade (outright)</span><span class="lg-watch">Watch list</span></div>';
-    if(finalMode){
-      h+='<div class="legend" aria-label="Bet outcome key"><span class="lg-bet">On the tracker</span><span class="lg-won">Won</span><span class="lg-placed">Placed</span><span class="lg-lost">Lost</span></div>';
-    }else{
-      h+='<div class="legend" aria-label="Bet status key"><span class="lg-bet">On the tracker</span><span class="lg-cash">Cashing now</span><span class="lg-close">Within 3 places</span></div>';
+    h+='<div class="tablewrap"><table class="pt-picks"><thead><tr><th>Player</th><th>Pick</th><th>Now</th><th>Status</th></tr></thead><tbody>';
+    if(!picks.length){
+      h+='<tr><td colspan="4">No picks on the board yet.</td></tr>';
     }
-    h+='<div class="tablewrap"><table id="pt-table"><thead><tr>'
-      +'<th class="sticky">Pos</th><th class="sticky2">Player</th><th>Score</th><th>Thru</th>'
-      +'<th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>Odds*</th><th>Model</th><th>Our bets</th>'
-      +'</tr></thead><tbody>';
-    if(!feed.players||!feed.players.length){
-      h+='<tr><td colspan="11">The field has not teed off yet.</td></tr>';
-    }
-    (feed.players||[]).forEach(function(p){
-      var m=MODEL[p.name]||{tier:'',odds:'',prob:null};
-      var model='';
-      if(m.tier&&TAGS[m.tier])model=TAGS[m.tier];
-      else if(m.rank)model='<span class="mrank">Model #'+m.rank+'</span>';
-      if(m.prob!=null)model+='<span class="mprob">Model win '+m.prob.toFixed(2)+'%</span>';
-      if(m.tier==='watch')model+='<span class="mprob">Insufficient sample</span>';
-      var bets=byName[normName(p.name)]||[];
-      var tags='',seCls='';
-      if(bets.length){
-        if(finalMode){
-          var best='';
-          bets.forEach(function(b){
-            var res=resultOf(b);
-            var st=res==='won'?'won':res==='placed'?'placed':res==='lost'?'lost':'';
-            if(st&&(FRANK[st]||0)>(FRANK[best]||0))best=st;
-            tags+='<span class="pt-tag '+st+'">'+(st?'<span class="pt-dot '+st+'"></span>':'')+esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds))+'</span> ';
-          });
-          seCls=best?('pt-'+best):'pt-bet';
-        }else{
-          var bestS='';
-          bets.forEach(function(b){
-            if(!isOpen(b))return;
-            var st=liveState(p.pos,betLine(b.type));
-            if((RANK[st]||0)>(RANK[bestS]||0))bestS=st;
-            tags+='<span class="pt-tag '+st+'">'+(st?'<span class="pt-dot '+st+'"></span>':'')+esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds))+'</span> ';
-          });
-          seCls=bestS==='cash'?'pt-cash':bestS==='close'?'pt-close':'pt-bet';
-        }
-      }
-      var ups=userBy[normName(p.name)]||[];
-      var uCls='',uRank=-1;
-      ups.forEach(function(up){
-        var ln=marketLine(up.market);
-        var st=finalMode?finalState(p.pos,ln):liveState(p.pos,ln);
-        var dot=st==='cash'?'cash':st==='close'?'close':st==='won'?'won':st==='placed'?'placed':st==='lost'?'lost':'';
-        tags+='<span class="tag tag-you">'+(dot?'<span class="pt-dot '+dot+'"></span>':'')+'YOU &middot; '+esc(up.market)+(up.odds?' '+esc(oddsFmt(up.odds)):'')+'</span> ';
-        if(!st)return;
-        var cand=finalMode?('u-'+st):(st==='cash'?'u-cash':st==='close'?'u-close':'u-on');
-        var crank=finalMode?(FRANK[st]||0):(RANK[st]||0);
-        if(crank>uRank){uRank=crank;uCls=cand}
-      });
-      var bgCls=m.tier?('m-'+m.tier):'';
-      if(seCls)bgCls=seCls;
-      if(uCls)bgCls=uCls;
-      var rowCls=bgCls+(ups.length?' u-pick':'');
-      h+='<tr class="'+rowCls+'">'
-        +'<td class="pos sticky">'+esc(p.pos||'-')+'</td>'
-        +'<td class="pname sticky2">'+esc(p.name)+'</td>'
-        +'<td class="score '+scoreCls(p.total)+'">'+esc(p.total||'-')+'</td>'
-        +'<td>'+(p.thru?esc(p.thru):'&ndash;')+'</td>'
-        +'<td>'+roundCell(p,0)+'</td><td>'+roundCell(p,1)+'</td>'
-        +'<td>'+roundCell(p,2)+'</td><td>'+roundCell(p,3)+'</td>'
-        +'<td class="odds">'+(m.odds?esc(m.odds):'&ndash;')+'</td>'
-        +'<td>'+model+'</td>'
-        +'<td>'+tags+'</td></tr>';
+    picks.forEach(function(r){
+      var green=(r.status==='Cashing'||r.status==='Won');
+      h+='<tr><td class="pname">'+esc(r.player)+'</td><td>'+r.pick+'</td><td>'+nowOf(r.player)+'</td><td'+(green?' class="st-cash"':'')+'>'+(r.status||'&ndash;')+'</td></tr>';
     });
     h+='</tbody></table></div>';
-    h+='<p class="live-note">*Odds are pre-tournament win odds (FanDuel, via the StrokesEdge model card) and do not move in play. Fades are outright only: a faded player&rsquo;s Top 5 and Top 10 prices stayed in play all week. Bet tags are the bets on the public tracker for this tournament, at the type and price logged on the sheet; blue YOU tags are your own picks, tracked on this device. Standings: PGA Tour official scoring. <strong>Not financial advice. Gamble responsibly.</strong></p>';
+    var fades=Object.keys(MODEL).filter(function(n){return MODEL[n].tier==='fade'});
+    if(fades.length){
+      h+='<h3 class="picks-sub">Fades (outright only)</h3><ul class="fades">';
+      fades.forEach(function(n){
+        var p=posBy[normName(n)];
+        h+='<li>'+esc(n)+(p?' &mdash; '+esc(p.pos||'-'):'')+'</li>';
+      });
+      h+='</ul>';
+    }
+    if(userPicks.length){
+      h+='<h3 class="picks-sub">Your picks</h3>';
+      h+='<div class="tablewrap"><table class="pt-picks"><thead><tr><th>Player</th><th>Pick</th><th>Now</th><th>Status</th></tr></thead><tbody>';
+      userPicks.forEach(function(up){
+        var ln=marketLine(up.market);
+        var p=posBy[normName(up.player)];
+        var w=p?statusWord(finalMode?finalState(p.pos,ln):liveState(p.pos,ln),finalMode):'';
+        var green=(w==='Cashing'||w==='Won');
+        h+='<tr><td class="pname"><span class="you-label">YOU</span>'+esc(up.player)+'</td><td>'+esc(up.market)+(up.odds?' '+esc(oddsFmt(up.odds)):'')+'</td><td>'+nowOf(up.player)+'</td><td'+(green?' class="st-cash"':'')+'>'+(w||'&ndash;')+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
+    h+='<p class="live-note">Standings: PGA Tour official scoring. <strong>Not financial advice. Gamble responsibly.</strong></p>';
     mainEl().innerHTML=h;
     if(finalMode)stopTimer();
   }
@@ -912,7 +866,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
         chips+='<span class="mp-chip">'+esc(up.player)+' &middot; '+esc(up.market)+(up.odds?' '+esc(oddsFmt(up.odds)):'')+'<button type="button" data-rm="'+i+'" aria-label="Remove this pick">&times;</button></span>';
       });
     }else{
-      chips='<span class="mp-empty">No picks added yet. Add one and it lights up on the board as it plays.</span>';
+      chips='<span class="mp-empty">No picks added yet. Add one and it shows in your list under ours, tracked as it plays.</span>';
     }
     panel.innerHTML='<div class="lockbox mypicks"><p><strong>Track your own picks</strong></p>'
       +'<form class="code-form" id="mp-form" autocomplete="off">'
