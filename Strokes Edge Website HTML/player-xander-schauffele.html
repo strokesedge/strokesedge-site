@@ -323,6 +323,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
 .p-photo.tall img{object-position:center 20%}
 .p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+
+.psearch{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:flex-start;margin:0 0 1.75rem}
+.psearch-wrap{position:relative;flex:1 1 240px;min-width:0}
+.psearch-input{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;color:var(--txt);font-family:'DM Mono',monospace;font-size:14px;padding:.7rem .9rem}
+.psearch-input::placeholder{color:var(--txt3)}
+.psearch-input:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
+.psearch-sug{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--sur);border:1px solid var(--bdr);border-radius:4px;overflow:hidden;z-index:30;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.psearch-sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bdr2);color:var(--txt);font-size:15px;padding:.65rem .9rem;cursor:pointer}
+.psearch-sug button:last-child{border-bottom:none}
+.psearch-sug button.hl,.psearch-sug button:hover{background:rgba(0,230,118,.12);color:var(--g)}
+.psearch-none{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt3);margin:.5rem 0 0}
+.psearch-all{font-family:'DM Mono',monospace;font-size:13px;color:var(--g);text-decoration:none;padding:.75rem 0;white-space:nowrap}
+.psearch-all:hover{text-decoration:underline}</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -397,13 +432,71 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main>
 <div class="eyebrow">Player Profile</div>
 <h1>Xander <span>Schauffele</span></h1>
-<p class="lede">The most complete profile in the model after Scheffler, and the player the rankings most often park at No. 2. Schauffele rarely gives the model a reason to love him at a big price. He also rarely gives it a reason to look away.</p>
-<div class="stat-row"><div><b>33</b><span>Age</span></div><div><b>No. 8</b><span>World ranking</span></div><div><b>10</b><span>PGA Tour wins</span></div><div><b>2015</b><span>Turned pro</span></div></div>
 <figure class="p-photo tall"><img src="player-xander-schauffele.jpg" alt="Xander Schauffele" loading="lazy"><figcaption>Photo: Bryan Berlin, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-<h2>How the model sees him</h2>
-<p>Driving-led balance. In the Hero World Challenge 2026 workbook his SG: Off the Tee blend was <strong>+0.861, the best in the field at the 100th percentile</strong>, with SG: Approach +0.736 (90th percentile) right behind it. The putter is the ordinary part: SG: Putting +0.170, 47th percentile in that field. His profile has no hole the model can attack, which is why his L1 scores travel from course to course better than almost anyone's.</p>
-<h2>StrokesEdge history</h2>
-<p>At the <strong>Hero World Challenge 2026</strong> he was the model's No. 2 and an each-way play at +1000 (published December 2026), with a 9.75% model win probability against a 9.09% market price. A +0.66 point edge is thin, and the analysis said so: the market had him nearly right. He was also the model's No. 2 at the BMW Championship 2026 (L1 75.2), and at the 2026 Masters the card played him as an each-way winner bet. The pattern is consistency without value spikes. The model backs him when the price drifts, not as a habit.</p>
+<div class="stat-row"><div><b>No. 8</b><span>World ranking</span></div><div><b>10</b><span>PGA Tour wins</span></div><div><b>No. 2</b><span>Model rank &middot; Hero 2026</span></div><div><b>9.75%</b><span>Model win prob &middot; Mkt 9.09%</span></div></div>
+<div class="psearch">
+<div class="psearch-wrap"><input type="text" class="psearch-input" placeholder="Search players" aria-label="Search players" autocomplete="off" spellcheck="false"><div class="psearch-sug" hidden></div><p class="psearch-none" hidden>No profile by that name yet</p></div>
+<a class="psearch-all" href="players">View all players</a>
+</div>
+<script>
+(function(){
+var PLAYERS=[["Scottie Scheffler","player-scottie-scheffler"],["Tiger Woods","player-tiger-woods"],["Xander Schauffele","player-xander-schauffele"],["Rory McIlroy","player-rory-mcilroy"],["Collin Morikawa","player-collin-morikawa"],["Justin Thomas","player-justin-thomas"],["Hideki Matsuyama","player-hideki-matsuyama"],["Jordan Spieth","player-jordan-spieth"]];
+var wrap=document.querySelector('.psearch-wrap');if(!wrap)return;
+var input=wrap.querySelector('.psearch-input'),sug=wrap.querySelector('.psearch-sug'),none=wrap.querySelector('.psearch-none');
+var matches=[],hl=-1;
+function go(slug){window.location.href=slug;}
+function close(){sug.hidden=true;sug.innerHTML='';matches=[];hl=-1;}
+function paint(){[...sug.children].forEach(function(b,i){b.classList.toggle('hl',i===hl);});}
+function render(){
+  var q=input.value.trim().toLowerCase();
+  if(!q){close();none.hidden=true;return;}
+  matches=PLAYERS.filter(function(p){return p[0].toLowerCase().indexOf(q)>-1;});
+  if(!matches.length){close();none.hidden=false;return;}
+  none.hidden=true;hl=-1;sug.innerHTML='';
+  matches.forEach(function(p,i){
+    var b=document.createElement('button');b.type='button';b.textContent=p[0];
+    b.addEventListener('mousedown',function(e){e.preventDefault();go(p[1]);});
+    b.addEventListener('mousemove',function(){hl=i;paint();});
+    sug.appendChild(b);
+  });
+  sug.hidden=false;
+}
+input.addEventListener('input',render);
+input.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(sug.hidden||!matches.length)return;
+    e.preventDefault();
+    hl=(hl+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;paint();
+  }else if(e.key==='Enter'){
+    var t=null;
+    if(hl>=0&&matches[hl])t=matches[hl];
+    else{var q=input.value.trim().toLowerCase();
+      t=matches.find(function(p){return p[0].toLowerCase()===q;})||(matches.length===1?matches[0]:null);}
+    if(t){e.preventDefault();go(t[1]);}
+  }else if(e.key==='Escape'){close();}
+});
+input.addEventListener('blur',function(){setTimeout(close,120);});
+})();
+</script>
+<h2>Key stats</h2>
+<p class="ks-cap">Model stat profile &mdash; Hero World Challenge 2026 field, Data Golf blend (60/40 L30)</p>
+<div class="ks">
+<div class="ks-row"><div class="ks-name">SG: Approach<span class="ks-w">22% model weight</span></div><div class="ks-val">+0.736</div><div class="ks-track"><i class="ks-fill" style="width:90%"></i></div><div class="ks-pct">90th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Off the Tee<span class="ks-w">16% model weight</span></div><div class="ks-val">+0.861</div><div class="ks-track"><i class="ks-fill" style="width:100%"></i></div><div class="ks-pct">100th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Putting<span class="ks-w">12% model weight</span></div><div class="ks-val">+0.17</div><div class="ks-track"><i class="ks-fill" style="width:47%"></i></div><div class="ks-pct">47th</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Approach<span class="ks-w">10% model weight</span></div><div class="ks-val">-0.000742</div><div class="ks-track"><i class="ks-fill" style="width:22%"></i></div><div class="ks-pct">22nd</div></div>
+<div class="ks-row"><div class="ks-name">Course History<span class="ks-w">8% model weight</span></div><div class="ks-val">+0.0106</div><div class="ks-track"><i class="ks-fill" style="width:56%"></i></div><div class="ks-pct">56th</div></div>
+<div class="ks-row"><div class="ks-name">Driving Distance Fit<span class="ks-w">8% model weight</span></div><div class="ks-val">-0.0589</div><div class="ks-track"><i class="ks-fill" style="width:17%"></i></div><div class="ks-pct">17th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Around the Green<span class="ks-w">8% model weight</span></div><div class="ks-val">+0.078</div><div class="ks-track"><i class="ks-fill" style="width:22%"></i></div><div class="ks-pct">22nd</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Short Game<span class="ks-w">6% model weight</span></div><div class="ks-val">-0.00953</div><div class="ks-track"><i class="ks-fill" style="width:61%"></i></div><div class="ks-pct">61st</div></div>
+<div class="ks-row"><div class="ks-name">Proximity 150-200, Fairway<span class="ks-w">6% model weight</span></div><div class="ks-val">+0.03</div><div class="ks-track"><i class="ks-fill" style="width:72%"></i></div><div class="ks-pct">72nd</div></div>
+<div class="ks-row"><div class="ks-name">Course Experience<span class="ks-w">4% model weight</span></div><div class="ks-val">+0.0535</div><div class="ks-track"><i class="ks-fill" style="width:56%"></i></div><div class="ks-pct">56th</div></div>
+</div>
+<p class="ks-note">Values from the StrokesEdge Hero World Challenge 2026 model workbook (Model Rankings). Percentiles are within this event's scored field, computed from the StrokesEdge model workbook; where StrokesEdge's published analysis states a percentile for a component, that published figure is shown.</p>
+<h2>Model history</h2>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Model rank</th><th>Model edge</th><th>What happened</th></tr>
+<tr><td>Hero World Challenge 2026</td><td>No. 2</td><td>+0.66%</td><td>Each-way play at +1000. A thin edge, and the analysis said so: the market had him nearly right.</td></tr><tr><td>BMW Championship 2026</td><td>No. 2</td><td>&mdash;</td><td>The model's No. 2 that week (L1 75.2).</td></tr><tr><td>The Masters 2026</td><td>&mdash;</td><td>&mdash;</td><td>The card played him as an each-way winner bet.</td></tr></table></div>
 <h2>Where he fits</h2>
 <p>Long courses and complete-game tests, major championship setups included, where driving and approach play both carry weight. His profile loses its edge at short, putting-contest venues where the putter decides and his one average category runs the week. On a course that asks every question, he is usually the second name on the model's list.</p>
 <h2>Keep reading</h2>
