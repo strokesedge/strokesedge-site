@@ -323,6 +323,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
 .p-photo.tall img{object-position:center 20%}
 .p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -397,15 +420,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main>
 <div class="eyebrow">Player Profile</div>
 <h1>Scottie <span>Scheffler</span></h1>
-<p class="lede">The model's default No. 1. Scheffler is the player the StrokesEdge rankings start with most weeks, and the betting question is almost never whether he is the best player in the field. It is whether the market has already priced that in.</p>
-<div class="stat-row"><div><b>30</b><span>Age</span></div><div><b>No. 1</b><span>World ranking</span></div><div><b>22</b><span>PGA Tour wins</span></div><div><b>2018</b><span>Turned pro</span></div></div>
 <figure class="p-photo"><img src="player-scottie-scheffler.jpg" alt="Scottie Scheffler" loading="lazy"><figcaption>Photo: Chris Waugaman, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-<h2>How the model sees him</h2>
-<p>Approach-led, and elite nearly everywhere else. In the Hero World Challenge 2026 workbook, his blended strokes-gained line reads <strong>SG: Approach +1.175</strong>, the best in that field at the 100th percentile, with SG: Off the Tee +0.754 (95th percentile), SG: Putting +0.548 (90th) and SG: Around the Green +0.347 behind it. Three categories at that level in the same week is the profile the model is built to reward, because SG: Approach carries the heaviest weight in the rankings most weeks.</p>
-<p>The one soft spot the model flags is translation, not talent: at Albany his course-fit approach component sat near the bottom of the field even while his raw approach number led it. When the course-fit pieces disagree with the skill ratings, the model still ranks him first. It just narrows the edge.</p>
-<h2>StrokesEdge history</h2>
-<p>At the <strong>Hero World Challenge 2026</strong> he was the model's No. 1 and its best bet: a <strong>45.11% model win probability against a 32.26% market price</strong>, a +12.85 point edge at +210, published before the tournament in December 2026. He was also the model's No. 1 at the BMW Championship 2026 (L1 score 82.7) and the TOUR Championship 2026 (L1 86.4), and at the FedEx St. Jude Championship 2026 the model had him No. 1 going in and he won wire to wire.</p>
-<p>The other side of the record: at the BMW the model's edge on him was negative (-6.67%), because the market had priced him as short as the model would. At the RBC Heritage 2026 the model faded his outright price and played his Top 5 instead, the recurring Scheffler pattern. When the price is fair he is the card's center. When it is not, the model takes the finish markets and leaves the outright alone.</p>
+<div class="stat-row"><div><b>No. 1</b><span>World ranking</span></div><div><b>22</b><span>PGA Tour wins</span></div><div><b>No. 1</b><span>Model rank &middot; Hero 2026</span></div><div><b>45.11%</b><span>Model win prob &middot; Mkt 32.26%</span></div></div>
+<h2>Key stats</h2>
+<p class="ks-cap">Model stat profile &mdash; Hero World Challenge 2026 field, Data Golf blend (60/40 L30)</p>
+<div class="ks">
+<div class="ks-row"><div class="ks-name">SG: Approach<span class="ks-w">22% model weight</span></div><div class="ks-val">+1.175</div><div class="ks-track"><i class="ks-fill" style="width:100%"></i></div><div class="ks-pct">100th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Off the Tee<span class="ks-w">16% model weight</span></div><div class="ks-val">+0.754</div><div class="ks-track"><i class="ks-fill" style="width:95%"></i></div><div class="ks-pct">95th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Putting<span class="ks-w">12% model weight</span></div><div class="ks-val">+0.548</div><div class="ks-track"><i class="ks-fill" style="width:90%"></i></div><div class="ks-pct">90th</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Approach<span class="ks-w">10% model weight</span></div><div class="ks-val">-0.00116</div><div class="ks-track"><i class="ks-fill" style="width:5%"></i></div><div class="ks-pct">5th</div></div>
+<div class="ks-row"><div class="ks-name">Course History<span class="ks-w">8% model weight &middot; Field best</span></div><div class="ks-val">+0.118</div><div class="ks-track"><i class="ks-fill" style="width:100%"></i></div><div class="ks-pct">100th</div></div>
+<div class="ks-row"><div class="ks-name">Driving Distance Fit<span class="ks-w">8% model weight</span></div><div class="ks-val">-0.0331</div><div class="ks-track"><i class="ks-fill" style="width:28%"></i></div><div class="ks-pct">28th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Around the Green<span class="ks-w">8% model weight</span></div><div class="ks-val">+0.347</div><div class="ks-track"><i class="ks-fill" style="width:89%"></i></div><div class="ks-pct">89th</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Short Game<span class="ks-w">6% model weight</span></div><div class="ks-val">-0.0345</div><div class="ks-track"><i class="ks-fill" style="width:0%"></i></div><div class="ks-pct">0th</div></div>
+<div class="ks-row"><div class="ks-name">Proximity 150-200, Fairway<span class="ks-w">6% model weight</span></div><div class="ks-val">+0.054</div><div class="ks-track"><i class="ks-fill" style="width:100%"></i></div><div class="ks-pct">100th</div></div>
+<div class="ks-row"><div class="ks-name">Course Experience<span class="ks-w">4% model weight</span></div><div class="ks-val">+0.0764</div><div class="ks-track"><i class="ks-fill" style="width:78%"></i></div><div class="ks-pct">78th</div></div>
+</div>
+<p class="ks-note">Values from the StrokesEdge Hero World Challenge 2026 model workbook (Model Rankings). Percentiles are within this event's scored field, computed from the StrokesEdge model workbook; where the published Hero analysis states a percentile for a component, that published figure is shown. Course history is the field's best mark, per the published analysis.</p>
+<h2>Model history</h2>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Model rank</th><th>Model edge</th><th>What happened</th></tr>
+<tr><td>Hero World Challenge 2026</td><td>No. 1</td><td>+12.85%</td><td>In progress. The model's best bet at +210, published before the tournament.</td></tr>
+<tr><td>BMW Championship 2026</td><td>No. 1</td><td>-6.67%</td><td>Top-ranked (L1 82.7), but the market had priced him as short as the model would, so the outright edge ran negative.</td></tr>
+<tr><td>TOUR Championship 2026</td><td>No. 1</td><td>&mdash;</td><td>The model's top-ranked player (L1 86.4).</td></tr>
+<tr><td>FedEx St. Jude Championship 2026</td><td>No. 1</td><td>&mdash;</td><td>Won. The model had him No. 1 going in and he won wire to wire.</td></tr>
+<tr><td>RBC Heritage 2026</td><td>Outright fade</td><td>&mdash;</td><td>The outright price was faded and his Top 5 was played instead. The fade applies to the outright market only.</td></tr>
+</table></div>
 <h2>Where he fits</h2>
 <p>Long courses where approach play separates the field: Albany, Bellerive, East Lake. The model's course-fit components reward his proximity numbers from 150-200 yards and his course history at repeat venues. He fits almost everywhere, which is precisely why the value question follows him. On the rare short, positional course where driving distance and approach dominance matter less, the model's gap between him and the field compresses.</p>
 <h2>Keep reading</h2>
