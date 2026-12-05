@@ -318,7 +318,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 .stat-row.c3{grid-template-columns:repeat(3,1fr)}
 .src{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;line-height:1.7;margin-top:1.5rem}
-</style>
+
+.p-photo{margin:0 0 2rem}
+.p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
+.p-photo.tall img{object-position:center 20%}
+.p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -333,6 +337,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
     <a href="courses" class="nav-link">Courses</a>
     <a href="picks" class="nav-link">Live Tracker</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Players <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="players">All Player Profiles</a>
+        <a href="player-scottie-scheffler">Scottie Scheffler</a>
+        <a href="player-tiger-woods">Tiger Woods</a>
+        <a href="player-xander-schauffele">Xander Schauffele</a>
+        <a href="player-rory-mcilroy">Rory McIlroy</a>
+        <a href="player-collin-morikawa">Collin Morikawa</a>
+        <a href="player-justin-thomas">Justin Thomas</a>
+        <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+        <a href="player-jordan-spieth">Jordan Spieth</a>
+      </div>
+    </div>
     <div class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-menu">
@@ -356,6 +374,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <a href="weekly-picks">Weekly Picks</a>
   <a href="courses">Courses</a>
   <a href="picks">Live Tracker</a>
+  <span class="mob-head">Players</span>
+  <a href="players">All Player Profiles</a>
+  <a href="player-scottie-scheffler">Scottie Scheffler</a>
+  <a href="player-tiger-woods">Tiger Woods</a>
+  <a href="player-xander-schauffele" class="active">Xander Schauffele</a>
+  <a href="player-rory-mcilroy">Rory McIlroy</a>
+  <a href="player-collin-morikawa">Collin Morikawa</a>
+  <a href="player-justin-thomas">Justin Thomas</a>
+  <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+  <a href="player-jordan-spieth">Jordan Spieth</a>
   <span class="mob-head">Learn</span>
   <a href="the-approach-shot">The Approach Shot</a>
   <a href="pga-tour-betting-guide">Betting Guides</a>
@@ -371,6 +399,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <h1>Xander <span>Schauffele</span></h1>
 <p class="lede">The most complete profile in the model after Scheffler, and the player the rankings most often park at No. 2. Schauffele rarely gives the model a reason to love him at a big price. He also rarely gives it a reason to look away.</p>
 <div class="stat-row"><div><b>33</b><span>Age</span></div><div><b>No. 8</b><span>World ranking</span></div><div><b>10</b><span>PGA Tour wins</span></div><div><b>2015</b><span>Turned pro</span></div></div>
+<figure class="p-photo tall"><img src="player-xander-schauffele.jpg" alt="Xander Schauffele" loading="lazy"><figcaption>Photo: Bryan Berlin, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
 <h2>How the model sees him</h2>
 <p>Driving-led balance. In the Hero World Challenge 2026 workbook his SG: Off the Tee blend was <strong>+0.861, the best in the field at the 100th percentile</strong>, with SG: Approach +0.736 (90th percentile) right behind it. The putter is the ordinary part: SG: Putting +0.170, 47th percentile in that field. His profile has no hole the model can attack, which is why his L1 scores travel from course to course better than almost anyone's.</p>
 <h2>StrokesEdge history</h2>

@@ -318,7 +318,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 .stat-row.c3{grid-template-columns:repeat(3,1fr)}
 .src{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;line-height:1.7;margin-top:1.5rem}
-</style>
+
+.p-photo{margin:0 0 2rem}
+.p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
+.p-photo.tall img{object-position:center 20%}
+.p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -333,6 +337,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
     <a href="courses" class="nav-link">Courses</a>
     <a href="picks" class="nav-link">Live Tracker</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Players <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="players">All Player Profiles</a>
+        <a href="player-scottie-scheffler">Scottie Scheffler</a>
+        <a href="player-tiger-woods">Tiger Woods</a>
+        <a href="player-xander-schauffele">Xander Schauffele</a>
+        <a href="player-rory-mcilroy">Rory McIlroy</a>
+        <a href="player-collin-morikawa">Collin Morikawa</a>
+        <a href="player-justin-thomas">Justin Thomas</a>
+        <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+        <a href="player-jordan-spieth">Jordan Spieth</a>
+      </div>
+    </div>
     <div class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-menu">
@@ -356,6 +374,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <a href="weekly-picks">Weekly Picks</a>
   <a href="courses">Courses</a>
   <a href="picks">Live Tracker</a>
+  <span class="mob-head">Players</span>
+  <a href="players">All Player Profiles</a>
+  <a href="player-scottie-scheffler" class="active">Scottie Scheffler</a>
+  <a href="player-tiger-woods">Tiger Woods</a>
+  <a href="player-xander-schauffele">Xander Schauffele</a>
+  <a href="player-rory-mcilroy">Rory McIlroy</a>
+  <a href="player-collin-morikawa">Collin Morikawa</a>
+  <a href="player-justin-thomas">Justin Thomas</a>
+  <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+  <a href="player-jordan-spieth">Jordan Spieth</a>
   <span class="mob-head">Learn</span>
   <a href="the-approach-shot">The Approach Shot</a>
   <a href="pga-tour-betting-guide">Betting Guides</a>
@@ -371,6 +399,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <h1>Scottie <span>Scheffler</span></h1>
 <p class="lede">The model's default No. 1. Scheffler is the player the StrokesEdge rankings start with most weeks, and the betting question is almost never whether he is the best player in the field. It is whether the market has already priced that in.</p>
 <div class="stat-row"><div><b>30</b><span>Age</span></div><div><b>No. 1</b><span>World ranking</span></div><div><b>22</b><span>PGA Tour wins</span></div><div><b>2018</b><span>Turned pro</span></div></div>
+<figure class="p-photo"><img src="player-scottie-scheffler.jpg" alt="Scottie Scheffler" loading="lazy"><figcaption>Photo: Chris Waugaman, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
 <h2>How the model sees him</h2>
 <p>Approach-led, and elite nearly everywhere else. In the Hero World Challenge 2026 workbook, his blended strokes-gained line reads <strong>SG: Approach +1.175</strong>, the best in that field at the 100th percentile, with SG: Off the Tee +0.754 (95th percentile), SG: Putting +0.548 (90th) and SG: Around the Green +0.347 behind it. Three categories at that level in the same week is the profile the model is built to reward, because SG: Approach carries the heaviest weight in the rankings most weeks.</p>
 <p>The one soft spot the model flags is translation, not talent: at Albany his course-fit approach component sat near the bottom of the field even while his raw approach number led it. When the course-fit pieces disagree with the skill ratings, the model still ranks him first. It just narrows the edge.</p>

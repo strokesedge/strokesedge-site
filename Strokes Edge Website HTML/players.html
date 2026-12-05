@@ -318,7 +318,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 .stat-row.c3{grid-template-columns:repeat(3,1fr)}
 .src{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;line-height:1.7;margin-top:1.5rem}
-</style>
+
+.related a img.p-thumb{display:block;width:100%;height:150px;object-fit:cover;border-radius:3px;margin-bottom:.65rem}
+.related a img.p-thumb.tall{object-position:center 20%}</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -333,6 +335,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
     <a href="courses" class="nav-link">Courses</a>
     <a href="picks" class="nav-link">Live Tracker</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Players <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="players">All Player Profiles</a>
+        <a href="player-scottie-scheffler">Scottie Scheffler</a>
+        <a href="player-tiger-woods">Tiger Woods</a>
+        <a href="player-xander-schauffele">Xander Schauffele</a>
+        <a href="player-rory-mcilroy">Rory McIlroy</a>
+        <a href="player-collin-morikawa">Collin Morikawa</a>
+        <a href="player-justin-thomas">Justin Thomas</a>
+        <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+        <a href="player-jordan-spieth">Jordan Spieth</a>
+      </div>
+    </div>
     <div class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-menu">
@@ -356,6 +372,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <a href="weekly-picks">Weekly Picks</a>
   <a href="courses">Courses</a>
   <a href="picks">Live Tracker</a>
+  <span class="mob-head">Players</span>
+  <a href="players" class="active">All Player Profiles</a>
+  <a href="player-scottie-scheffler">Scottie Scheffler</a>
+  <a href="player-tiger-woods">Tiger Woods</a>
+  <a href="player-xander-schauffele">Xander Schauffele</a>
+  <a href="player-rory-mcilroy">Rory McIlroy</a>
+  <a href="player-collin-morikawa">Collin Morikawa</a>
+  <a href="player-justin-thomas">Justin Thomas</a>
+  <a href="player-hideki-matsuyama">Hideki Matsuyama</a>
+  <a href="player-jordan-spieth">Jordan Spieth</a>
   <span class="mob-head">Learn</span>
   <a href="the-approach-shot">The Approach Shot</a>
   <a href="pga-tour-betting-guide">Betting Guides</a>
@@ -370,7 +396,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="eyebrow">Players</div>
 <h1>PGA Tour <span>Player Profiles</span></h1>
 <p class="lede">How the StrokesEdge model sees the players who decide its cards: the strokes-gained shape, the courses that fit, and the published record of how the model has priced each man, plays and fades alike. Profiles are analysis and opinion, updated as new model output is published.</p>
-<div class="related"><a href="player-scottie-scheffler">Scottie Scheffler<small>Approach-led, elite across the bag. The model's default No. 1.</small><small>Age 30 · World No. 1 · 22 wins</small></a><a href="player-tiger-woods">Tiger Woods<small>Watch List only. No current strokes-gained sample exists.</small><small>Age 50 · 82 wins · 15 majors</small></a><a href="player-xander-schauffele">Xander Schauffele<small>Driving-led balance, no weak leg. Usually the model's No. 2.</small><small>Age 33 · World No. 8 · 10 wins</small></a><a href="player-rory-mcilroy">Rory McIlroy<small>Power-led ceiling, and the model's most faded price of 2026.</small><small>Age 37 · World No. 2 · 30 wins</small></a><a href="player-collin-morikawa">Collin Morikawa<small>The Tour's No. 1 approach game, held back only by distance.</small><small>Age 29 · World No. 13 · 7 wins</small></a><a href="player-justin-thomas">Justin Thomas<small>Short-game-led, good everywhere, a price question most weeks.</small><small>Age 33 · World No. 33 · 16 wins</small></a><a href="player-hideki-matsuyama">Hideki Matsuyama<small>Approach and scrambling carry a cold putter. Price decides.</small><small>Age 34 · World No. 29 · 11 wins</small></a><a href="player-jordan-spieth">Jordan Spieth<small>Iron play and scrambling archetype. Not a recent model card.</small><small>Age 33 · World No. 72 · 13 wins</small></a></div>
+<div class="related"><a href="player-scottie-scheffler"><img class="p-thumb" src="player-scottie-scheffler.jpg" alt="Scottie Scheffler" loading="lazy">Scottie Scheffler<small>Approach-led, elite across the bag. The model's default No. 1.</small><small>Age 30 · World No. 1 · 22 wins</small></a><a href="player-tiger-woods"><img class="p-thumb" src="player-tiger-woods.jpg" alt="Tiger Woods" loading="lazy">Tiger Woods<small>Watch List only. No current strokes-gained sample exists.</small><small>Age 50 · 82 wins · 15 majors</small></a><a href="player-xander-schauffele"><img class="p-thumb tall" src="player-xander-schauffele.jpg" alt="Xander Schauffele" loading="lazy">Xander Schauffele<small>Driving-led balance, no weak leg. Usually the model's No. 2.</small><small>Age 33 · World No. 8 · 10 wins</small></a><a href="player-rory-mcilroy"><img class="p-thumb" src="player-rory-mcilroy.jpg" alt="Rory McIlroy" loading="lazy">Rory McIlroy<small>Power-led ceiling, and the model's most faded price of 2026.</small><small>Age 37 · World No. 2 · 30 wins</small></a><a href="player-collin-morikawa"><img class="p-thumb tall" src="player-collin-morikawa.jpg" alt="Collin Morikawa" loading="lazy">Collin Morikawa<small>The Tour's No. 1 approach game, held back only by distance.</small><small>Age 29 · World No. 13 · 7 wins</small></a><a href="player-justin-thomas"><img class="p-thumb" src="player-justin-thomas.jpg" alt="Justin Thomas" loading="lazy">Justin Thomas<small>Short-game-led, good everywhere, a price question most weeks.</small><small>Age 33 · World No. 33 · 16 wins</small></a><a href="player-hideki-matsuyama"><img class="p-thumb tall" src="player-hideki-matsuyama.jpg" alt="Hideki Matsuyama" loading="lazy">Hideki Matsuyama<small>Approach and scrambling carry a cold putter. Price decides.</small><small>Age 34 · World No. 29 · 11 wins</small></a><a href="player-jordan-spieth"><img class="p-thumb" src="player-jordan-spieth.jpg" alt="Jordan Spieth" loading="lazy">Jordan Spieth<small>Iron play and scrambling archetype. Not a recent model card.</small><small>Age 33 · World No. 72 · 13 wins</small></a></div>
+<p class="src">Photos, via Wikimedia Commons: Scottie Scheffler by Chris Waugaman, CC BY-SA 4.0. Tiger Woods by Peter Brown (Peetlesnumber1), CC BY-SA 4.0. Xander Schauffele by Bryan Berlin, CC BY-SA 4.0. Rory McIlroy by Cem0030, CC BY-SA 4.0. Collin Morikawa by WSCS Sheboygan, CC BY 3.0. Justin Thomas by the 8th Theater Sustainment Command (U.S. Army), public domain. Hideki Matsuyama by Srixon/Cleveland Golf, CC BY-SA 4.0. Jordan Spieth by Peter Brown (Peetlesnumber1), CC BY-SA 4.0.</p>
 <h2>How to read a profile</h2>
 <p>Every profile runs the same three questions. <strong>How the model sees him</strong> is the strokes-gained shape, from Data Golf skill ratings as the model blends them. <strong>StrokesEdge history</strong> is the published record: the events where the model made him a play, a fade, or a watch list name, dated and priced as they ran. <strong>Where he fits</strong> is the course-fit read, the venues where that shape gains and loses value. When a player has no recent card, the profile says so.</p>
 <div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
