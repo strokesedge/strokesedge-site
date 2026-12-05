@@ -323,6 +323,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
 .p-photo.tall img{object-position:center 20%}
 .p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -397,13 +420,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main>
 <div class="eyebrow">Player Profile</div>
 <h1>Tiger <span>Woods</span></h1>
-<p class="lede">The one player in this series the model refuses to rank. Woods returned at the Hero World Challenge 2026 after 867 days away from competitive golf, and the model's honest answer was the same as the market's: nobody has the data to price him.</p>
-<div class="stat-row"><div><b>50</b><span>Age</span></div><div><b>82</b><span>PGA Tour wins</span></div><div><b>15</b><span>Major titles</span></div><div><b>1996</b><span>Turned pro</span></div></div>
 <figure class="p-photo"><img src="player-tiger-woods.jpg" alt="Tiger Woods" loading="lazy"><figcaption>Photo: Peter Brown (Peetlesnumber1), CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-<h2>How the model sees him</h2>
-<p>There is no current strokes-gained shape to describe, and this page will not invent one. The model scores players on Data Golf skill ratings blended with recent competitive form. Woods has no current Data Golf skill rating and no recent competitive rounds to blend, so there is no L1 score for him and no strokes-gained baseline. PGA Tour's own profile currently lists no world ranking for him. What exists is a career record, 82 PGA Tour wins and 15 majors, and a set of practice reports. The model does not score practice reports.</p>
-<h2>StrokesEdge history</h2>
-<p>At the <strong>Hero World Challenge 2026</strong> Woods sat on the model's <strong>Watch List only, flagged insufficient sample</strong>, listed at +17500 to win and +600 for a Top 10 in the published StrokesEdge Tiger analysis of December 2026. The books could not agree on him either: his outright price was spotted anywhere from +7800 to +17500 depending on the book, a spread you almost never see in a 20-man field. StrokesEdge's position, published before the tournament: anyone quoting a precise number on Tiger Woods this week is making it up.</p>
+<div class="stat-row"><div><b>82</b><span>PGA Tour wins</span></div><div><b>15</b><span>Major titles</span></div><div><b>Watch List</b><span>Model status &middot; Hero 2026</span></div><div><b>867</b><span>Days away before the Hero return</span></div></div>
+<h2>Model status</h2>
+<div class="ks">
+<p style="margin:.6rem 0;line-height:1.65">The model does not score Tiger Woods this week. He has no current Data Golf skill rating and no reliable strokes-gained sample, with no competitive rounds between July 2024 and the Hero return, so there is no L1 score and no percentile chart for him. He sits on the model's Watch List only, flagged insufficient sample.</p>
+<div class="tablewrap"><table>
+<tr><th>Market</th><th>Watch List price (FD)</th></tr>
+<tr><td>Win</td><td>+17500</td></tr>
+<tr><td>Top 10</td><td>+600</td></tr>
+</table></div>
+</div>
+<p class="ks-note">Watch List prices from the StrokesEdge Hero World Challenge 2026 model workbook (Watch List), FanDuel.</p>
+<h2>Model history</h2>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Model rank</th><th>Model edge</th><th>What happened</th></tr>
+<tr><td>Hero World Challenge 2026</td><td>Watch List</td><td>&mdash;</td><td>Watch List only, flagged insufficient sample, at +17500 to win and +600 for a Top 10. The books could not agree on him either: his outright price was spotted anywhere from +7800 to +17500 depending on the book.</td></tr></table></div>
 <h2>Where he fits</h2>
 <p>Albany is his own event, a 20-man no-cut field he hosts and has won five times, and it is the softest possible landing for a comeback: four guaranteed rounds, no cut pressure, a course he knows. Beyond this week there is no model fit to describe until a strokes-gained sample exists. If he plays a run of events in 2027 and the data builds, this page gets a real profile. Until then it stays a watch list entry, on purpose.</p>
 <h2>Keep reading</h2>

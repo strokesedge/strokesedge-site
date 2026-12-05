@@ -323,6 +323,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
 .p-photo.tall img{object-position:center 20%}
 .p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -397,13 +420,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main>
 <div class="eyebrow">Player Profile</div>
 <h1>Hideki <span>Matsuyama</span></h1>
-<p class="lede">The defending Hero World Challenge champion, and a standing lesson in the difference between a good player and a good price. The model rates Matsuyama's ball-striking. It keeps refusing to pay retail for it.</p>
-<div class="stat-row"><div><b>34</b><span>Age</span></div><div><b>No. 29</b><span>World ranking</span></div><div><b>11</b><span>PGA Tour wins</span></div><div><b>2013</b><span>Turned pro</span></div></div>
 <figure class="p-photo tall"><img src="player-hideki-matsuyama.jpg" alt="Hideki Matsuyama" loading="lazy"><figcaption>Photo: Srixon/Cleveland Golf, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-<h2>How the model sees him</h2>
-<p>Approach and short game carry him; the putter and the driver are the drag. In the Hero World Challenge 2026 workbook his blends read <strong>SG: Approach +0.522 and SG: Around the Green +0.317</strong>, against SG: Off the Tee +0.153 (26th percentile in that field) and SG: Putting +0.051 (21st). The BMW Championship 2026 analysis had the same shape at a higher level, SG: Approach +0.724 and SG: Around the Green +0.459, good for the model's No. 3 ranking that week. When the putter merely breaks even, the rest of the profile contends.</p>
-<h2>StrokesEdge history</h2>
-<p>At the <strong>Hero World Challenge 2026</strong>, where he arrived as the defending champion after beating Alex Noren in a playoff at 22 under in 2025, the model ranked him No. 15 of 19 and listed him as a <strong>fade, outright winner only</strong>, at +2000 (published December 2026, -3.38% win edge). His Top 5 (+270) and Top 10 (-125) finish markets stayed viable, and the analysis said so in the same breath. At the Baycurrent Classic 2026 he was also an outright-only fade (-2.24% edge). Set against that, the BMW No. 3 ranking shows the model's actual view: price him like a ball-striker with a cold putter and he is a play; price him like a favorite and he is not.</p>
+<div class="stat-row"><div><b>No. 29</b><span>World ranking</span></div><div><b>11</b><span>PGA Tour wins</span></div><div><b>No. 15</b><span>Model rank &middot; Hero 2026</span></div><div><b>1.38%</b><span>Model win prob &middot; Mkt 4.76%</span></div></div>
+<h2>Key stats</h2>
+<p class="ks-cap">Model stat profile &mdash; Hero World Challenge 2026 field, Data Golf blend (60/40 L30)</p>
+<div class="ks">
+<div class="ks-row"><div class="ks-name">SG: Approach<span class="ks-w">22% model weight</span></div><div class="ks-val">+0.522</div><div class="ks-track"><i class="ks-fill" style="width:44%"></i></div><div class="ks-pct">44th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Off the Tee<span class="ks-w">16% model weight</span></div><div class="ks-val">+0.153</div><div class="ks-track"><i class="ks-fill" style="width:26%"></i></div><div class="ks-pct">26th</div></div>
+<div class="ks-row"><div class="ks-name">SG: Putting<span class="ks-w">12% model weight</span></div><div class="ks-val">+0.051</div><div class="ks-track"><i class="ks-fill" style="width:21%"></i></div><div class="ks-pct">21st</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Approach<span class="ks-w">10% model weight</span></div><div class="ks-val">-0.000574</div><div class="ks-track"><i class="ks-fill" style="width:50%"></i></div><div class="ks-pct">50th</div></div>
+<div class="ks-row"><div class="ks-name">Course History<span class="ks-w">8% model weight</span></div><div class="ks-val">-0.00993</div><div class="ks-track"><i class="ks-fill" style="width:11%"></i></div><div class="ks-pct">11th</div></div>
+<div class="ks-row"><div class="ks-name">Driving Distance Fit<span class="ks-w">8% model weight</span></div><div class="ks-val">+0.00428</div><div class="ks-track"><i class="ks-fill" style="width:72%"></i></div><div class="ks-pct">72nd</div></div>
+<div class="ks-row"><div class="ks-name">SG: Around the Green<span class="ks-w">8% model weight</span></div><div class="ks-val">+0.317</div><div class="ks-track"><i class="ks-fill" style="width:83%"></i></div><div class="ks-pct">83rd</div></div>
+<div class="ks-row"><div class="ks-name">Course-Fit Short Game<span class="ks-w">6% model weight</span></div><div class="ks-val">-0.0155</div><div class="ks-track"><i class="ks-fill" style="width:44%"></i></div><div class="ks-pct">44th</div></div>
+<div class="ks-row"><div class="ks-name">Proximity 150-200, Fairway<span class="ks-w">6% model weight</span></div><div class="ks-val">+0.039</div><div class="ks-track"><i class="ks-fill" style="width:83%"></i></div><div class="ks-pct">83rd</div></div>
+<div class="ks-row"><div class="ks-name">Course Experience<span class="ks-w">4% model weight</span></div><div class="ks-val">+0.0764</div><div class="ks-track"><i class="ks-fill" style="width:78%"></i></div><div class="ks-pct">78th</div></div>
+</div>
+<p class="ks-note">Values from the StrokesEdge Hero World Challenge 2026 model workbook (Model Rankings). Percentiles are within this event's scored field, computed from the StrokesEdge model workbook; where StrokesEdge's published analysis states a percentile for a component, that published figure is shown.</p>
+<h2>Model history</h2>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Model rank</th><th>Model edge</th><th>What happened</th></tr>
+<tr><td>Hero World Challenge 2026</td><td>No. 15</td><td>-3.38%</td><td>Fade, outright winner only, at +2000, as the defending champion. His Top 5 (+270) and Top 10 (-125) finish markets stayed viable.</td></tr><tr><td>Baycurrent Classic 2026</td><td>Outright fade</td><td>-2.24%</td><td>Outright-only fade. The fade applies to the outright market only.</td></tr><tr><td>BMW Championship 2026</td><td>No. 3</td><td>&mdash;</td><td>The model's No. 3 that week, on SG: Approach +0.724 and SG: Around the Green +0.459. Price him like a ball-striker with a cold putter and he is a play; price him like a favorite and he is not.</td></tr></table></div>
 <h2>Where he fits</h2>
 <p>Approach-led venues and scrambling tests, courses where around-the-green skill covers for a quiet week with the putter, and repeat venues where his course history is deep. He is a harder fit where the week becomes a putting contest on fast greens, because that asks his weakest category to do the deciding.</p>
 <h2>Keep reading</h2>

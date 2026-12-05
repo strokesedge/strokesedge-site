@@ -323,6 +323,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
 .p-photo.tall img{object-position:center 20%}
 .p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+</style>
 </head><body>
 <nav>
   <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
@@ -397,15 +420,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <main>
 <div class="eyebrow">Player Profile</div>
 <h1>Collin <span>Morikawa</span></h1>
-<p class="lede">The purest iron player the model measures. Morikawa's profile is a spike: the best approach game on Tour attached to one of its shorter drivers, and his ranking every week is a negotiation between the two.</p>
-<div class="stat-row"><div><b>29</b><span>Age</span></div><div><b>No. 13</b><span>World ranking</span></div><div><b>7</b><span>PGA Tour wins</span></div><div><b>2019</b><span>Turned pro</span></div></div>
 <figure class="p-photo tall"><img src="player-collin-morikawa.jpg" alt="Collin Morikawa" loading="lazy"><figcaption>Photo: WSCS Sheboygan, CC BY 3.0, via Wikimedia Commons</figcaption></figure>
-<h2>How the model sees him</h2>
-<p>Approach-led to a degree nobody else in this series matches. The model's 2026 analyses repeatedly scored him <strong>No. 1 on the PGA Tour in SG: Approach</strong>: +1.136 in the Cadillac Championship analysis, +1.066 per round in the RBC Heritage analysis. The counterweight is distance: that same Cadillac analysis had him 89th in driving distance at 302.3 yards. On courses with a distance gate in the model's winner profile, that one number is what holds his rank down. Everywhere else, the iron play carries him.</p>
-<h2>StrokesEdge history</h2>
-<p>The model's record on him runs both ways, which is what a price-driven record looks like. At <strong>The Open Championship 2026</strong> he was the model's No. 4 with a +1.93% win edge and cleared every gate. In the archived <strong>CJ Cup Byron Nelson 2025</strong> analysis he was the model's No. 2 and a play at +1800, called the clearest positive edge on that card at +2.10%. At the RBC Heritage 2026 the card played his Top 10. And at the Cadillac Championship 2026 the model faded his outright at +2200 (Top 10 still valid), because the distance gate at that course capped what his approach game could earn. He won at Pebble Beach in February 2026, his seventh Tour title, on a coastal course where the irons could do the talking.</p>
+<div class="stat-row"><div><b>No. 13</b><span>World ranking</span></div><div><b>7</b><span>PGA Tour wins</span></div><div><b>No. 4</b><span>Model rank &middot; The Open 2026</span></div><div><b>+1.93%</b><span>Model edge &middot; The Open 2026</span></div></div>
+<h2>Key stats</h2>
+<p class="ks-cap">Published model figures &mdash; no percentile chart for this profile</p>
+<div class="tablewrap"><table>
+<tr><th>Stat</th><th>Published figure</th></tr>
+<tr><td>SG: Approach</td><td>+1.136 per round (Cadillac Championship 2026 analysis), scored No. 1 on the PGA Tour</td></tr>
+<tr><td>SG: Approach</td><td>+1.066 per round (RBC Heritage 2026 analysis)</td></tr>
+<tr><td>Driving distance</td><td>302.3 yards, 89th (Cadillac Championship 2026 analysis)</td></tr>
+</table></div>
+<p class="ks-note">The model has not scored Morikawa in a recent workbook field, so this profile carries the published figures above only, with no percentile chart. When the model scores him in a field, the chart joins this page.</p>
+<h2>Model history</h2>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Model rank</th><th>Model edge</th><th>What happened</th></tr>
+<tr><td>The Open Championship 2026</td><td>No. 4</td><td>+1.93%</td><td>The model's No. 4, and he cleared every gate.</td></tr><tr><td>CJ Cup Byron Nelson 2025</td><td>No. 2</td><td>+2.10%</td><td>A play at +1800, called the clearest positive edge on that card.</td></tr><tr><td>RBC Heritage 2026</td><td>&mdash;</td><td>&mdash;</td><td>The card played his Top 10.</td></tr><tr><td>Cadillac Championship 2026</td><td>Outright fade</td><td>&mdash;</td><td>Outright fade at +2200, because the distance gate at that course capped what his approach game could earn. His Top 10 stayed valid.</td></tr></table></div>
 <h2>Where he fits</h2>
-<p>Second-shot courses: Harbour Town-style positional tests, firm and windy venues where proximity from the fairway is the separator, and anywhere the model weights approach over distance. He is a harder fit at long, par-5-heavy bombers' tracks, where the field reaches greens he has to lay up short of.</p>
+<p>Second-shot courses: Harbour Town-style positional tests, firm and windy venues where proximity from the fairway is the separator, and anywhere the model weights approach over distance. He is a harder fit at long, par-5-heavy bombers' tracks, where the field reaches greens he has to lay up short of. He won at Pebble Beach in February 2026, his seventh Tour title, on a coastal course where the irons could do the talking.</p>
 <h2>Keep reading</h2>
 <div class="related"><a href="analysis">This Week's Analysis<small>The current model card</small></a><a href="picks">Pick Tracker<small>Every bet, live from the sheet</small></a><a href="players">Player Profiles<small>Every profile in this series</small></a></div>
 <div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
