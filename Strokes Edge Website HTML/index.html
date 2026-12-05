@@ -871,7 +871,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
     tag.textContent=d.status==='IN_PROGRESS'?'Live':'Latest';
     ev.textContent=d.tournament+(d.round?' \u00b7 Round '+d.round:'');
     top.textContent='';
-    ps.slice(0,3).forEach(function(p,i){
+    ps.slice(0,5).forEach(function(p,i){
       if(i)top.appendChild(document.createTextNode(' \u00b7 '));
       top.appendChild(document.createTextNode(p.pos+'. '+p.name+' '));
       var b=document.createElement('b');b.textContent=p.total;top.appendChild(b);
