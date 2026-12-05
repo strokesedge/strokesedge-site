@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free PGA Tour betting picks, odds analysis and course guides every week. A strokes gained model, course-fit profiles and a public bet tracker.">
+<title>PGA Tour Betting Picks, Odds &amp; Analysis | StrokesEdge</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://strokesedge.com/">
+<meta property="og:title" content="PGA Tour Betting Picks, Odds &amp; Analysis | StrokesEdge">
+<meta property="og:description" content="Free PGA Tour betting picks, odds analysis and course guides every week. A strokes gained model, course-fit profiles and a public bet tracker.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="PGA Tour Betting Picks, Odds &amp; Analysis | StrokesEdge">
+<meta name="twitter:description" content="Free PGA Tour betting picks, odds analysis and course guides every week. A strokes gained model, course-fit profiles and a public bet tracker.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://strokesedge.com/#org", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": "https://strokesedge.com/favicon-512x512.png", "sameAs": ["https://strokesedge.substack.com", "https://x.com/StrokesEdge"]}, {"@type": "WebSite", "@id": "https://strokesedge.com/#website", "url": "https://strokesedge.com/", "name": "StrokesEdge", "description": "Free PGA Tour betting picks, odds analysis and course guides every week. A strokes gained model, course-fit profiles and a public bet tracker.", "publisher": {"@id": "https://strokesedge.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best way to find value in PGA Tour betting?", "acceptedAnswer": {"@type": "Answer", "text": "Compare a player's strokes gained profile to what the course demands, then compare the model's win probability to the sportsbook price. A bet only has value when the model probability is higher than the price implies. StrokesEdge screens every player in the field this way each week."}}, {"@type": "Question", "name": "What is StrokesEdge?", "acceptedAnswer": {"@type": "Answer", "text": "StrokesEdge is a quantitative PGA Tour betting analysis site. It publishes a free picks article every tournament week, course betting guides, a strokes gained model methodology, and a public tracker of every bet."}}, {"@type": "Question", "name": "Are the PGA Tour betting picks free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The weekly picks article is free on the StrokesEdge Substack, and the top of every analysis page is free. The full model workbook with rankings for the whole field is $10 per week, or included with the $19.99 monthly membership."}}, {"@type": "Question", "name": "Which stats matter most for PGA Tour betting?", "acceptedAnswer": {"@type": "Answer", "text": "It changes by course. Strokes gained approach is the most common predictor, but the model re-weights approach, off the tee, around the green, putting and course fit for each venue. The methodology page shows how."}}, {"@type": "Question", "name": "Does StrokesEdge publish its results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every bet is logged on the public pick tracker with odds, wager and result, wins and losses included."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap">
+<style>
+/* Layout: mobile-first single column. Full-bleed type hero with a WebGL golf ball breaking out of the grid on desktop, an asymmetric "model desk" bento, a long editorial column with margin notes, then two equal membership paths. */
+:root{
+  --ink:#050807;--deep:#09110d;--panel:#0d1a14;--panel2:#10211a;
+  --line:rgba(0,230,118,.16);--line2:rgba(232,239,233,.09);
+  --mint:#00e676;--mint-d:#00b85c;--bone:#e8efe9;--dim:#8da398;--amber:#ffb547;
+  --f-display:'Archivo','Arial Narrow',sans-serif;--f-serif:'Instrument Serif',Georgia,serif;--f-body:'Outfit','Helvetica Neue',sans-serif;--f-mono:'DM Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--f-body);font-weight:300;font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,canvas{max-width:100%}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(5,8,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.top.s{border-color:var(--line2);background:rgba(5,8,7,.94)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:45}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;transition:padding .3s}
+.top.s .nav{padding-block:10px}
+.logo{font:800 20px/1 var(--f-display);font-stretch:118%;letter-spacing:-.02em;text-decoration:none}
+.logo b{color:var(--mint);font-weight:800}
+.links{display:none;align-items:center;gap:28px}
+.links a{font:400 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--dim);transition:color .2s}
+.links a:hover{color:var(--bone)}
+.navbtn{border:1px solid var(--mint);color:var(--mint)!important;padding:11px 16px;border-radius:2px}
+.navbtn:hover{background:rgba(0,230,118,.1)}
+.burger{background:none;border:0;color:var(--bone);cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px}
+.burger span{display:block;width:24px;height:2px;background:currentColor;transition:transform .25s,opacity .25s}
+.burger.o span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.o span:nth-child(2){opacity:0}
+.burger.o span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob{display:none;flex-direction:column;border-top:1px solid var(--line2);padding-block:8px 18px}
+.mob.o{display:flex}
+.mob a{font:400 14px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:15px 0;border-bottom:1px solid var(--line2);color:var(--dim)}
+.mob a.pri{color:var(--mint)}
+@media(max-width:860px){.links{display:none!important}}
+@media(min-width:861px){.links{display:flex}.burger,.mob{display:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:44px 28px}
+.hero::before{content:"";position:absolute;width:140vw;height:140vw;max-width:1500px;max-height:1500px;right:-45%;top:-8%;background:radial-gradient(closest-side,rgba(0,230,118,.22),rgba(0,230,118,.07) 45%,transparent 72%);pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:20px}
+.kick{display:block;font:400 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+h1{margin:0;font:800 clamp(46px,12.5vw,100px)/.9 var(--f-display);font-stretch:112%;letter-spacing:-.045em;text-wrap:balance}
+h1 em{font:italic 400 1.04em/.9 var(--f-serif);letter-spacing:-.02em;color:var(--mint);display:inline-block;animation:wipe 1.1s .35s cubic-bezier(.2,.7,.1,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sub{max-width:520px;font-size:19px;color:var(--dim);margin:26px 0 30px}
+.sub strong{color:var(--bone);font-weight:400}
+.ctas{display:grid;gap:12px;max-width:560px}
+.btn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;font:500 13px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:19px 20px;border:1px solid var(--mint);border-radius:2px;overflow:hidden;isolation:isolate;transition:color .25s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--mint);transform:translateX(-101%);transition:transform .35s cubic-bezier(.2,.7,.1,1);z-index:-1}
+.btn span.a{transition:transform .25s}
+.btn.fill{background:var(--mint);color:#031008}
+.btn.fill::before{background:var(--bone)}
+.btn.line{color:var(--mint)}
+.btn.line:hover{color:#031008}
+.btn:hover::before{transform:translateX(0)}
+.btn:hover span.a{transform:translateX(5px)}
+.note{margin-top:14px;font:400 12px/1.5 var(--f-mono);letter-spacing:.08em;color:var(--dim)}
+.note a{color:var(--bone)}
+.stage{position:relative;aspect-ratio:1/1;max-width:560px;margin:0 auto;width:100%}
+#ball{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#d9e4dc 40%,#7f958a 78%,#2a3a32);box-shadow:0 0 90px rgba(0,230,118,.35);display:none}
+.nogl .fallback{display:block}
+.nogl #ball{display:none}
+.call{display:none}
+.src{margin-top:34px;padding-top:18px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:6px 26px;font:400 12px/1.5 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media(min-width:861px){
+  .hero{padding-block:72px 40px}
+  .hero-grid{grid-template-columns:1.12fr .88fr;align-items:center;gap:0}
+  .copy{position:relative;z-index:2}
+  .stage{max-width:none;width:116%;margin-left:-4%;margin-right:-12%}
+  .ctas{grid-template-columns:1fr 1fr;max-width:640px}
+  .call{display:block;position:absolute;z-index:3;font:400 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+  .call b{display:block;color:var(--mint);font-weight:500;font-size:22px;letter-spacing:0;font-family:var(--f-display);font-stretch:110%}
+  .call::before{content:"";position:absolute;height:1px;background:var(--mint);opacity:.6;top:12px}
+  .c1{left:4%;top:20%;padding-left:0}.c1::before{left:calc(100% + 10px);width:86px}
+  .c2{left:2%;bottom:24%}.c2::before{left:calc(100% + 10px);width:120px}
+  .c3{right:10%;top:2%;text-align:right}.c3::before{right:calc(100% + 10px);width:70px}
+}
+
+/* sections shared */
+section{position:relative}
+.eb{display:flex;align-items:center;gap:12px;font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+.eb::after{content:"";flex:0 0 44px;height:1px;background:var(--line)}
+h2{margin:0 0 20px;font:800 clamp(34px,8vw,76px)/.95 var(--f-display);font-stretch:108%;letter-spacing:-.035em;text-wrap:balance}
+h2 em{font:italic 400 1.05em/.9 var(--f-serif);color:var(--mint);letter-spacing:-.01em}
+
+/* model desk */
+.desk{margin-top:56px;background:linear-gradient(180deg,var(--deep),var(--ink));border-block:1px solid var(--line2);padding-block:64px}
+.desk-h{display:grid;gap:8px;margin-bottom:34px}
+.desk-h p{margin:0;color:var(--dim);max-width:520px}
+.bento{display:grid;gap:12px}
+.cell{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:22px;position:relative}
+.cell h3{margin:0 0 18px;font:400 12px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.gauge{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:end;margin-bottom:20px}
+.gauge:last-child{margin-bottom:0}
+.gauge span{font:400 14px/1.2 var(--f-body);color:var(--bone)}
+.gauge b{font:800 30px/.9 var(--f-display);font-stretch:110%;letter-spacing:-.03em;color:var(--mint);font-variant-numeric:tabular-nums}
+.ticks{grid-column:1/-1;position:relative;height:18px;background:repeating-linear-gradient(90deg,rgba(232,239,233,.16) 0 2px,transparent 2px 7px)}
+.ticks i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 7px);transition:width 1.1s cubic-bezier(.2,.7,.1,1)}
+.arm .ticks i{width:0}
+.arm.in .ticks i{width:var(--w)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fact b{display:block;font:800 clamp(28px,7vw,44px)/1 var(--f-display);font-stretch:112%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fact span{font:400 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.go{display:flex;flex-direction:column;justify-content:space-between;gap:48px;text-decoration:none;min-height:190px;transition:border-color .25s,background .25s}
+.go:hover{border-color:var(--mint);background:var(--panel2)}
+.go strong{font:800 clamp(24px,5vw,34px)/1.02 var(--f-display);font-stretch:108%;letter-spacing:-.03em;font-weight:800}
+.go .arrow{font:400 28px/1 var(--f-body);color:var(--mint);transition:transform .25s}
+.go:hover .arrow{transform:translate(5px,-5px)}
+.go small{display:block;font:400 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
+@media(min-width:861px){
+  .desk-h{grid-template-columns:1.2fr .8fr;align-items:end}
+  .bento{grid-template-columns:repeat(12,1fr)}
+  .b-w{grid-column:span 7;grid-row:span 2}
+  .b-f{grid-column:span 5}
+  .b-a{grid-column:span 5}
+  .b-c{grid-column:span 12}
+  .b-c.go{min-height:0;flex-direction:row;align-items:center}
+}
+
+/* editorial */
+.ed{padding-block:96px 24px}
+.ed-grid{display:grid;gap:36px}
+.ed-lead{font:800 clamp(30px,6vw,52px)/1.02 var(--f-display);font-stretch:106%;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.ed-body p{margin:0 0 24px;max-width:60ch;font-size:19px;color:#b9c9bf}
+.ed-body p b{color:var(--bone);font-weight:400}
+.step{display:grid;gap:8px;padding:26px 0;border-top:1px solid var(--line2)}
+.step:last-of-type{border-bottom:1px solid var(--line2)}
+.step .m{font:400 12px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.step h3{margin:0;font:700 22px/1.2 var(--f-display);font-stretch:106%;letter-spacing:-.02em}
+.step p{margin:0;font-size:18px;color:#b9c9bf;max-width:58ch}
+.pull{margin:40px 0 0;font:italic 400 clamp(44px,10vw,104px)/.9 var(--f-serif);color:var(--mint);letter-spacing:-.02em}
+@media(min-width:861px){
+  .ed-grid{grid-template-columns:5fr 7fr;gap:72px}
+  .ed-lead{position:sticky;top:110px;align-self:start}
+  .step{grid-template-columns:150px 1fr;gap:28px}
+  .step .m{padding-top:6px}
+}
+
+/* record */
+.rec{margin-top:80px;padding-block:64px;border-block:1px solid var(--line2);background:var(--deep)}
+.rec-grid{display:grid;gap:18px;align-items:end}
+.rec h2{margin:0}
+.rec p{margin:0;max-width:46ch;color:#b9c9bf;font-size:19px}
+.lnk{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font:500 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mint);border-bottom:1px solid var(--mint);padding-bottom:6px}
+.lnk:hover{color:var(--bone);border-color:var(--bone)}
+@media(min-width:861px){.rec-grid{grid-template-columns:1.1fr .9fr;gap:72px}}
+
+
+/* two paths */
+.paths{padding-block:96px 16px;position:relative;overflow:hidden}
+.paths::before{content:"";position:absolute;left:50%;top:40%;width:min(1100px,120vw);height:700px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,230,118,.14),transparent 70%);pointer-events:none}
+.paths-in{position:relative}
+.two{display:grid;gap:12px;margin-top:34px}
+.path{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 24px;display:flex;flex-direction:column;gap:22px;justify-content:space-between}
+.path small{font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.path h3{margin:12px 0 10px;font:800 clamp(30px,6vw,46px)/.98 var(--f-display);font-stretch:108%;letter-spacing:-.035em}
+.path p{margin:0;color:#b9c9bf;font-size:18px;max-width:40ch}
+.path .price{font:800 28px/1 var(--f-display);font-stretch:110%;letter-spacing:-.03em;color:var(--bone)}
+.path .price span{font:400 13px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+@media(min-width:861px){.two{grid-template-columns:1fr 1fr;gap:16px}.path{padding:40px 36px;min-height:360px}}
+
+/* read next */
+.read{padding-block:96px 8px}
+.read-grid{display:grid;gap:12px}
+.feat{display:flex;flex-direction:column;justify-content:space-between;gap:70px;text-decoration:none;background:var(--mint);color:#031008;border-radius:6px;padding:28px 24px;min-height:300px;transition:background .25s}
+.feat:hover{background:var(--bone)}
+.feat small{font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.feat strong{display:block;font:800 clamp(28px,6vw,52px)/.98 var(--f-display);font-stretch:108%;letter-spacing:-.035em;margin-top:12px;text-wrap:balance}
+.feat .arrow{font:400 34px/1 var(--f-body)}
+.sml{display:flex;flex-direction:column;gap:12px}
+.sml a{display:block;text-decoration:none;border-top:1px solid var(--line2);padding:22px 0}
+.sml a:last-child{border-bottom:1px solid var(--line2)}
+.sml small{font:400 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.sml strong{display:block;font:700 22px/1.2 var(--f-display);font-stretch:106%;letter-spacing:-.02em;margin:8px 0 4px}
+.sml p{margin:0;color:var(--dim);font-size:16px}
+.sml a:hover strong{color:var(--mint)}
+@media(min-width:861px){.read-grid{grid-template-columns:1.25fr .75fr;gap:48px;align-items:stretch}.feat{min-height:420px}}
+
+.tools{padding-block:96px 8px}
+.tool-grid{display:grid;gap:12px;margin-top:28px}
+.calc-mini{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+.calc-mini label{display:block;font:400 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.calc-mini input{display:block;width:100%;margin-top:8px;background:var(--ink);color:var(--bone);border:1px solid var(--line);border-radius:2px;padding:14px;font:400 24px/1.2 var(--f-mono)}
+.calc-mini input.bad{border-color:#e05252}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:16px}
+.calc-out div{background:var(--deep);padding:16px 8px;text-align:center}
+.calc-out b{display:block;font:800 clamp(22px,4vw,34px)/1 var(--f-display);font-stretch:108%;color:var(--mint);font-variant-numeric:tabular-nums}
+.calc-out span{font:400 10px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.calc-note{margin:12px 0 0;font:400 12px/1.5 var(--f-mono);letter-spacing:.06em;color:var(--dim)}
+.tool-links{display:grid;gap:12px}
+@media(min-width:861px){.tool-grid{grid-template-columns:1.1fr .9fr;gap:16px}}
+/* faq */
+.faq{padding-block:96px 8px}
+.faq-in{display:grid;gap:26px}
+details{border-top:1px solid var(--line2);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line2)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:600 19px/1.35 var(--f-body)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 var(--f-mono);color:var(--mint);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:#b9c9bf;max-width:62ch;font-size:17px}
+@media(min-width:861px){.faq-in{grid-template-columns:5fr 7fr;gap:72px}}
+
+/* footer */
+footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px}
+.fgrid{display:grid;gap:30px}
+.fl{display:flex;flex-wrap:wrap;gap:10px 26px}
+.fl a{font:400 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--dim)}
+.fl a:hover{color:var(--bone)}
+.rg{font-size:13px;line-height:1.7;color:var(--dim);max-width:70ch}
+.rg strong{color:var(--bone);font-weight:400}
+@media(min-width:861px){.fgrid{grid-template-columns:1fr 1.2fr;gap:72px}}
+@media(max-width:640px){body{font-size:16px}.cell{padding:18px}}
+@media(max-width:380px){h1{font-size:46px}.btn{padding:17px 16px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Dropdown nav (added Nov 17, 2026) */
+.nav-drop{position:relative}
+.links .nav-drop-btn{font:400 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:5px;padding:0}
+.links .nav-drop-btn:hover{color:var(--bone)}
+.nav-caret{font-size:9px;color:var(--mint)}
+.links .nav-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(4px);min-width:236px;background:#0b100d;border:1px solid var(--line2);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s;z-index:120;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.links .nav-menu::before{content:'';position:absolute;top:-14px;left:0;right:0;height:14px}
+.links .nav-drop:hover .nav-menu,.links .nav-drop:focus-within .nav-menu,.links .nav-drop.open .nav-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.links .nav-menu a{display:block;padding:9px 18px;white-space:nowrap}
+.mob .mob-head{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);padding:16px 0 2px}
+
+/* funnel additions (Dec 4, 2026): live strip, app section, subscribe band */
+.live-strip{border-block:1px solid var(--line2);background:var(--deep);margin-top:28px}
+.ls-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:14px}
+.ls-tag{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);display:inline-flex;align-items:center;gap:8px}
+.ls-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.ls-ev{font:600 15px/1.3 var(--f-body);color:var(--bone)}
+.ls-top{font:400 14px/1.4 var(--f-body);color:var(--dim)}
+.ls-top b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+.ls-link{margin-left:auto;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);text-decoration:none;border-bottom:1px solid var(--mint);padding-bottom:3px;white-space:nowrap}
+.ls-link:hover{color:var(--bone);border-color:var(--bone)}
+@media(max-width:640px){.ls-link{margin-left:0}}
+.app{padding-block:84px 8px}
+.app-lead{margin:0;color:var(--dim);max-width:560px;font-size:19px}
+.app-lead strong{color:var(--bone);font-weight:400}
+.feats{display:grid;gap:12px;margin-top:32px}
+.feat-row{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:22px}
+.feat-row h3{margin:0 0 8px;font:700 20px/1.2 var(--f-display);font-stretch:106%;letter-spacing:-.02em}
+.feat-row p{margin:0;color:#b9c9bf;font-size:17px}
+@media(min-width:861px){.feats{grid-template-columns:repeat(3,1fr)}}
+.sub-band{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 24px;display:grid;gap:20px;align-items:center}
+.sub-band h3{margin:0 0 10px;font:800 clamp(26px,5vw,38px)/1 var(--f-display);font-stretch:108%;letter-spacing:-.03em}
+.sub-band h3 em{font:italic 400 1.05em/.95 var(--f-serif);color:var(--mint);letter-spacing:-.01em}
+.sub-band p{margin:0;color:#b9c9bf;font-size:18px;max-width:52ch}
+@media(min-width:861px){.sub-band{grid-template-columns:1.15fr .85fr;padding:38px 36px}.sub-band .btn{width:100%;max-width:360px;justify-self:end}}
+.page-hero{display:block;width:100%;height:auto;border-radius:8px;margin:1.5rem 0;border:1px solid rgba(140,140,140,.35)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="/">Strokes<b>Edge</b></a>
+      <div class="links">
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+          <div class="nav-menu">
+            <a href="analysis">This Week's Analysis</a>
+            <a href="picks">Pick Tracker</a>
+            <a href="weekly-picks">Weekly Picks</a>
+          </div>
+        </div>
+        <a href="courses">Courses</a>
+        <a href="picks">Live Tracker</a>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+          <div class="nav-menu">
+            <a href="the-approach-shot">The Approach Shot</a>
+            <a href="pga-tour-betting-guide">Betting Guides</a>
+            <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+            <a href="strokes-gained-explained">Strokes Gained Explained</a>
+            <a href="methodology">Methodology</a>
+            <a href="golf-odds-calculator">Odds Calculator</a>
+          </div>
+        </div>
+        <a href="membership">Membership</a>
+        <a class="navbtn" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mob" id="mob">
+      <span class="mob-head">Picks</span>
+      <a href="analysis">This Week's Analysis</a>
+      <a href="picks">Pick Tracker</a>
+      <a href="weekly-picks">Weekly Picks</a>
+      <a href="courses">Courses</a>
+      <a href="picks">Live Tracker</a>
+      <span class="mob-head">Learn</span>
+      <a href="the-approach-shot">The Approach Shot</a>
+      <a href="pga-tour-betting-guide">Betting Guides</a>
+      <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+      <a href="strokes-gained-explained">Strokes Gained Explained</a>
+      <a href="methodology">Methodology</a>
+      <a href="golf-odds-calculator">Odds Calculator</a>
+      <a href="membership">Membership</a>
+      <a class="pri" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <em>not the name.</em></h1>
+      <p class="sub">Free weekly PGA Tour betting picks and odds analysis from a <strong>strokes gained model rebuilt for every course.</strong> Every bet we make goes on a public tracker.</p>
+      <div class="ctas">
+        <a class="btn fill" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Free newsletter <span class="a">→</span></a>
+        <a class="btn line" href="membership.html">Membership · $19.99/mo <span class="a">→</span></a>
+      </div>
+      <p class="note">Or grab this week's model workbook for <a href="membership.html">$10</a>.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="fallback"></div>
+      <canvas id="ball"></canvas>
+<!--WEEK:callouts-->      <div class="call c1"><b>22%</b>SG: Approach</div>
+      <div class="call c2"><b>16%</b>SG: Off the Tee</div>
+      <div class="call c3"><b>7,449</b>Yards · Par 72</div><!--/WEEK:callouts-->
+    </div>
+  </div>
+  <div class="wrap"><div class="src"><span><!--WEEK:src-->Albany · Dec 3 to 6<!--/WEEK:src--></span><span>Built on Data Golf strokes gained data</span><span>21+ · Gamble responsibly</span></div></div>
+</section>
+<div class="wrap"><img class="page-hero" src="pga-tour-betting-picks-hero.webp" alt="A golfer putting on the 18th green in front of a packed grandstand at a PGA Tour event at golden hour" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async"></div>
+
+<div class="live-strip" id="live-strip" hidden>
+  <div class="wrap ls-in">
+    <span class="ls-tag" id="ls-tag">Live</span>
+    <span class="ls-ev" id="ls-ev"></span>
+    <span class="ls-top" id="ls-top"></span>
+    <a class="ls-link" id="ls-link" href="picks">Live pick tracker <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<!--WEEK:desk--><section class="desk" id="desk">
+  <div class="wrap">
+    <div class="desk-h">
+      <div><div class="eb">This week</div><h2>Hero World <em>Challenge</em></h2></div>
+      <p>Albany, New Providence, The Bahamas. The model puts the most weight on SG: Approach (22%) and SG: Off the Tee (16%) this week.</p>
+    </div>
+    <div class="bento">
+      <div class="cell b-w arm" id="weights">
+        <h3>How the model weights this course</h3>
+        <div class="gauge"><span>SG: Approach</span><b>22%</b><div class="ticks"><i style="--w:100%"></i></div></div>
+        <div class="gauge"><span>SG: Off the Tee</span><b>16%</b><div class="ticks"><i style="--w:73%"></i></div></div>
+        <div class="gauge"><span>SG: Putting</span><b>12%</b><div class="ticks"><i style="--w:55%"></i></div></div>
+        <div class="gauge"><span>Course-Fit Approach</span><b>10%</b><div class="ticks"><i style="--w:45%"></i></div></div>
+        <div class="gauge"><span>Course History</span><b>8%</b><div class="ticks"><i style="--w:36%"></i></div></div>
+      </div>
+      <div class="cell b-f"><h3>The course</h3><div class="facts"><div class="fact"><b>72</b><span>Par</span></div><div class="fact"><b>7,449</b><span>Yards</span></div><div class="fact"><b>Dec 3</b><span>Round 1</span></div></div></div>
+      <a class="cell go b-a" href="analysis-hero-world-challenge-2026.html"><div><small>Free</small><strong>Read the full analysis</strong></div><span class="arrow">↗</span></a>
+      <a class="cell go b-c" href="course-albany.html"><div><small>Course guide</small><strong>Albany betting guide</strong></div><span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section><!--/WEEK:desk-->
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="eb">The app</div>
+    <h2>StrokesEdge, <em>on your home screen.</em></h2>
+    <p class="app-lead">The site is now an app. <strong>Install it once and the tracker, the alerts and the weekly code live on your phone</strong>, next to everything else.</p>
+    <div class="feats">
+      <div class="feat-row"><h3>Live tracker, every 60 seconds</h3><p>The full field, updating on its own while the round is on. The chart itself is free for everyone.</p></div>
+      <div class="feat-row"><h3>Push alerts that matter</h3><p>One alert when the weekly model card drops, and one if a pick is in contention on Sunday. Nothing else, ever.</p></div>
+      <div class="feat-row"><h3>The weekly code</h3><p>Enter the week&rsquo;s code on the tracker and our placed bets light up green on the chart as they play.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">How: tap Add to Home Screen from your browser. No app store.</p>
+    <div class="sub-band">
+      <div>
+        <h3>Get the free preview <em>every week.</em></h3>
+        <p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. Free subscribers also receive the weekly tracker code.</p>
+      </div>
+      <a class="btn fill" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack <span class="a">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ed" id="method">
+  <div class="wrap ed-grid">
+    <div class="ed-lead">How a pick gets made.</div>
+    <div class="ed-body">
+      <div class="step"><div class="m">Step 1 · The course</div><div><h3>Work out what the course asks.</h3><p>Every venue asks different questions. We find which strokes gained categories have actually separated the field there before we look at a single player.</p></div></div>
+      <div class="step"><div class="m">Step 2 · The field</div><div><h3>Score every player against it.</h3><p>Each player is rated on those demands and screened against minimum thresholds. A player who fails a threshold can still be a top 10 candidate, but not an outright bet.</p></div></div>
+      <div class="step"><div class="m">Step 3 · The price</div><div><h3>Compare the model to the market.</h3><p>The model's win probability is set against the sportsbook price. If we like a player more than the market does, that gap is the edge. If there is no gap, there is no bet.</p></div></div>
+      <div class="pull">No gap, no bet.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rec" id="record">
+  <div class="wrap rec-grid">
+    <h2>Every bet, <em>in public.</em></h2>
+    <div>
+      <p>We log each bet with its odds, stake and result, losses included. <span id="betcount"></span></p>
+      <p style="margin-top:16px">During a tournament the tracker is a live chart, free for everyone. The weekly code lights our placed bets up in green on it, and lets you track your own picks in your own color alongside them.</p>
+      <a class="lnk" href="picks.html">Open the live tracker <span>→</span></a>
+      <a class="lnk" href="membership.html" style="margin-left:26px">See membership <span>→</span></a>
+      <a class="lnk" href="proof.html" style="margin-left:26px">See the proof page <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="wrap">
+    <div class="eb">Free tools</div>
+    <h2>Check the price <em>yourself.</em></h2>
+    <div class="tool-grid">
+      <div class="calc-mini">
+        <label for="mc-odds">American odds</label>
+        <input id="mc-odds" inputmode="numeric" value="+1325" autocomplete="off" aria-describedby="mc-note">
+        <div class="calc-out" aria-live="polite">
+          <div><b id="mc-imp">7.0%</b><span>Implied win chance</span></div>
+          <div><b id="mc-dec">14.25</b><span>Decimal odds</span></div>
+          <div><b id="mc-pay">$142.50</b><span>Payout on $10</span></div>
+        </div>
+        <p class="calc-note" id="mc-note">Try +3000 or -110. The full calculator adds an edge check.</p>
+      </div>
+      <div class="tool-links">
+        <a class="cell go" href="golf-odds-calculator.html"><div><small>Calculator</small><strong>Golf odds calculator</strong></div><span class="arrow">&#8599;</span></a>
+        <a class="cell go" href="each-way-calculator.html"><div><small>Calculator</small><strong>Each-way calculator</strong></div><span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paths" id="join">
+  <div class="wrap paths-in">
+    <div class="eb">Join</div>
+    <h2>Two ways <em>in.</em></h2>
+    <div class="two">
+      <div class="path">
+        <div><small>Free</small><h3>The newsletter</h3><p>The weekly PGA Tour picks article, free on Substack, before every event.</p></div>
+        <div data-signup-inline aria-label="Subscribe to the free newsletter"></div>
+      </div>
+      <div class="path">
+        <div><small>Membership</small><h3>The full model</h3><p>The model workbook for every main event, with rankings for the whole field, plus the weekly picks.</p><div class="price" style="margin-top:18px">$19.99<span>per month</span></div></div>
+        <a class="btn line" href="membership.html">See the membership <span class="a">→</span></a>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">Just want one week? The workbook for a single tournament is <a href="membership.html">$10</a>.</p>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <div class="wrap">
+    <div class="eb">Read next</div>
+    <h2>Start <em>here.</em></h2>
+    <div class="read-grid">
+      <!--WEEK:feat--><a class="feat" href="analysis-hero-world-challenge-2026.html"><div><small>This week · Dec 3 to 6</small><strong>Hero World Challenge picks and analysis</strong></div><span class="arrow">↗</span></a><!--/WEEK:feat-->
+      <div class="sml">
+        <a href="pga-tour-betting-guide.html"><small>Guide</small><strong>PGA Tour betting guide</strong><p>Markets, odds, each-way terms and a repeatable process.</p></a>
+        <a href="strokes-gained-explained.html"><small>Guide</small><strong>Strokes gained explained</strong><p>What each category measures and how to use it.</p></a>
+        <a href="how-to-bet-on-golf.html"><small>Guide</small><strong>How to bet on golf</strong><p>A plain-English walkthrough for first-timers.</p></a>
+        <a href="the-approach-shot.html"><small>New · The Approach Shot</small><strong>Stories behind the model</strong><p>Course changes, player moves and tour news, from the data.</p></a>
+        <a href="the-approach-shot-golfer-withdraws.html"><small>The Approach Shot</small><strong>What if your golfer withdraws?</strong><p>How outrights, each-way and matchup bets actually settle.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-in">
+    <div><div class="eb">FAQ</div><h2>PGA Tour betting, <em>answered.</em></h2></div>
+    <div>
+      <details><summary>What is the best way to find value in PGA Tour betting?</summary><p>Compare a player's strokes gained profile to what the course demands, then compare the model's win probability to the sportsbook price. A bet has value only when the model probability is higher than the price implies. StrokesEdge screens every player in the field this way each week.</p></details>
+      <details><summary>Are the PGA Tour betting picks free?</summary><p>Yes. The weekly picks article is free on the StrokesEdge Substack, and the top of every analysis page is free. The full model workbook is $10 per week, or included with the $19.99 monthly membership.</p></details>
+      <details><summary>Which stats matter most for PGA Tour betting?</summary><p>It changes by course. Strokes gained approach is the most common predictor, but the model re-weights approach, off the tee, around the green, putting and course fit for each venue.</p></details>
+      <details><summary>Does StrokesEdge publish its results?</summary><p>Yes. Every bet is logged on the public pick tracker with odds, wager and result, wins and losses included.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a class="logo" href="index.html">Strokes<b>Edge</b></a>
+      <div class="fl" style="margin-top:22px"><a href="analysis.html">Analysis</a> · <a href="pga-tour-betting-guide.html">Guides</a> · <a href="membership.html">Membership</a><a href="picks.html">Pick Tracker</a><a href="courses.html">Courses</a><a href="methodology.html">Methodology</a><a href="weekly-picks.html">Weekly Picks</a><a href="golf-odds-calculator.html">Odds Calculator</a><a href="each-way-calculator.html">Each-Way Calculator</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X</a></div>
+    </div>
+    <p class="rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* nav */
+  var top=document.getElementById('top'),bg=document.getElementById('burger'),mob=document.getElementById('mob');
+  function sc(){top.classList.toggle('s',window.scrollY>24)}
+  window.addEventListener('scroll',sc,{passive:true});sc();
+  bg.addEventListener('click',function(e){e.stopPropagation();var o=mob.classList.toggle('o');bg.classList.toggle('o',o);bg.setAttribute('aria-expanded',o?'true':'false')});
+  document.addEventListener('click',function(e){if(!mob.contains(e.target)&&!bg.contains(e.target)){mob.classList.remove('o');bg.classList.remove('o');bg.setAttribute('aria-expanded','false')}});
+
+  /* gauges arm only when JS runs, fill when scrolled into view */
+  var w=document.getElementById('weights');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
+    w.classList.add('arm');
+    var rect=w.getBoundingClientRect();
+    if(rect.top<window.innerHeight*.65&&rect.bottom>0){requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('in')})})}
+    else{io.observe(w)}
+  }else{w.classList.remove('arm')}
+
+  /* golf ball */
+  var cv=document.getElementById('ball'),stage=cv.parentNode;
+  function fail(){stage.classList.add('nogl');document.documentElement.classList.add('nogl')}
+  if(!window.THREE){fail();return}
+  var gl;try{gl=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(err){fail();return}
+  gl.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  gl.outputEncoding=THREE.sRGBEncoding;
+  gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,60);cam.position.set(0,0,7);
+
+  /* neutral studio environment: warm key softbox, neutral rim strip, floor bounce, one faint mint strip for the edge */
+  (function(){
+    var es=new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(30,32,16),new THREE.MeshBasicMaterial({color:0x151816,side:THREE.BackSide})));
+    function panel(w,h,x,y,z,r,g,b){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(r,g,b),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)}
+    panel(10,7,-7,7,7,11,10.4,9.4);
+    panel(5,10,10,1,-2,2.6,2.6,2.6);
+    panel(14,4,0,-9,5,1.4,1.3,1.15);
+    panel(1.4,10,9,0,-8,0,3.2,1.7);
+    var pm=new THREE.PMREMGenerator(gl);scene.environment=pm.fromScene(es,.03).texture;pm.dispose();
+  })();
+
+  /* dimpled sphere: ~392 fibonacci-packed dimples with soft rims */
+  var R=1.3,geo=new THREE.SphereGeometry(R,200,150),pos=geo.attributes.position,N=392,pts=[],ga=Math.PI*(3-Math.sqrt(5)),i,j;
+  for(i=0;i<N;i++){var y=1-(i/(N-1))*2,rr=Math.sqrt(1-y*y),t=ga*i;pts.push(new THREE.Vector3(Math.cos(t)*rr,y,Math.sin(t)*rr))}
+  var v=new THREE.Vector3(),rad=.138,depth=.034;
+  for(i=0;i<pos.count;i++){
+    v.set(pos.getX(i),pos.getY(i),pos.getZ(i)).normalize();
+    var best=0;
+    for(j=0;j<N;j++){var d=Math.acos(Math.min(1,Math.max(-1,v.dot(pts[j]))));if(d<rad){var k=1-d/rad;k=k*k*(3-2*k);if(k>best)best=k}}
+    var s=R-depth*best;pos.setXYZ(i,v.x*s,v.y*s,v.z*s)
+  }
+  geo.computeVertexNormals();
+
+  /* printed brand mark: warm white urethane with a small StrokesEdge logotype and numeral */
+  var tc=document.createElement('canvas');tc.width=2048;tc.height=1024;var cx=tc.getContext('2d');
+  cx.fillStyle='#f4f2ec';cx.fillRect(0,0,2048,1024);
+  for(i=0;i<9000;i++){cx.fillStyle='rgba(120,115,100,'+(Math.random()*.035)+')';cx.fillRect(Math.random()*2048,Math.random()*1024,1.5,1.5)}
+  cx.textAlign='left';cx.textBaseline='alphabetic';
+  function mark(x,y,size,withNum){
+    cx.font='800 '+size+'px Archivo, Arial, sans-serif';
+    if('letterSpacing' in cx)cx.letterSpacing=Math.round(size*.06)+'px';
+    var a='STROKES',b='EDGE',wa=cx.measureText(a).width,wb=cx.measureText(b).width,w=wa+wb,x0=x-w/2;
+    cx.fillStyle='#0c110e';cx.fillText(a,x0,y);
+    cx.fillStyle='#00a85a';cx.fillText(b,x0+wa,y);
+    cx.fillStyle='#00a85a';cx.fillRect(x0,y+size*.2,w,Math.max(3,size*.07));
+    if(withNum){cx.font='800 '+Math.round(size*1.9)+'px Archivo, Arial, sans-serif';cx.fillStyle='#0c110e';cx.textAlign='center';cx.fillText('1',x,y+size*2.55);cx.textAlign='left'}
+  }
+  function paint(){
+    cx.fillStyle='#f4f2ec';cx.fillRect(0,0,2048,1024);
+    for(i=0;i<9000;i++){cx.fillStyle='rgba(120,115,100,'+(Math.random()*.035)+')';cx.fillRect(Math.random()*2048,Math.random()*1024,1.5,1.5)}
+    mark(512,470,44,true);
+    mark(1536,470,36,false);
+  }
+  paint();
+  var tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+  if(document.fonts&&document.fonts.load){document.fonts.load('800 44px Archivo').then(function(){paint();tex.needsUpdate=true}).catch(function(){})}
+  var ball=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({map:tex,roughness:.46,metalness:0,clearcoat:.5,clearcoatRoughness:.28,envMapIntensity:1.0}));
+  var grp=new THREE.Group();grp.add(ball);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(1.86,.007,12,240),new THREE.MeshBasicMaterial({color:0x00e676,transparent:true,opacity:.8,toneMapped:false}));
+  ring.rotation.x=1.25;ring.rotation.y=.35;grp.add(ring);
+  var ring2=new THREE.Mesh(new THREE.TorusGeometry(2.14,.004,12,240),new THREE.MeshBasicMaterial({color:0x00e676,transparent:true,opacity:.3,toneMapped:false}));
+  ring2.rotation.x=1.05;ring2.rotation.y=-.5;grp.add(ring2);
+  grp.rotation.z=-.16;scene.add(grp);
+  var key=new THREE.DirectionalLight(0xfff3e2,1.25);key.position.set(-3.2,3.4,4.4);scene.add(key);
+  var rim=new THREE.PointLight(0x00e676,3.2,12);rim.position.set(3.8,-.2,-1.6);scene.add(rim);
+
+  function size(){var b=stage.getBoundingClientRect(),s=Math.max(2,Math.round(b.width));gl.setSize(s,s,false);cam.aspect=1;cam.updateProjectionMatrix()}
+  size();window.addEventListener('resize',size);
+  var tx=0,ty=0,mx=0,my=0;
+  window.addEventListener('pointermove',function(e){mx=(e.clientX/window.innerWidth-.5);my=(e.clientY/window.innerHeight-.5)},{passive:true});
+  var run=true,last=performance.now(),pending=false,T=0;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){run=es[0].isIntersecting;if(run){last=performance.now();loop()}}).observe(stage)}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&run){last=performance.now();loop()}});
+  function frame(dt){
+    if(!reduce){T+=dt;ball.rotation.y=Math.sin(T*.00042)*.4;ball.rotation.x=Math.sin(T*.00031)*.07;ring.rotation.z+=dt*.00018;ring2.rotation.z-=dt*.00012;}
+    tx+=(mx*.5-tx)*.04;ty+=(my*.35-ty)*.04;grp.rotation.y=tx;grp.rotation.x=ty;
+    gl.render(scene,cam)
+  }
+  function loop(){
+    if(pending||!run||document.hidden)return;pending=true;
+    requestAnimationFrame(function(now){pending=false;var dt=Math.min(64,now-last);last=now;frame(dt);if(!reduce)loop()})
+  }
+  frame(16);loop();
+})();
+</script>
+<script>
+(function(){
+  var i=document.getElementById('mc-odds'),imp=document.getElementById('mc-imp'),dec=document.getElementById('mc-dec'),pay=document.getElementById('mc-pay');
+  if(!i)return;
+  function run(){
+    var v=String(i.value).replace(/[ +]/g,''),ok=/^-?[0-9]+$/.test(v),n=ok?parseInt(v,10):0;
+    if(!ok||Math.abs(n)<100){i.classList.add('bad');imp.textContent=dec.textContent=pay.textContent='-';return}
+    i.classList.remove('bad');
+    var d=n>0?1+n/100:1+100/(-n);
+    imp.textContent=(100/d).toFixed(1)+'%';dec.textContent=(Math.round(d*100)/100).toFixed(2);
+    pay.textContent='$'+(10*d).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  i.addEventListener('input',run);run();
+})();
+</script>
+<script>
+(function(){
+  var D='https://docs.google.com/spreadsheets/d/e/2PACX-1vRn7eBjHWBs4nag5K5QHxnKiyeC-UEobNINAfjmEKsnBgX6aqm3lEZCY1i4lg5t5Lwy3I2p8ZLrR4Gc/pub?gid=0&single=true&output=csv';
+  var NL=String.fromCharCode(10);
+  function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
+  function paint(csv){
+    var L=csv.trim().split(NL),H=line(L[0]).map(function(h){return h.trim().toLowerCase()}),n=0;
+    for(var i=1;i<L.length;i++){if(!L[i].trim())continue;var v=line(L[i]),o={};H.forEach(function(h,k){o[h]=(v[k]||'').trim()});
+      if(o.player&&(o.result||'open').toLowerCase()!=='open')n++}
+    if(n>0)document.getElementById('betcount').textContent=n+' settled bets are on the pick tracker so far.';
+  }
+  fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()}).then(paint).catch(function(){
+    fetch('https://corsproxy.io/?'+encodeURIComponent(D)).then(function(r){return r.text()}).then(paint).catch(function(){})});
+})();
+</script>
+<script>
+(function(){
+  var strip=document.getElementById('live-strip');if(!strip)return;
+  var tag=document.getElementById('ls-tag'),ev=document.getElementById('ls-ev'),top=document.getElementById('ls-top'),link=document.getElementById('ls-link');
+  function quiet(){
+    tag.style.display='none';
+    ev.textContent='No live event right now';
+    top.textContent='The live tracker returns with the next tournament.';
+    link.innerHTML='Pick tracker <span aria-hidden="true">\u2192</span>';
+    strip.hidden=false;
+  }
+  function render(d){
+    var ps=(d&&d.players)||[];
+    if(!d||!d.tournament||!ps.length){quiet();return}
+    tag.style.display='';
+    tag.textContent=d.status==='IN_PROGRESS'?'Live':'Latest';
+    ev.textContent=d.tournament+(d.round?' \u00b7 Round '+d.round:'');
+    top.textContent='';
+    ps.slice(0,5).forEach(function(p,i){
+      if(i)top.appendChild(document.createTextNode(' \u00b7 '));
+      top.appendChild(document.createTextNode(p.pos+'. '+p.name+' '));
+      var b=document.createElement('b');b.textContent=p.total;top.appendChild(b);
+    });
+    strip.hidden=false;
+  }
+  function load(){fetch('/live-data',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){})}
+  load();setInterval(load,60000);
+})();
+</script>
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
