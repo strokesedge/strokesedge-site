@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNC Championship 2026: Teams, Format and How to Watch</title>
+<meta name="description" content="PNC Championship 2026: all 20 teams, the scramble format, the confirmed field, past champions, Tiger Woods' absence and how to watch on NBC from Orlando.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/the-approach-shot-pnc-championship-2026">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://strokesedge.com/the-approach-shot-pnc-championship-2026">
+<meta property="og:title" content="PNC Championship 2026: Teams, Format and How to Watch">
+<meta property="og:description" content="PNC Championship 2026: all 20 teams, the scramble format, the confirmed field, past champions, Tiger Woods' absence and how to watch on NBC from Orlando.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="PNC Championship 2026: Teams, Format and How to Watch">
+<meta name="twitter:description" content="PNC Championship 2026: all 20 teams, the scramble format, the confirmed field, past champions, Tiger Woods' absence and how to watch on NBC from Orlando.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "PNC Championship 2026: Teams, Format and How to Watch", "description": "PNC Championship 2026: all 20 teams, the scramble format, the confirmed field, past champions, Tiger Woods' absence and how to watch on NBC from Orlando.", "url": "https://strokesedge.com/the-approach-shot-pnc-championship-2026", "mainEntityOfPage": "https://strokesedge.com/the-approach-shot-pnc-championship-2026", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://strokesedge.com/og-image.png", "author": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}, "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": {"@type": "ImageObject", "url": "https://strokesedge.com/favicon-512x512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://strokesedge.com/"}, {"@type": "ListItem", "position": 2, "name": "The Approach Shot", "item": "https://strokesedge.com/the-approach-shot"}, {"@type": "ListItem", "position": 3, "name": "PNC Championship 2026: Teams, Format and How to Watch", "item": "https://strokesedge.com/the-approach-shot-pnc-championship-2026"}]}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,0.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:0.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 3rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:.03em;margin-bottom:1.25rem}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:var(--txt2);line-height:1.75;margin-bottom:2rem;max-width:680px}
+.meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2.5rem}
+.toc{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:3rem}
+.toc b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400}
+.toc ol{margin:.6rem 0 0 1.2rem;font-size:14px}
+.toc a{color:var(--txt2);text-decoration:none}
+.toc a:hover{color:var(--g)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;line-height:1.05;margin:3rem 0 1rem;color:var(--txt)}
+h3{font-size:17px;font-weight:400;color:var(--txt);margin:1.75rem 0 .5rem}
+p{font-size:17px;color:var(--txt2);margin-bottom:1.1rem}
+p strong,li strong{color:var(--txt);font-weight:400}
+ul,ol{margin:0 0 1.25rem 1.3rem;color:var(--txt2);font-size:16px}
+li{margin-bottom:.45rem}
+a{color:var(--g)}
+.callout{background:rgba(0,230,118,.05);border-left:2px solid var(--g);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 3px 3px 0}
+.callout p{margin:0;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:15px}
+th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bdr2)}
+th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:400}
+td{color:var(--txt2)}
+td:first-child{color:var(--txt)}
+.tablewrap{overflow-x:auto}
+.faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
+.faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--g);font-family:'DM Mono',monospace}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item p{margin-top:.7rem;font-size:15px}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem 2rem;text-align:center;margin:3.5rem 0 1rem}
+.cta-box h2{margin:0 0 .75rem}
+.cta-box p{max-width:480px;margin:0 auto 1.5rem}
+.btn{display:inline-block;padding:13px 30px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;margin:.25rem}
+.btn:hover{background:#33ff94}
+.btn.ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.4rem 1.5rem;font-size:20px;color:var(--txt)}
+.tas-hero{width:100%;height:auto;border-radius:6px;margin:1.5rem 0 .5rem;border:1px solid var(--bdr2)}
+.related a:hover{border-color:var(--bdr)}
+.related small{display:block;font-size:12px;color:var(--txt2);margin-top:.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0 2rem}
+.stat-row div{background:var(--bg2);padding:1.25rem .75rem;text-align:center}
+.stat-row b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:34px;font-weight:400;letter-spacing:.03em;line-height:1;color:var(--g)}
+.stat-row b.neg{color:var(--r)}
+.stat-row span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2)}
+.chart{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem;margin:1rem 0 2rem}
+.chart svg{width:100%;height:auto;display:block}
+.foot-wrap{position:relative;z-index:2;border-top:1px solid var(--bdr2);max-width:1200px;margin:2rem auto 0;padding:2.5rem 1.5rem 2rem}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-cols h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400;margin:0 0 .9rem}
+.foot-cols a{display:block;font-size:13px;color:var(--txt2);text-decoration:none;padding:.2rem 0}
+.foot-cols a:hover{color:var(--txt)}
+.foot-blurb{font-size:13px;color:var(--txt2);line-height:1.7;max-width:320px;margin:.8rem 0 0}
+.foot-rg{border-top:1px solid var(--bdr2);padding-top:1.25rem;font-size:12px;color:var(--txt3);line-height:1.7;margin:0}
+.foot-rg strong{color:var(--txt2);font-weight:400}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:900px){.foot-cols{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.foot-cols{grid-template-columns:1fr}main{padding-top:6.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261117">
+<style>
+.lede{font-size:20px}
+.lede::first-letter{font-family:'Archivo',sans-serif;font-weight:800;font-size:3.1em;float:left;line-height:.82;padding:.06em .12em 0 0;color:var(--g)}
+.tas-figure{margin:2.25rem 0}
+.tas-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--bdr2)}
+.tas-figure figcaption{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--txt3);margin-top:.55rem;line-height:1.6}
+.pullquote{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(24px,3.4vw,32px);line-height:1.35;color:var(--txt);border-left:2px solid var(--g);padding:.25rem 0 .25rem 1.5rem;margin:2.25rem 0}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="courses">Courses</a>
+  <a href="picks">Live Tracker</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot" class="active">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+</div>
+<main>
+<div class="eyebrow">The Approach Shot · Tour News</div>
+<h1>PNC Championship 2026: major champions, their families, and one <span>missing headliner</span></h1>
+<p class="lede">The last trophy of the golf year is not decided by a field of tour pros grinding through 72 holes. It is decided by 20 major champions, each paired with a family member, playing a two-day scramble in Orlando where the defending champions shot 33 under par last December. This is the PNC Championship: who qualifies, which teams are confirmed, why the most famous pairing in the event's history is staying home, and how to watch.</p>
+<div class="meta">December 4, 2026 · 8 min read</div>
+<img class="tas-hero" src="tas-pnc-championship.jpg" alt="A green beside still water at a Florida golf course in Orlando at golden hour, palm trees and a low mist reflected in the lake">
+
+<div class="stat-row">
+<div><b>20</b><span>Family teams</span></div>
+<div><b>36</b><span>Holes, all scramble</span></div>
+<div><b>2</b><span>Days that count</span></div>
+<div><b>4</b><span>Women in the field, a record</span></div>
+</div>
+
+<h2 id="what">What this event is</h2>
+<p>The PNC Championship runs December 17 to 20 at the Ritz-Carlton Golf Club at Grande Lakes in Orlando, Florida. Thursday and Friday are pro-am days, open to the public. The competition itself is compressed into the weekend: round one on Saturday, December 19, and the final round on Sunday, December 20. Twenty teams, 36 holes, one winning pair, and the Willie Park Trophy for the champions.</p>
+<p>The event has been building to this shape for three decades. The first edition, in 1995, gathered 10 major winners playing with their sons. It has grown into a 20-team field and outgrown its original name, the Father/Son Challenge, because the pairings outgrew it too: daughters, fathers and mothers now fill the tee sheet alongside the sons. It was renamed the PNC Championship in 2020, and this is PNC Bank's 15th year as title sponsor.</p>
+<p>It sits in golf's December challenge season, but it is not run like the other December events. The field is limited on purpose, the capacity is kept small, and the whole week is built around one idea: the person standing next to the champion on the tee is family.</p>
+
+<h2 id="format">The format: a two-day scramble</h2>
+<p>Both rounds are played as a scramble. Each player hits a tee shot, the team picks the better ball, both players play the next shot from that spot, and so on until the ball is holed. There is no alternate shot day and no best-ball day. It is the most forgiving format in the game, played by some of the best players in it, and the scoring reflects that.</p>
+<p>Last year Matt and Cameron Kuchar won at 33 under par, a championship record, by seven shots, also a record. The year before, Tiger and Charlie Woods posted 28 under and still lost, beaten by Bernhard and Jason Langer in a playoff. A team score in the mid-20s under par is not a winning number here. It is the starting point for the conversation.</p>
+<blockquote class="pullquote">Thirty-three under won it last year. Twenty-eight under was not enough the year before.</blockquote>
+<p>The scramble cuts both ways, which is what makes the event work as a competition rather than an exhibition. The professional's weaknesses get covered by a partner who can be anyone from a scratch amateur to a college player, and the partner's best shots count exactly as much as the champion's. What a team cannot hide is putting. With two balls on every green and two reads of every line, the trophy tends to go to the pair that converts the looks the format keeps handing them.</p>
+
+<h2 id="rules">Who gets in</h2>
+<p>The entry rule is short and strict. <strong>To qualify, a player must have won a major championship or The Players Championship.</strong> That is the whole door. There is no ranking cutoff and no form table to climb late in the season.</p>
+<p>The second rule shapes everything else: <strong>the family partner must not hold playing status on any professional tour.</strong> The partners are sons, daughters, fathers and mothers who play golf well enough to stand on a tee with a major champion, but who do not do it for a living. The professional carries the résumé. The partner carries half the shots.</p>
+<p>The result is a field no other event can copy. This year's announced line-up spans major victories from 1959 to the present day, includes a 91-year-old, and features a record four women: Nelly Korda and Annika Sörenstam as champions, and Izzi Stricker and Christina Langer as partners.</p>
+
+<h2 id="teams">The confirmed teams</h2>
+<p>Fifteen of the 20 champions have been officially announced, with the field still being completed. The pairings confirmed by the tournament so far:</p>
+<div class="tablewrap"><table>
+<tr><th>Champion</th><th>Family partner</th><th>Note</th></tr>
+<tr><td>Matt Kuchar</td><td>Carson Kuchar (son)</td><td>Defending champion; won in 2025 with son Cameron</td></tr>
+<tr><td>Bernhard Langer</td><td>Christina Langer (daughter)</td><td>Six-time PNC winner; her fourth appearance with him</td></tr>
+<tr><td>Brooks Koepka</td><td>His father</td><td>PNC debut; five-time major champion</td></tr>
+<tr><td>Cameron Young</td><td>David Young (father)</td><td>PNC debut; won The Players in 2026</td></tr>
+<tr><td>Nelly Korda</td><td>Petr Korda (father)</td><td>World No. 1; sixth PNC appearance</td></tr>
+<tr><td>Annika Sörenstam</td><td>Will McGee (son)</td><td>Ten-time major winner; fourth straight year together</td></tr>
+<tr><td>Steve Stricker</td><td>Izzi Stricker (daughter)</td><td>Twelve-time PGA Tour winner</td></tr>
+<tr><td>Gary Woodland</td><td>Dan Woodland (father)</td><td>2019 U.S. Open champion</td></tr>
+<tr><td>Justin Thomas</td><td>Mike Thomas (father)</td><td>Won this event together in 2020</td></tr>
+<tr><td>John Daly</td><td>Partner to be confirmed</td><td>Won the PNC in 2021</td></tr>
+<tr><td>Gary Player</td><td>Partner to be confirmed</td><td>At 91, the oldest competitor in event history</td></tr>
+<tr><td>David Duval</td><td>Partner to be confirmed</td><td>2001 Open champion</td></tr>
+<tr><td>Trevor Immelman</td><td>Partner to be confirmed</td><td>2008 Masters champion</td></tr>
+<tr><td>Nick Price</td><td>Partner to be confirmed</td><td>Won The Open and the PGA in 1994</td></tr>
+<tr><td>Lee Trevino</td><td>Partner to be confirmed</td><td>Six-time major winner; has played every edition</td></tr>
+</table></div>
+<p><strong>The defending champions come with a twist.</strong> Kuchar won last year with his son Cameron, then 18, and the two of them set the scoring and margin records doing it. This year the defense runs through the other son: Carson, 17, who played in 2022 and 2024, gets the start.</p>
+<p><strong>Two debuts carry real weight.</strong> Brooks Koepka plays the event for the first time, alongside his father. Cameron Young, who won The Players Championship in 2026 to qualify, debuts with his father David. At the other end of the scale, Gary Player tees it up at 91, the oldest competitor the event has had, and Lee Trevino keeps his perfect attendance record, having played every edition since 1995.</p>
+
+<h2 id="tiger">The Tiger question</h2>
+<p>For five straight years, from 2020 through 2024, the biggest draw at this event was not a trophy. It was Tiger Woods and his son Charlie, playing together in public, in a format that let a father and son share a scorecard instead of a spotlight. Team Woods never won it. They finished second twice, in 2021, when they closed with a 57 and still came up two short of the Dalys, and in 2024, when their 28 under lost a playoff to the Langers.</p>
+<p><strong>They are not playing this year.</strong> The tournament had been holding a spot open for them. Woods closed the question himself on Tuesday, December 1, at his press conference before the Hero World Challenge. Asked whether he and Charlie would play the PNC, he said, "We're just not playing." Pressed for a reason, he added, "Just not playing," and gave none. Charlie is 17 and has signed to play college golf at Florida State, so this was not a case of the pairing aging out. It was a decision, stated plainly and left unexplained.</p>
+<p>The context is what makes it interesting rather than alarming. Woods is playing competitive golf this week, at the Hero World Challenge in the Bahamas, his first tournament round since the 2024 Open Championship. The comeback is real. It is also selective: 72 holes at Albany is the test he chose for December, and a family scramble two weeks later is not part of it. The PNC, for its part, goes on without its biggest draw, the way it did for the 25 years before Team Woods first appeared. The field it has instead, a defending champion, two major-winning debutants and a 91-year-old Gary Player, is the one worth watching.</p>
+
+<h2 id="course">The course</h2>
+<p>The Ritz-Carlton Golf Club at Grande Lakes is the event's long-time Orlando home, a resort course built for exactly this kind of week: generous landing areas, water in play across the property, and greens that reward the aggressive lines a scramble invites. In December, central Florida usually deals mild temperatures and light wind, and the format does the rest. Nothing about the setup defends the course against two players hitting from the same good spot all day, which is how a winning score reaches 33 under for 36 holes.</p>
+<p>What the course does sort out is nerve. With the whole field expecting to be deep under par by Saturday night, Sunday becomes a putting contest played in front of a gallery that came to see families, and the teams that win here tend to be the ones whose amateur partner holes the eight-footer that keeps a round moving.</p>
+
+<h2 id="watch">How to watch</h2>
+<p>The tournament will be broadcast live across <strong>NBC, Golf Channel and Peacock</strong>. The public pro-am days run Thursday and Friday, December 17 and 18. On the weekend, play begins at 10:15 a.m. ET on Saturday and 9:10 a.m. ET on Sunday, with the post-round ceremony directly after Sunday's finish. The exact television windows had not been published with the field announcements, so check listings in the week of the event before you plan around a specific channel.</p>
+
+<h2 id="history">Past champions</h2>
+<div class="tablewrap"><table>
+<tr><th>Year</th><th>Winning team</th></tr>
+<tr><td>2025</td><td>Matt Kuchar and Cameron Kuchar</td></tr>
+<tr><td>2024</td><td>Bernhard Langer and Jason Langer</td></tr>
+<tr><td>2023</td><td>Bernhard Langer and Jason Langer</td></tr>
+<tr><td>2022</td><td>Vijay Singh and Qass Singh</td></tr>
+<tr><td>2021</td><td>John Daly and John Daly II</td></tr>
+<tr><td>2020</td><td>Justin Thomas and Mike Thomas</td></tr>
+</table></div>
+<p>Langer's six PNC titles, won alongside his sons Jason and Stefan, are the event record.</p>
+
+<h2 id="betting">The betting note, honestly</h2>
+<p>There is no StrokesEdge picks card for the PNC Championship, and there will not be one. Our model scores individual stroke play: one player, one ball, a full field, enough holes for the numbers to mean something. A 36-hole family scramble is none of that. The partners have no tour data to score, the format compresses every team's scoring into the same narrow band, and any number the model produced would be decoration. So the model sits this one out, the same way it sat out the Grant Thornton Invitational last week.</p>
+<p>December works like this at StrokesEdge: the events the model does score come with a free full card, and the exhibitions come with explainers like this one. The hard paywall starts in January with The American Express, when the season and the model restart together. If a book prices the PNC and you want a small interest bet, price it as a ticket to watch the weekend with, not a position. The edge this week is in knowing what the event is.</p>
+<p>StrokesEdge membership covers the weeks the model does score, with the full workbook, picks card and model rankings emailed before the first round of every event: <a href="https://strokesedge.com/membership">https://strokesedge.com/membership</a></p>
+
+<div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
+<p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. The full picks card joins it free through December.</p>
+<a class="btn" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a></div>
+<div class="cta-box"><h2>Get the full model <span style="color:var(--g)">every week.</span></h2>
+<p>The weekly workbook, the full picks card and the model rankings, emailed before the first round.</p>
+<a class="btn" href="membership">See membership</a>
+<a class="btn ghost" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free</a></div>
+<h2>Keep reading</h2>
+<div class="related">
+<a href="the-approach-shot-grant-thornton-invitational-2026">Grant Thornton Invitational 2026, explained<small>Sixteen mixed teams of PGA Tour and LPGA players, three formats in three days at Tiburón. How the scramble, foursomes and modified four-ball work, all 16 teams, and how to watch.</small></a>
+<a href="the-approach-shot-can-tiger-woods-win-hero-world-challenge-2026">Can Tiger Woods win the Hero World Challenge?<small>867 days after his last competitive round, Woods returns at the tournament he hosts. The case for, the case against, and why our model cannot score him.</small></a>
+<a href="the-approach-shot">The Approach Shot<small>All articles in the section.</small></a>
+</div>
+<p style="margin-top:2rem;font-size:13px;color:var(--txt3)">Not financial advice. Gamble responsibly.</p>
+<h2 id="comments">Comments</h2>
+<p>Questions, disagreements and model talk are welcome. Comments are moderated, so keep it civil and leave the spam at home.</p>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () { this.page.url = "https://strokesedge.com/the-approach-shot-pnc-championship-2026"; this.page.identifier = "the-approach-shot-pnc-championship-2026"; };
+(function() { var d = document, s = d.createElement('script'); s.src = 'https://strokesedge.disqus.com/embed.js'; s.setAttribute('data-timestamp', +new Date()); (d.head || d.body).appendChild(s); })();
+</script>
+<noscript>Comments are powered by Disqus and need JavaScript switched on.</noscript>
+
+</main>
+
+<div class="foot-wrap">
+  <div class="foot-cols">
+    <div><div class="foot-logo">Strokes<span>Edge</span></div><p class="foot-blurb">Quantitative PGA Tour betting analysis. A strokes gained model, course guides and a public bet tracker.</p></div>
+    <div><h3>Site</h3><a href="analysis">Analysis</a><a href="picks">Pick Tracker</a><a href="proof">Proof</a><a href="courses">Courses</a><a href="methodology">Methodology</a><a href="the-approach-shot">The Approach Shot</a></div>
+    <div><h3>Guides</h3><a href="pga-tour-betting-guide">PGA Tour Betting Guide</a><a href="strokes-gained-explained">Strokes Gained Explained</a><a href="how-to-bet-on-golf">How to Bet on Golf</a><a href="weekly-picks">Weekly Picks</a><a href="golf-odds-calculator">Odds Calculator</a><a href="each-way-calculator">Each-Way Calculator</a><a href="about">About</a><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    <div><h3>Follow</h3><a href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Substack</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X / Twitter</a><a href="membership">Membership</a></div>
+  </div>
+  <p class="foot-rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+</div>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}
+</script>
+
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
