@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eugenio Chacarra: Stats, Model Profile, Betting Analysis</title>
+<meta name="description" content="Eugenio Chacarra profile: world No. 34 with 0 PGA Tour wins. His strokes-gained shape and course fit, with the StrokesEdge model record.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/player-eugenio-chacarra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://strokesedge.com/player-eugenio-chacarra">
+<meta property="og:title" content="Eugenio Chacarra: Stats, Model Profile, Betting Analysis">
+<meta property="og:description" content="Eugenio Chacarra profile: world No. 34 with 0 PGA Tour wins. His strokes-gained shape and course fit, with the StrokesEdge model record.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="Eugenio Chacarra: Stats, Model Profile, Betting Analysis">
+<meta name="twitter:description" content="Eugenio Chacarra profile: world No. 34 with 0 PGA Tour wins. His strokes-gained shape and course fit, with the StrokesEdge model record.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Scottie Scheffler: Stats, Model Profile, Betting Analysis", "description": "The full StrokesEdge pick tracker: every PGA Tour bet with odds, stake and result, wins and losses included, plus this week's open bets for subscribers.", "url": "https://strokesedge.com/picks", "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://strokesedge.com/"}, {"@type": "ListItem", "position": 2, "name": "Pick Tracker.", "item": "https://strokesedge.com/picks"}]}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,0.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:0.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 3rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:.03em;margin-bottom:1.25rem}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:var(--txt2);line-height:1.75;margin-bottom:2rem;max-width:680px}
+.meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2.5rem}
+.toc{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:3rem}
+.toc b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400}
+.toc ol{margin:.6rem 0 0 1.2rem;font-size:14px}
+.toc a{color:var(--txt2);text-decoration:none}
+.toc a:hover{color:var(--g)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;line-height:1.05;margin:3rem 0 1rem;color:var(--txt)}
+h3{font-size:17px;font-weight:400;color:var(--txt);margin:1.75rem 0 .5rem}
+p{font-size:17px;color:var(--txt2);margin-bottom:1.1rem}
+p strong,li strong{color:var(--txt);font-weight:400}
+ul,ol{margin:0 0 1.25rem 1.3rem;color:var(--txt2);font-size:16px}
+li{margin-bottom:.45rem}
+a{color:var(--g)}
+.callout{background:rgba(0,230,118,.05);border-left:2px solid var(--g);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 3px 3px 0}
+.callout p{margin:0;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:15px}
+th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bdr2)}
+th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:400}
+td{color:var(--txt2)}
+td:first-child{color:var(--txt)}
+.tablewrap{overflow-x:auto}
+.faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
+.faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--g);font-family:'DM Mono',monospace}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item p{margin-top:.7rem;font-size:15px}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem 2rem;text-align:center;margin:3.5rem 0 1rem}
+.cta-box h2{margin:0 0 .75rem}
+.cta-box p{max-width:480px;margin:0 auto 1.5rem}
+.btn{display:inline-block;padding:13px 30px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;margin:.25rem}
+.btn:hover{background:#33ff94}
+.btn.ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.1rem 1.25rem;font-size:15px;color:var(--txt)}
+.related a:hover{border-color:var(--bdr)}
+.related small{display:block;font-size:12px;color:var(--txt2);margin-top:.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0 2rem}
+.stat-row div{background:var(--bg2);padding:1.25rem .75rem;text-align:center}
+.stat-row b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:34px;font-weight:400;letter-spacing:.03em;line-height:1;color:var(--g)}
+.stat-row b.neg{color:var(--r)}
+.stat-row span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2)}
+.chart{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem;margin:1rem 0 2rem}
+.chart svg{width:100%;height:auto;display:block}
+.foot-wrap{position:relative;z-index:2;border-top:1px solid var(--bdr2);max-width:1200px;margin:2rem auto 0;padding:2.5rem 1.5rem 2rem}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-cols h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400;margin:0 0 .9rem}
+.foot-cols a{display:block;font-size:13px;color:var(--txt2);text-decoration:none;padding:.2rem 0}
+.foot-cols a:hover{color:var(--txt)}
+.foot-blurb{font-size:13px;color:var(--txt2);line-height:1.7;max-width:320px;margin:.8rem 0 0}
+.foot-rg{border-top:1px solid var(--bdr2);padding-top:1.25rem;font-size:12px;color:var(--txt3);line-height:1.7;margin:0}
+.foot-rg strong{color:var(--txt2);font-weight:400}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:900px){.foot-cols{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.foot-cols{grid-template-columns:1fr}main{padding-top:6.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+
+<link rel="stylesheet" href="se-theme.css?v=20261117">
+
+<style>
+.stat-row.c3{grid-template-columns:repeat(3,1fr)}
+.src{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;line-height:1.7;margin-top:1.5rem}
+
+.p-photo{margin:0 0 2rem}
+.p-photo img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border:1px solid var(--bdr2);border-radius:4px}
+.p-photo.tall img{object-position:center 20%}
+.p-photo figcaption{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.05em;margin-top:.55rem}</style>
+<style>
+.ks-cap{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.05em;margin:-.25rem 0 0}
+.ks{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 1.5rem;margin:1rem 0 .75rem}
+.ks-row{display:grid;grid-template-columns:248px 84px 1fr 78px;align-items:center;gap:14px;padding:.6rem 0;border-bottom:1px solid var(--bdr2)}
+.ks-row:last-child{border-bottom:none}
+.ks-name{font-size:15px;color:var(--txt);line-height:1.35}
+.ks-w{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.ks-val{font-family:'DM Mono',monospace;font-size:14px;color:var(--txt);text-align:right}
+.ks-track{height:10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.ks-fill{display:block;height:100%;background:linear-gradient(90deg,#6ab83a,#00e676);border-radius:2px}
+.ks-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--txt);text-align:right;white-space:nowrap}
+.ks-pct.na{color:var(--txt3)}
+.ks-note{font-size:13px;color:var(--txt3);line-height:1.65;margin:.25rem 0 0}
+.p-photo{margin-bottom:1.5rem}
+@media(max-width:640px){
+.ks{padding:.25rem 1rem}
+.ks-row{grid-template-columns:1fr auto;grid-template-areas:'name val' 'bar pct';row-gap:5px;padding:.7rem 0}
+.ks-name{grid-area:name}
+.ks-val{grid-area:val}
+.ks-track{grid-area:bar}
+.ks-pct{grid-area:pct}
+}
+
+.psearch{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:flex-start;margin:0 0 1.75rem}
+.psearch-wrap{position:relative;flex:1 1 240px;min-width:0}
+.psearch-input{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;color:var(--txt);font-family:'DM Mono',monospace;font-size:14px;padding:.7rem .9rem}
+.psearch-input::placeholder{color:var(--txt3)}
+.psearch-input:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
+.psearch-sug{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--sur);border:1px solid var(--bdr);border-radius:4px;overflow:hidden;z-index:30;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.psearch-sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bdr2);color:var(--txt);font-size:15px;padding:.65rem .9rem;cursor:pointer}
+.psearch-sug button:last-child{border-bottom:none}
+.psearch-sug button.hl,.psearch-sug button:hover{background:rgba(0,230,118,.12);color:var(--g)}
+.psearch-none{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt3);margin:.5rem 0 0}
+.psearch-all{font-family:'DM Mono',monospace;font-size:13px;color:var(--g);text-decoration:none;padding:.75rem 0;white-space:nowrap}
+.psearch-all:hover{text-decoration:underline}</style>
+</head><body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="players" class="nav-link active">Players</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="courses">Courses</a>
+  <a href="picks">Live Tracker</a>
+  <a href="players" class="active">Players</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+</div>
+
+<main>
+<div class="eyebrow">Player Profile</div>
+<h1>Eugenio <span>Chacarra</span></h1>
+<figure class="p-photo"><div role="img" aria-label="Eugenio Chacarra" style="display:flex;align-items:center;justify-content:center;min-height:220px;background:#0d2318;color:#00E676;font-size:4.2rem;font-weight:800;letter-spacing:.04em">EC</div></figure>
+<div class="stat-row"><div><b>No. 34</b><span>World ranking</span></div><div><b>0</b><span>PGA Tour wins</span></div><div><b>26</b><span>Age</span></div><div><b>Spain</b><span>Country</span></div></div>
+<div class="psearch">
+<div class="psearch-wrap"><input type="text" class="psearch-input" placeholder="Search players" aria-label="Search players" autocomplete="off" spellcheck="false"><div class="psearch-sug" hidden></div><p class="psearch-none" hidden>No profile by that name yet</p></div>
+<a class="psearch-all" href="players">View all players</a>
+</div>
+<script>
+(function(){
+var PLAYERS=[["Ludvig Aberg", "player-ludvig-aberg"], ["Matt Atkins", "player-matt-atkins"], ["Aaron Baddeley", "player-aaron-baddeley"], ["Zach Bauchou", "player-zach-bauchou"], ["Daniel Berger", "player-daniel-berger"], ["Christiaan Bezuidenhout", "player-christiaan-bezuidenhout"], ["Akshay Bhatia", "player-akshay-bhatia"], ["Francisco Bide", "player-francisco-bide"], ["Zac Blair", "player-zac-blair"], ["Chandler Blanchet", "player-chandler-blanchet"], ["Keegan Bradley", "player-keegan-bradley"], ["Ryan Brehm", "player-ryan-brehm"], ["Michael Brennan", "player-michael-brennan"], ["Jacob Bridgeman", "player-jacob-bridgeman"], ["Blades Brown", "player-blades-brown"], ["Dan Brown", "player-dan-brown"], ["Sam Burns", "player-sam-burns"], ["Jonathan Byrd", "player-jonathan-byrd"], ["Brian Campbell", "player-brian-campbell"], ["Rafael Campos", "player-rafael-campos"], ["Patrick Cantlay", "player-patrick-cantlay"], ["Ricky Castillo", "player-ricky-castillo"], ["Bud Cauley", "player-bud-cauley"], ["Eugenio Chacarra", "player-eugenio-chacarra"], ["Cameron Champ", "player-cameron-champ"], ["Adrien Dumont de Chassart", "player-adrien-dumont-de-chassart"], ["Davis Chatfield", "player-davis-chatfield"], ["Luke Clanton", "player-luke-clanton"], ["Wyndham Clark", "player-wyndham-clark"], ["Eric Cole", "player-eric-cole"], ["Tyler Collet", "player-tyler-collet"], ["Corey Conners", "player-corey-conners"], ["Parker Coody", "player-parker-coody"], ["Pierceson Coody", "player-pierceson-coody"], ["Trace Crowe", "player-trace-crowe"], ["Joel Dahmen", "player-joel-dahmen"], ["Cam Davis", "player-cam-davis"], ["Jason Day", "player-jason-day"], ["Bryson DeChambeau", "player-bryson-dechambeau"], ["Thomas Detry", "player-thomas-detry"], ["Muzzy Donohue", "player-muzzy-donohue"], ["Zecheng Dou", "player-zecheng-dou"], ["Tyler Duncan", "player-tyler-duncan"], ["Nick Dunlap", "player-nick-dunlap"], ["Nicolas Echavarria", "player-nicolas-echavarria"], ["Austin Eckroat", "player-austin-eckroat"], ["Harris English", "player-harris-english"], ["A.J. Ewart", "player-aj-ewart"], ["Tony Finau", "player-tony-finau"], ["Patrick Fishburn", "player-patrick-fishburn"], ["Steven Fisk", "player-steven-fisk"], ["Alex Fitzpatrick", "player-alex-fitzpatrick"], ["Matt Fitzpatrick", "player-matt-fitzpatrick"], ["Tommy Fleetwood", "player-tommy-fleetwood"], ["David Ford", "player-david-ford"], ["Rickie Fowler", "player-rickie-fowler"], ["Ryan Fox", "player-ryan-fox"], ["Brice Garnett", "player-brice-garnett"], ["Ryan Gerard", "player-ryan-gerard"], ["Doug Ghim", "player-doug-ghim"], ["Lucas Glover", "player-lucas-glover"], ["Emilio Gonzalez", "player-emilio-gonzalez"], ["Noah Goodwin", "player-noah-goodwin"], ["Will Gordon", "player-will-gordon"], ["Chris Gotterup", "player-chris-gotterup"], ["Max Greyserman", "player-max-greyserman"], ["Ben Griffin", "player-ben-griffin"], ["Lanto Griffin", "player-lanto-griffin"], ["Emiliano Grillo", "player-emiliano-grillo"], ["Adam Hadwin", "player-adam-hadwin"], ["Harry Hall", "player-harry-hall"], ["Nick Hardy", "player-nick-hardy"], ["Brian Harman", "player-brian-harman"], ["Frankie Harris", "player-frankie-harris"], ["Tyrrell Hatton", "player-tyrrell-hatton"], ["Russell Henley", "player-russell-henley"], ["Lucas Herbert", "player-lucas-herbert"], ["Garrick Higgo", "player-garrick-higgo"], ["Harry Higgs", "player-harry-higgs"], ["Joe Highsmith", "player-joe-highsmith"], ["Daniel Hillier", "player-daniel-hillier"], ["Kensei Hirata", "player-kensei-hirata"], ["Ryo Hisatsune", "player-ryo-hisatsune"], ["Lee Hodges", "player-lee-hodges"], ["Rico Hoey", "player-rico-hoey"], ["Charley Hoffman", "player-charley-hoffman"], ["Tom Hoge", "player-tom-hoge"], ["Nicolai Hojgaard", "player-nicolai-hojgaard"], ["Rasmus Hojgaard", "player-rasmus-hojgaard"], ["Max Homa", "player-max-homa"], ["Billy Horschel", "player-billy-horschel"], ["Rikuya Hoshino", "player-rikuya-hoshino"], ["Beau Hossler", "player-beau-hossler"], ["Viktor Hovland", "player-viktor-hovland"], ["Mark Hubbard", "player-mark-hubbard"], ["Mackenzie Hughes", "player-mackenzie-hughes"], ["John Huh", "player-john-huh"], ["Frankie Capan III", "player-frankie-capan-iii"], ["Sungjae Im", "player-sungjae-im"], ["Stephan Jaeger", "player-stephan-jaeger"], ["Ben James", "player-ben-james"], ["Casey Jarvis", "player-casey-jarvis"], ["Michael Johnson", "player-michael-johnson"], ["Zach Johnson", "player-zach-johnson"], ["Takumi Kanaya", "player-takumi-kanaya"], ["Jeffrey Kang", "player-jeffrey-kang"], ["Johnny Keefer", "player-johnny-keefer"], ["Chan Kim", "player-chan-kim"], ["Michael Kim", "player-michael-kim"], ["S.H. Kim", "player-sh-kim"], ["Si Woo Kim", "player-si-woo-kim"], ["Tom Kim", "player-tom-kim"], ["Chris Kirk", "player-chris-kirk"], ["Kevin Kisner", "player-kevin-kisner"], ["Kurt Kitayama", "player-kurt-kitayama"], ["Patton Kizzire", "player-patton-kizzire"], ["Jake Knapp", "player-jake-knapp"], ["Brooks Koepka", "player-brooks-koepka"], ["Ben Kohles", "player-ben-kohles"], ["Jackson Koivun", "player-jackson-koivun"], ["Matt Kuchar", "player-matt-kuchar"], ["Christo Lamprecht", "player-christo-lamprecht"], ["Nate Lashley", "player-nate-lashley"], ["Hank Lebioda", "player-hank-lebioda"], ["K.H. Lee", "player-kh-lee"], ["Min Woo Lee", "player-min-woo-lee"], ["S.T. Lee", "player-st-lee"], ["Haotong Li", "player-haotong-li"], ["Oliver Lindell", "player-oliver-lindell"], ["Nicholas Lindheim", "player-nicholas-lindheim"], ["David Lingmerth", "player-david-lingmerth"], ["David Lipsky", "player-david-lipsky"], ["Luke List", "player-luke-list"], ["Justin Lower", "player-justin-lower"], ["Shane Lowry", "player-shane-lowry"], ["Christiaan Maas", "player-christiaan-maas"], ["Robert MacIntyre", "player-robert-macintyre"], ["Peter Malnati", "player-peter-malnati"], ["Ben Martin", "player-ben-martin"], ["Hideki Matsuyama", "player-hideki-matsuyama"], ["Stefano Mazzoli", "player-stefano-mazzoli"], ["Denny McCarthy", "player-denny-mccarthy"], ["Matt McCarty", "player-matt-mccarty"], ["Tyler McCumber", "player-tyler-mccumber"], ["Max McGreevy", "player-max-mcgreevy"], ["Rory McIlroy", "player-rory-mcilroy"], ["Maverick McNealy", "player-maverick-mcnealy"], ["Mac Meissner", "player-mac-meissner"], ["Adrian Meronk", "player-adrian-meronk"], ["Troy Merritt", "player-troy-merritt"], ["Keith Mitchell", "player-keith-mitchell"], ["Taylor Montgomery", "player-taylor-montgomery"], ["Taylor Moore", "player-taylor-moore"], ["Collin Morikawa", "player-collin-morikawa"], ["Tommy Morrison", "player-tommy-morrison"], ["William Mouw", "player-william-mouw"], ["Trey Mullinax", "player-trey-mullinax"], ["Keita Nakajima", "player-keita-nakajima"], ["Rasmus Neergaard-Petersen", "player-rasmus-neergaard-petersen"], ["Joaquin Niemann", "player-joaquin-niemann"], ["S.Y. Noh", "player-sy-noh"], ["Alex Noren", "player-alex-noren"], ["Henrik Norlander", "player-henrik-norlander"], ["Vincent Norrman", "player-vincent-norrman"], ["Andrew Novak", "player-andrew-novak"], ["Pontus Nyholm", "player-pontus-nyholm"], ["Jacob Skov Olesen", "player-jacob-skov-olesen"], ["Thorbj\u00f8rn Olesen", "player-thorbjorn-olesen"], ["Alvaro Ortiz", "player-alvaro-ortiz"], ["Jeff Overton", "player-jeff-overton"], ["C.T. Pan", "player-ct-pan"], ["John Parry", "player-john-parry"], ["Jeremy Paul", "player-jeremy-paul"], ["Matthieu Pavon", "player-matthieu-pavon"], ["Taylor Pendrith", "player-taylor-pendrith"], ["Marco Penge", "player-marco-penge"], ["Paul Peterson", "player-paul-peterson"], ["Chandler Phillips", "player-chandler-phillips"], ["J.T. Poston", "player-jt-poston"], ["Aldrich Potgieter", "player-aldrich-potgieter"], ["Seamus Power", "player-seamus-power"], ["David Puig", "player-david-puig"], ["Andrew Putnam", "player-andrew-putnam"], ["Jon Rahm", "player-jon-rahm"], ["Aaron Rai", "player-aaron-rai"], ["Chad Ramey", "player-chad-ramey"], ["Patrick Reed", "player-patrick-reed"], ["Kristoffer Reitan", "player-kristoffer-reitan"], ["Davis Riley", "player-davis-riley"], ["Patrick Rodgers", "player-patrick-rodgers"], ["Erik Van Rooyen", "player-erik-van-rooyen"], ["Justin Rose", "player-justin-rose"], ["Thomas Rosenmueller", "player-thomas-rosenmueller"], ["Kevin Roy", "player-kevin-roy"], ["Marcelo Rozo", "player-marcelo-rozo"], ["Casey Russell", "player-casey-russell"], ["Miles Russell", "player-miles-russell"], ["Sam Ryder", "player-sam-ryder"], ["Adrien Saddier", "player-adrien-saddier"], ["Isaiah Salinda", "player-isaiah-salinda"], ["Calen Sanderson", "player-calen-sanderson"], ["Gordon Sargent", "player-gordon-sargent"], ["Jayden Schaper", "player-jayden-schaper"], ["Xander Schauffele", "player-xander-schauffele"], ["Scottie Scheffler", "player-scottie-scheffler"], ["Adam Schenk", "player-adam-schenk"], ["Matti Schmid", "player-matti-schmid"], ["Adam Scott", "player-adam-scott"], ["Sandy Scott", "player-sandy-scott"], ["Cole Sherwood", "player-cole-sherwood"], ["Neal Shipley", "player-neal-shipley"], ["William Sides", "player-william-sides"], ["Greyson Sigg", "player-greyson-sigg"], ["Ben Silverman", "player-ben-silverman"], ["Webb Simpson", "player-webb-simpson"], ["Vijay Singh", "player-vijay-singh"], ["David Skinns", "player-david-skinns"], ["Alex Smalley", "player-alex-smalley"], ["Jordan Smith", "player-jordan-smith"], ["Austin Smotherman", "player-austin-smotherman"], ["Brandt Snedeker", "player-brandt-snedeker"], ["J.J. Spaun", "player-jj-spaun"], ["Jordan Spieth", "player-jordan-spieth"], ["Hayden Springer", "player-hayden-springer"], ["Scott Stallings", "player-scott-stallings"], ["Jimmy Stanger", "player-jimmy-stanger"], ["Ross Steelman", "player-ross-steelman"], ["Sam Stevens", "player-sam-stevens"], ["Sepp Straka", "player-sepp-straka"], ["Kevin Streelman", "player-kevin-streelman"], ["Jackson Suber", "player-jackson-suber"], ["Adam Svensson", "player-adam-svensson"], ["Jesper Svensson", "player-jesper-svensson"], ["Nick Taylor", "player-nick-taylor"], ["Sahith Theegala", "player-sahith-theegala"], ["Justin Thomas", "player-justin-thomas"], ["Davis Thompson", "player-davis-thompson"], ["Michael Thompson", "player-michael-thompson"], ["Michael Thorbjornsen", "player-michael-thorbjornsen"], ["Brendon Todd", "player-brendon-todd"], ["Alejandro Tosti", "player-alejandro-tosti"], ["Shad Tuten", "player-shad-tuten"], ["Sami Valimaki", "player-sami-valimaki"], ["John VanDerLaan", "player-john-vanderlaan"], ["Jhonattan Vegas", "player-jhonattan-vegas"], ["Kristoffer Ventura", "player-kristoffer-ventura"], ["Karl Vilips", "player-karl-vilips"], ["Camilo Villegas", "player-camilo-villegas"], ["Danny Walker", "player-danny-walker"], ["Matt Wallace", "player-matt-wallace"], ["Vince Whaley", "player-vince-whaley"], ["Danny Willett", "player-danny-willett"], ["Aaron Wise", "player-aaron-wise"], ["Gary Woodland", "player-gary-woodland"], ["Tiger Woods", "player-tiger-woods"], ["Dylan Wu", "player-dylan-wu"], ["Sudarshan Yellamaraju", "player-sudarshan-yellamaraju"], ["Cameron Young", "player-cameron-young"], ["Carson Young", "player-carson-young"], ["Kevin Yu", "player-kevin-yu"], ["Will Zalatoris", "player-will-zalatoris"]];
+var wrap=document.querySelector('.psearch-wrap');if(!wrap)return;
+var input=wrap.querySelector('.psearch-input'),sug=wrap.querySelector('.psearch-sug'),none=wrap.querySelector('.psearch-none');
+var matches=[],hl=-1;
+function go(slug){window.location.href=slug;}
+function close(){sug.hidden=true;sug.innerHTML='';matches=[];hl=-1;}
+function paint(){[...sug.children].forEach(function(b,i){b.classList.toggle('hl',i===hl);});}
+function render(){
+  var q=input.value.trim().toLowerCase();
+  if(!q){close();none.hidden=true;return;}
+  matches=PLAYERS.filter(function(p){return p[0].toLowerCase().indexOf(q)>-1;});
+  if(!matches.length){close();none.hidden=false;return;}
+  none.hidden=true;hl=-1;sug.innerHTML='';
+  matches.forEach(function(p,i){
+    var b=document.createElement('button');b.type='button';b.textContent=p[0];
+    b.addEventListener('mousedown',function(e){e.preventDefault();go(p[1]);});
+    b.addEventListener('mousemove',function(){hl=i;paint();});
+    sug.appendChild(b);
+  });
+  sug.hidden=false;
+}
+input.addEventListener('input',render);
+input.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(sug.hidden||!matches.length)return;
+    e.preventDefault();
+    hl=(hl+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;paint();
+  }else if(e.key==='Enter'){
+    var t=null;
+    if(hl>=0&&matches[hl])t=matches[hl];
+    else{var q=input.value.trim().toLowerCase();
+      t=matches.find(function(p){return p[0].toLowerCase()===q;})||(matches.length===1?matches[0]:null);}
+    if(t){e.preventDefault();go(t[1]);}
+  }else if(e.key==='Escape'){close();}
+});
+input.addEventListener('blur',function(){setTimeout(close,120);});
+})();
+</script>
+<h2>Key stats</h2>
+<p class="ks-cap">PGA Tour figures &mdash; no percentile chart for this profile</p>
+<p class="ks-note">The model has not scored Eugenio Chacarra in a recent workbook field, and no verified published figures are on file for this profile yet. When the model scores him in a field, the chart joins this page.</p>
+<h2>Keep reading</h2>
+<div class="related"><a href="analysis">This Week's Analysis<small>The current model card</small></a><a href="picks">Pick Tracker<small>Every bet, live from the sheet</small></a><a href="players">Player Profiles<small>Every profile in this series</small></a></div>
+<div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
+<p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. The full picks card joins it free through December.</p>
+<a class="btn" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a></div>
+<p>This profile is StrokesEdge analysis and opinion, built from the model's published output. It is not a tip sheet and no profile is a guarantee of anything. <strong>Not financial advice. Gamble responsibly.</strong></p>
+<p class="src">Age, world ranking and career wins: PGA Tour player profiles and the Official World Golf Ranking (Week ending 30 November 2026), checked December 2026. Model figures: StrokesEdge workbooks and published analyses, dated where they appear.</p>
+</main>
+
+<div class="foot-wrap">
+  <div class="foot-cols">
+    <div><div class="foot-logo">Strokes<span>Edge</span></div><p class="foot-blurb">Quantitative PGA Tour betting analysis. A strokes gained model, course guides and a public bet tracker.</p></div>
+    <div><h3>Site</h3><a href="analysis.html">Analysis</a><a href="picks.html">Pick Tracker</a><a href="proof.html">Proof</a><a href="players.html">Players</a><a href="courses.html">Courses</a><a href="methodology.html">Methodology</a></div>
+    <div><h3>Guides</h3><a href="pga-tour-betting-guide.html">PGA Tour Betting Guide</a><a href="strokes-gained-explained.html">Strokes Gained Explained</a><a href="how-to-bet-on-golf.html">How to Bet on Golf</a><a href="weekly-picks.html">Weekly Picks</a><a href="golf-odds-calculator.html">Odds Calculator</a><a href="each-way-calculator.html">Each-Way Calculator</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <div><h3>Follow</h3><a href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Substack</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X / Twitter</a><a href="membership.html">Membership</a></div>
+  </div>
+  <p class="foot-rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+</div>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}
+</script>
+
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
