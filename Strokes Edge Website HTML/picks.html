@@ -355,7 +355,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 #pt-table td.sticky,#pt-table th.sticky{position:sticky;left:0;background:var(--bg2);z-index:2}
 #pt-table td.sticky2,#pt-table th.sticky2{position:sticky;left:42px;background:var(--bg2);z-index:2}
 .live-note{font-size:12.5px;color:var(--txt3);margin-top:.6rem;line-height:1.6}
-@media(max-width:640px){#pt-table{font-size:13.5px;min-width:600px}#pt-table td,#pt-table th{padding:.5rem .45rem}}
+@media(max-width:640px){#pt-table{font-size:13.5px;min-width:0}#pt-table td,#pt-table th{padding:.5rem .45rem}#pt-table th:nth-child(5),#pt-table th:nth-child(6),#pt-table th:nth-child(7),#pt-table th:nth-child(8),#pt-table td:nth-child(5),#pt-table td:nth-child(6),#pt-table td:nth-child(7),#pt-table td:nth-child(8){display:none}}
 /* Mobile scroll fix (Dec 4, 2026): the live tables slide sideways on phones. Momentum
    touch scrolling is declared here so the live section does not depend on the theme
    file for it, and the tables use separated borders because WebKit will not hold
@@ -376,7 +376,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .card-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);margin-left:7px}
 .you-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--txt3);margin-right:6px}
 .fades{list-style:none;margin:0;padding:0;font-size:14px;color:var(--txt2);line-height:1.9}
-@media(max-width:640px){.pt-picks{font-size:13.5px;min-width:420px}}
+@media(max-width:640px){.pt-picks{font-size:13.5px;min-width:0}.pt-picks td,.pt-picks th{padding:.5rem .45rem}}
 .mypicks select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr);border-radius:2px;padding:12px 10px;font:400 14px/1.2 'DM Mono',monospace}
 .mypicks .code-form input{flex:0 1 170px;min-width:130px;text-transform:none;letter-spacing:.02em}
 .mp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;padding:5px 6px 5px 12px;border-radius:20px;border:1px solid var(--bdr2);color:var(--txt2);margin:2px 4px 2px 0}
