@@ -662,7 +662,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   var CODE_KEY='se_live_code:'+WEEK.event;
   var PICKS_KEY='se_my_picks:'+WEEK.event;
   function codeMatches(v){return String(v==null?'':v).trim().toUpperCase()===WEEK.code}
-  function marketLine(m){if(m==='Winner')return 1;if(m==='Top 5')return 5;if(m==='Top 10')return 10;return 0}
+  function marketLine(m){if(m==='Winner')return 1;if(m==='Top 5')return 5;if(m==='Top 10')return 10;if(m==='Top 20')return 20;return 0}
   function posNum(p){var m=String(p==null?'':p).match(/(\d+)/);return m?parseInt(m[1],10):NaN}
   function liveState(pos,line){var pn=posNum(pos);if(!line||isNaN(pn))return '';if(pn<=line)return 'cash';if(pn-line<=3)return 'close';return 'out'}
   function finalState(pos,line){var pn=posNum(pos);if(!line||isNaN(pn))return '';if(pn<=line)return 'won';if(pn-line<=3)return 'placed';return 'lost'}
@@ -746,7 +746,14 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 
   function cleanPicks(a){
     if(!Array.isArray(a))return [];
-    return a.filter(function(p){return p&&typeof p.player==='string'&&marketLine(p.market)>0});
+    var out=[];
+    a.forEach(function(p){
+      if(!p||typeof p.player!=='string')return;
+      var m=p.market||'Winner';
+      if(!marketLine(m))return;
+      out.push({player:p.player,market:m,odds:p.odds==null?'':String(p.odds)});
+    });
+    return out;
   }
   function loadMyState(){
     try{
@@ -762,6 +769,68 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     myState.picks=userPicks;myState.color=userColor;
     try{localStorage.setItem(PICKS_KEY,JSON.stringify(myState))}catch(e){}
   }
+  /* ==== Your record (Dec 7, 2026): visitor picks are graded back to the visitor.
+     When the event is final, each stored pick is settled once against the final
+     feed standings and stamped into a running on-device record (localStorage
+     'se_my_record', across events). A pick cashes when the player's final
+     position is inside its market line (ties at the line count as cashing, the
+     same convention as finalState above; dead-heat price reductions are not
+     modeled). ROI uses 1 unit per pick at the odds the visitor entered; picks
+     without odds count toward the hit rate only. Nothing leaves the device. ==== */
+  var RECORD_KEY='se_my_record';
+  function loadRecord(){
+    try{
+      var v=JSON.parse(localStorage.getItem(RECORD_KEY)||'null');
+      if(v&&typeof v==='object'&&v.graded&&typeof v.graded==='object')return v;
+    }catch(e){}
+    return {graded:{}};
+  }
+  function saveRecord(r){try{localStorage.setItem(RECORD_KEY,JSON.stringify(r))}catch(e){}}
+  function decOdds(o){
+    var n=parseInt(String(o==null?'':o).replace('+',''),10);
+    if(isNaN(n)||n===0||(n>-100&&n<100))return null;
+    return n>0?1+n/100:1+100/Math.abs(n);
+  }
+  function gradeMyPicks(){
+    if(!feed||!hasField())return false;
+    if(!isFinal(tournRows()))return false;
+    var posBy={};
+    (feed.players||[]).forEach(function(p){posBy[normName(p.name)]=p});
+    var rec=loadRecord(),changed=false;
+    userPicks.forEach(function(up){
+      var key=WEEK.event+'|'+normName(up.player)+'|'+String(up.market||'Winner');
+      if(rec.graded[key])return;
+      var p=posBy[normName(up.player)];
+      if(!p)return;
+      var ln=marketLine(up.market)||1;
+      var pn=posNum(p.pos);
+      if(isNaN(pn))return;
+      var d=decOdds(up.odds);
+      rec.graded[key]={event:WEEK.event,player:up.player,market:up.market||'Winner',odds:up.odds||'',won:pn<=ln,priced:!!d,ret:(pn<=ln&&d)?d:0,pos:String(p.pos||'')};
+      changed=true;
+    });
+    if(changed)saveRecord(rec);
+    return changed;
+  }
+  function recordSummary(){
+    var rec=loadRecord(),hits=0,misses=0,priced=0,staked=0,ret=0;
+    Object.keys(rec.graded).forEach(function(k){
+      var e=rec.graded[k];
+      if(e.won)hits++;else misses++;
+      if(e.priced){priced++;staked+=1;ret+=e.ret||0}
+    });
+    return {n:hits+misses,hits:hits,misses:misses,priced:priced,roi:priced?((ret-staked)/staked*100):null};
+  }
+  function recordHtml(){
+    var s=recordSummary();
+    if(!s.n)return '';
+    var h='<div class="lockbox" style="margin-top:1.25rem"><p><strong>Your record</strong></p>'
+      +'<p style="margin:.25rem 0 .5rem">'+s.hits+'&ndash;'+s.misses+' &middot; Hit rate '+Math.round(s.hits/s.n*100)+'% across '+s.n+' graded pick'+(s.n===1?'':'s');
+    if(s.roi!==null)h+=' &middot; ROI '+(s.roi>=0?'+':'')+s.roi.toFixed(1)+'% at the prices you entered ('+s.priced+' priced pick'+(s.priced===1?'':'s')+', 1 unit each)';
+    h+='</p><p class="lockmini">Your picks settle here on this device from the final standings when you visit after an event ends. Nothing is uploaded and there is no account; clearing the browser resets the record.</p></div>';
+    return h;
+  }
+
   function storedUnlock(){try{return codeMatches(localStorage.getItem(CODE_KEY))}catch(e){return false}}
   function stopTimer(){if(timer){clearInterval(timer);timer=null}}
   function fmtTime(iso){
@@ -1027,7 +1096,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
      Track your own picks panel. localStorage only — nothing leaves the browser. */
   function renderPanel(){
     var panel=panelEl();
-    if(!unlocked){panel.innerHTML=hasField()?codePanelHtml():'';wireCodeForm();return}
+    if(!unlocked){panel.innerHTML=(hasField()?codePanelHtml():'')+recordHtml();wireCodeForm();return}
     if(!hasField()){panel.innerHTML='';return}
     var sw=swatchById(userColor);
     var opts='';
@@ -1048,7 +1117,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       +'<div class="mp-colors"><span>Your color</span>'+swatches+'</div>'
       +'<form class="code-form" id="mp-form" autocomplete="off">'
       +'<select id="mp-player" aria-label="Player">'+opts+'</select>'
-      +'<select id="mp-market" aria-label="Market"><option>Winner</option><option>Top 5</option><option>Top 10</option></select>'
+      +'<select id="mp-market" aria-label="Market"><option>Winner</option><option>Top 5</option><option>Top 10</option><option>Top 20</option></select>'
       +'<input id="mp-odds" type="text" placeholder="Odds (optional)" aria-label="Odds (optional)" autocomplete="off">'
       +'<button class="btn" type="submit">Add</button></form>'
       +'<div id="mp-list">'+chips+'</div>'
@@ -1069,6 +1138,8 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
         saveMyState();renderPanel();renderChart();renderLists();
       });
     }
+    var recH=recordHtml();
+    if(recH){var rd=document.createElement('div');rd.innerHTML=recH;panel.appendChild(rd.firstChild)}
     var sws=panel.querySelectorAll('[data-color]');
     for(var j=0;j<sws.length;j++){
       sws[j].addEventListener('click',function(){
@@ -1088,6 +1159,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function refresh(){
     renderChart();renderLists();
+    if(gradeMyPicks())renderPanel();
   }
   function startTimer(){
     stopTimer();
@@ -1102,6 +1174,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     unlocked=storedUnlock();
     loadFeed().then(function(){
       renderChart();renderLists();renderPanel();startTimer();
+      if(gradeMyPicks())renderPanel();
     }).catch(function(){
       mainEl().innerHTML='<p class="live-note">Live standings are unavailable right now. Please try again shortly.</p>';
     });
