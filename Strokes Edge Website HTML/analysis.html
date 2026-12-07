@@ -526,6 +526,94 @@ footer a:hover{color:var(--g)}
   </div>
 </section>
 
+<style>.mtl-wrap{display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0}.mtl-row{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem 1.25rem}.mtl-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}.mtl-name{color:var(--txt);font-weight:600;font-size:16px}.mtl-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3)}.mtl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:.85rem 0}.mtl-nums b{display:block;color:var(--txt);font-size:17px;margin-top:.15rem}.mtl-lab{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3)}.mtl-ctl{display:flex;align-items:center;gap:.9rem}.mtl-slider{flex:1;accent-color:var(--g);height:28px;cursor:pointer;min-width:0}.mtl-price{width:86px;flex:none;background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:2px;color:var(--txt);font-family:'DM Mono',monospace;font-size:14px;padding:8px 10px;text-align:center}.mtl-out{font-size:13.5px;color:var(--txt2);margin:.7rem 0 0;font-weight:300}.mtl-out b{color:var(--txt);font-weight:500}.mtl-out .pos{color:var(--g)}.mtl-out .neg{color:var(--r)}@media(max-width:640px){.mtl-nums{grid-template-columns:repeat(3,1fr);gap:.5rem}.mtl-nums b{font-size:15px}.mtl-row{padding:.9rem 1rem}}</style>
+<section>
+  <div class="sec-num">Interactive &mdash; Move the Line</div>
+  <h2>Move the line. <span>See if the edge survives.</span></h2>
+  <p class="body-text">These are the model&rsquo;s published win probabilities for the outright lines on this page, next to the market prices the model ran against. Your book may offer a different price. Drag the slider (or type a price) to the number you can actually bet, and the implied probability, the model edge and the model&rsquo;s fair price update as you move. The full card, finish tiers and reasoning stay in the workbook for members.</p>
+  <div class="mtl-wrap">
+      <div class="mtl-row" data-model="45.11" data-price="210">
+        <div class="mtl-head"><span class="mtl-name">Scottie Scheffler</span><span class="mtl-tag">Model #1 &middot; Best bet</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>45.11%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+210</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Scottie Scheffler">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Scottie Scheffler" value="+210">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+210</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+      <div class="mtl-row" data-model="9.75" data-price="1000">
+        <div class="mtl-head"><span class="mtl-name">Xander Schauffele</span><span class="mtl-tag">Model #2 &middot; Each-way</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>9.75%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+1000</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Xander Schauffele">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Xander Schauffele" value="+1000">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+1000</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+      <div class="mtl-row" data-model="6.98" data-price="1600">
+        <div class="mtl-head"><span class="mtl-name">Si Woo Kim</span><span class="mtl-tag">Model #3 &middot; Each-way</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>6.98%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+1600</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Si Woo Kim">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Si Woo Kim" value="+1600">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+1600</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+      <div class="mtl-row" data-model="1.96" data-price="1300">
+        <div class="mtl-head"><span class="mtl-name">Sam Burns</span><span class="mtl-tag">Fade &middot; outright only</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>1.96%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+1300</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Sam Burns">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Sam Burns" value="+1300">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+1300</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+      <div class="mtl-row" data-model="1.71" data-price="1600">
+        <div class="mtl-head"><span class="mtl-name">Chris Gotterup</span><span class="mtl-tag">Fade &middot; outright only</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>1.71%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+1600</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Chris Gotterup">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Chris Gotterup" value="+1600">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+1600</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+      <div class="mtl-row" data-model="1.38" data-price="2000">
+        <div class="mtl-head"><span class="mtl-name">Hideki Matsuyama</span><span class="mtl-tag">Fade &middot; outright only</span></div>
+        <div class="mtl-nums">
+          <div><span class="mtl-lab">Model win prob</span><b>1.38%</b></div>
+          <div><span class="mtl-lab">Fair price</span><b class="mtl-fair">&ndash;</b></div>
+          <div><span class="mtl-lab">Published price</span><b>+2000</b></div>
+        </div>
+        <div class="mtl-ctl">
+          <input type="range" class="mtl-slider" aria-label="Adjust the market price for Hideki Matsuyama">
+          <input type="text" class="mtl-price" inputmode="numeric" aria-label="Market price for Hideki Matsuyama" value="+2000">
+        </div>
+        <p class="mtl-out">At <b class="mtl-cur">+2000</b> the market implies <b class="mtl-imp">&ndash;</b> &mdash; model edge <b class="mtl-edge">&ndash;</b></p>
+      </div>
+  </div>
+  <p class="body-text" style="font-size:13px;color:var(--txt3)">Implied probability is the market price converted to a percentage. Edge is the model win probability minus the implied probability, in points. Fair price is the price at which the edge would be exactly zero. Prices are pre-tournament outrights and the event has been played; the tool is here so the method is checkable, not as a live betting signal. <strong>Not financial advice. Gamble responsibly.</strong></p>
+</section>
+
 <div class="divider"></div>
 
 <!-- ═══ ARCHIVE ═══ -->
@@ -854,6 +942,43 @@ if(hbg&&mob){
 })();
 </script>
 
+<script>
+/* Move the Line (Dec 7, 2026): pure front-end arithmetic on the numbers already
+   published on this page (model win prob from the profile tiles, outright price
+   from the picks card). No fetches, no new data. */
+(function(){
+  var LADDER=[-2000,-1500,-1000,-800,-600,-500,-400,-300,-250,-200,-175,-150,-140,-130,-120,-110,-105,-100,100,105,110,120,130,140,150,175,200,225,250,275,300,325,350,400,450,500,550,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1800,2000,2250,2500,3000,3500,4000,4500,5000,6000,7000,8000,9000,10000,12500,15000,17500,20000];
+  function implied(o){return o>0?10000/(o+100):(-o)*100/((-o)+100)}
+  function fair(p){var pr=p/100;if(pr>=0.5)return -Math.round(100*pr/(1-pr));return Math.round(100*(1-pr)/pr)}
+  function fmt(o){return o>0?'+'+o:''+o}
+  function parseOdds(v){var m=String(v==null?'':v).replace(/\s/g,'').match(/^([+-]?)(\d+)$/);if(!m)return null;var n=parseInt(m[2],10);if(m[1]==='-')n=-n;if(n===0||(n>-100&&n<100))return null;return n}
+  document.querySelectorAll('.mtl-row').forEach(function(row){
+    var model=parseFloat(row.getAttribute('data-model'));
+    var start=parseInt(row.getAttribute('data-price'),10);
+    var lad=LADDER.slice();
+    if(lad.indexOf(start)===-1){lad.push(start);lad.sort(function(a,b){return a-b})}
+    var slider=row.querySelector('.mtl-slider');
+    var input=row.querySelector('.mtl-price');
+    slider.min=0;slider.max=lad.length-1;slider.step=1;
+    row.querySelector('.mtl-fair').textContent=fmt(fair(model));
+    function nearestIdx(o){var best=0,bd=Infinity;for(var i=0;i<lad.length;i++){var d=Math.abs(lad[i]-o);if(d<bd){bd=d;best=i}}return best}
+    function show(o,fromSlider){
+      var imp=implied(o),edge=model-imp;
+      row.querySelector('.mtl-cur').textContent=fmt(o);
+      row.querySelector('.mtl-imp').textContent=imp.toFixed(2)+'%';
+      var e=row.querySelector('.mtl-edge');
+      e.textContent=(edge>=0?'+':'')+edge.toFixed(2)+' pts';
+      e.className='mtl-edge '+(edge>=0?'pos':'neg');
+      if(!fromSlider)slider.value=nearestIdx(o);
+      input.value=fmt(o);
+    }
+    slider.addEventListener('input',function(){show(lad[parseInt(slider.value,10)],true)});
+    input.addEventListener('change',function(){var o=parseOdds(input.value);if(o===null){show(start,false);return}show(o,false)});
+    slider.value=nearestIdx(start);
+    show(start,true);
+  });
+})();
+</script>
 <script src="se-signup.js?v=20261117" defer></script>
 </body>
 </html>

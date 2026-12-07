@@ -79,3 +79,10 @@ footer a:not([class]){color:var(--txt2)}
 .nav-menu a:hover{color:var(--txt);background:rgba(0,230,118,.06)}
 .mobile-menu .mob-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);padding:1rem 0 .2rem}
 @media(max-width:860px){.nav-drop{display:none}}
+
+/* Mobile menu scroll fix (Dec 7, 2026): the slide-in .mobile-menu is
+   position:fixed at top:57px with no max-height and no overflow, so on phones
+   its lower links (Odds Calculator, Membership, Subscribe) render below the
+   bottom of the screen and can never be reached. Cap the panel at the
+   viewport height under the header and let it scroll internally. */
+.mobile-menu{max-height:calc(100vh - 57px);max-height:calc(100dvh - 57px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}

@@ -1,4 +1,4 @@
-/* StrokesEdge service worker — se-cache-v2
+/* StrokesEdge service worker — se-cache-v3
    Conservative caching:
    - Only GET requests are handled; everything else passes through.
    - Cross-origin requests are never intercepted (Stripe, Substack, Google,
@@ -9,9 +9,9 @@
      is never intercepted.
    - Static same-origin assets (CSS, JS, images, fonts, icons) are cache-first.
    - Page navigations are network-first with a cache fallback.
-   Web Push (v2): 'push' shows the notification from the JSON payload
+   Web Push (v2, cache v3): 'push' shows the notification from the JSON payload
    ({title, body, url}); 'notificationclick' focuses or opens the payload URL. */
-var CACHE_NAME = 'se-cache-v2';
+var CACHE_NAME = 'se-cache-v3';
 var PRECACHE_URLS = [
   '/',
   '/se-theme.css',

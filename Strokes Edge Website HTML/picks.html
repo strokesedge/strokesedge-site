@@ -823,11 +823,23 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function recordHtml(){
     var s=recordSummary();
-    if(!s.n)return '';
-    var h='<div class="lockbox" style="margin-top:1.25rem"><p><strong>Your record</strong></p>'
-      +'<p style="margin:.25rem 0 .5rem">'+s.hits+'&ndash;'+s.misses+' &middot; Hit rate '+Math.round(s.hits/s.n*100)+'% across '+s.n+' graded pick'+(s.n===1?'':'s');
-    if(s.roi!==null)h+=' &middot; ROI '+(s.roi>=0?'+':'')+s.roi.toFixed(1)+'% at the prices you entered ('+s.priced+' priced pick'+(s.priced===1?'':'s')+', 1 unit each)';
-    h+='</p><p class="lockmini">Your picks settle here on this device from the final standings when you visit after an event ends. Nothing is uploaded and there is no account; clearing the browser resets the record.</p></div>';
+    var rec=loadRecord(),pending=0;
+    userPicks.forEach(function(up){
+      var key=WEEK.event+'|'+normName(up.player)+'|'+String(up.market||'Winner');
+      if(!rec.graded[key])pending++;
+    });
+    var h='<div class="lockbox" style="margin-top:1.25rem"><p><strong>Your record</strong></p>';
+    if(s.n){
+      h+='<p style="margin:.25rem 0 .5rem">'+s.hits+'&ndash;'+s.misses+' &middot; Hit rate '+Math.round(s.hits/s.n*100)+'% across '+s.n+' graded pick'+(s.n===1?'':'s');
+      if(s.roi!==null)h+=' &middot; ROI '+(s.roi>=0?'+':'')+s.roi.toFixed(1)+'% at the prices you entered ('+s.priced+' priced pick'+(s.priced===1?'':'s')+', 1 unit each)';
+      h+='</p>';
+      if(pending)h+='<p style="margin:.25rem 0 .5rem">'+pending+' more of your picks for this event '+(pending===1?'is':'are')+' still to settle.</p>';
+    } else if(pending){
+      h+='<p style="margin:.25rem 0 .5rem">'+pending+' of your picks for this event '+(pending===1?'is':'are')+' saved on the chart. '+(pending===1?'It settles':'They settle')+' here from the final standings once the event ends and you visit again.</p>';
+    } else {
+      h+='<p style="margin:.25rem 0 .5rem">No graded picks yet. Unlock the chart with this week&rsquo;s code, add your own picks, and they settle here from the final standings after the event ends.</p>';
+    }
+    h+='<p class="lockmini">Your picks settle here on this device from the final standings when you visit after an event ends. Nothing is uploaded and there is no account; clearing the browser resets the record.</p></div>';
     return h;
   }
 
