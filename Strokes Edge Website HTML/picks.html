@@ -475,12 +475,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div>
 <div id="open-wrap" hidden></div>
 
-<h2>By bet type</h2>
+<h2>Breaking down the record</h2>
+<style>.seg-tabs{display:flex;gap:.5rem;margin:0 0 1rem;flex-wrap:wrap}.seg-tab{appearance:none;background:rgba(255,255,255,.04);border:1px solid var(--bdr);color:var(--txt2);font:inherit;font-size:14px;padding:.5rem 1rem;border-radius:999px;cursor:pointer}.seg-tab[aria-selected="true"]{background:var(--g);border-color:var(--g);color:#0d2318;font-weight:600}</style>
+<div class="seg-tabs" role="tablist" aria-label="Record breakdown">
+  <button class="seg-tab" id="tab-type" role="tab" aria-selected="true" aria-controls="panel-type" type="button">By bet type</button>
+  <button class="seg-tab" id="tab-tourn" role="tab" aria-selected="false" aria-controls="panel-tourn" type="button">By tournament</button>
+</div>
+<div id="panel-type" role="tabpanel" aria-labelledby="tab-type">
 <div class="tablewrap"><table id="by-type"></table></div>
 <p class="tkmeta">Parlays are grouped together, and every bet is in every total. Small samples, such as the handful of top 5 bets, swing a lot.</p>
-
-<h2>By tournament</h2>
+</div>
+<div id="panel-tourn" role="tabpanel" aria-labelledby="tab-tourn" hidden>
 <div class="tablewrap"><table id="by-tourn"></table></div>
+</div>
+<script>
+(function(){
+  var tabs=[['tab-type','panel-type'],['tab-tourn','panel-tourn']];
+  function pick(id){
+    tabs.forEach(function(pr){
+      var on=pr[0]===id;
+      document.getElementById(pr[0]).setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(pr[1]).hidden=!on;
+    });
+  }
+  tabs.forEach(function(pr){
+    document.getElementById(pr[0]).addEventListener('click',function(){pick(pr[0])});
+  });
+})();
+</script>
 
 <h2>Every settled bet</h2>
 <div class="ledger-tools">
@@ -493,7 +515,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="callout"><p>How this is calculated: profit is total payout (stake included) minus total staked, across settled bets only. A bet counts as cashed when it won or placed. Open bets are excluded until they settle. The record comes straight from the sheet behind this page, so nothing is edited or filtered. The headline record lives on the <a href="proof.html">proof page</a>. <span id="dq"></span></p></div>
 
 
-<div class="cta-box"><h2>Get the free picks every tournament week</h2><p>One email before each PGA Tour event with the strokes gained model's picks and the course breakdown. The full model workbook is $10 per week.</p><a class="btn" href="https://strokesedge.substack.com" data-signup>Subscribe free →</a><a class="btn ghost" href="analysis.html">This week's analysis</a></div>
 <h2>Keep reading</h2>
 <div class="related"><a href="pga-tour-betting-guide.html">PGA Tour betting guide<small>Markets, odds and strategy</small></a><a href="methodology.html">Methodology<small>How the model works</small></a><a href="membership.html">Membership<small>The weekly model workbook</small></a></div>
 </main>
