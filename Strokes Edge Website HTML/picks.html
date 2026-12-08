@@ -678,13 +678,13 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 
   /* ==== WEEKLY CONFIG: the weekly site update changes this one block (event name + code),
      together with the MODEL card map below and the Worker tournament swap. ==== */
-  var WEEK = { event: "Hero World Challenge 2026", code: "HERO2026" };
+  var WEEK = { event: "Grant Thornton Invitational 2026", code: "GRAN2026", rounds: 3 };
 
   /* ==== pure helpers (also exercised by the offline logic test) ==== */
   var CODE_KEY='se_live_code:'+WEEK.event;
   var PICKS_KEY='se_my_picks:'+WEEK.event;
   function codeMatches(v){return String(v==null?'':v).trim().toUpperCase()===WEEK.code}
-  function marketLine(m){if(m==='Winner')return 1;if(m==='Top 5')return 5;if(m==='Top 10')return 10;if(m==='Top 20')return 20;return 0}
+  function marketLine(m){if(m==='Winner')return 1;if(m==='Top 3')return 3;if(m==='Top 5')return 5;if(m==='Top 10')return 10;if(m==='Top 20')return 20;return 0}
   function posNum(p){var m=String(p==null?'':p).match(/(\d+)/);return m?parseInt(m[1],10):NaN}
   function liveState(pos,line){var pn=posNum(pos);if(!line||isNaN(pn))return '';if(pn<=line)return 'cash';if(pn-line<=3)return 'close';return 'out'}
   function finalState(pos,line){var pn=posNum(pos);if(!line||isNaN(pn))return '';if(pn<=line)return 'won';if(pn-line<=3)return 'placed';return 'lost'}
@@ -701,31 +701,15 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   /* ==== end pure helpers ==== */
 
-  /* Model card, baked in from the verified Hero workbook (Model Rankings).
-     odds = pre-tournament win odds (FanDuel via the model card).
-     top5 = the finish tier's Top 5 price from the same Model Rankings sheet.
-     prob = model win probability %. tier: best | ew | fin | fade | watch */
+  /* Model card, from the Grant Thornton team model (Picks Card sheet).
+     Keys are team names; the feed's "Korda / Brennan" order is matched by surname.
+     odds = FanDuel win price published Dec 8. min = shortest price worth betting.
+     tier: best | top3 | fade */
   var MODEL = {
-    "Scottie Scheffler":  {tier:"best", odds:"+210",   prob:45.11},
-    "Xander Schauffele":  {tier:"ew",   odds:"+1000",  prob:9.75},
-    "Si Woo Kim":         {tier:"ew",   odds:"+1600",  prob:6.98},
-    "Tom Kim":            {tier:"fin",  odds:"+2000",  prob:6.48, top5:"+250"},
-    "J.J. Spaun":         {tier:"fin",  odds:"+1500",  prob:5.66, top5:"+195"},
-    "Cameron Young":      {tier:"fin",  odds:"+1300",  prob:5.00, top5:"+185"},
-    "Matt Fitzpatrick":   {tier:"fin",  odds:"+1600",  prob:2.94, top5:"+200"},
-    "Sam Burns":          {tier:"fade", odds:"+1300",  prob:1.96},
-    "Chris Gotterup":     {tier:"fade", odds:"+1600",  prob:1.71},
-    "Hideki Matsuyama":   {tier:"fade", odds:"+2000",  prob:1.38},
-    "Tiger Woods":        {tier:"watch",odds:"+17500", prob:null},
-    "Ryan Gerard":        {tier:"",     odds:"+2000",  prob:2.90, rank:8},
-    "Justin Thomas":      {tier:"",     odds:"+1800",  prob:2.03, rank:9},
-    "Akshay Bhatia":      {tier:"",     odds:"+4000",  prob:1.55, rank:12},
-    "Jacob Bridgeman":    {tier:"",     odds:"+2200",  prob:1.45, rank:13},
-    "Sepp Straka":        {tier:"",     odds:"+4500",  prob:1.44, rank:14},
-    "Michael Brennan":    {tier:"",     odds:"+2700",  prob:1.03, rank:16},
-    "Robert MacIntyre":   {tier:"",     odds:"+2200",  prob:0.99, rank:17},
-    "Rickie Fowler":      {tier:"",     odds:"+5500",  prob:0.94, rank:18},
-    "Keegan Bradley":     {tier:"",     odds:"+3500",  prob:0.69, rank:19}
+    "Brennan / Korda":     {tier:"best", odds:"+450",  prob:25.5},
+    "Kim / Ryu":           {tier:"top3", odds:"+650",  prob:14.0, min:"+245"},
+    "Bridgeman / Henseleit": {tier:"top3", odds:"+1100", prob:7.1, min:"+450"},
+    "Conners / Henderson": {tier:"fade", odds:"+1400", prob:4.7}
   };
 
   function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
@@ -736,18 +720,24 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function escA(s){return esc(s).replace(/"/g,'&quot;')}
   function oddsFmt(o){o=String(o==null?'':o).trim();return /^-?[0-9]+$/.test(o)&&parseInt(o,10)>0?'+'+o:o}
   function stakeFmt(w){w=String(w==null?'':w).trim();if(!w)return '&ndash;';return esc(w.charAt(0)==='$'?w:'$'+w)}
-  function normName(n){return String(n||'').toLowerCase().replace(/[^a-z]/g,'')}
+  /* Team events: "Michael Brennan / Nelly Korda", "Korda / Brennan" and "Brennan/Korda"
+     all reduce to the same key (both surnames, sorted). Single names are unchanged. */
+  function normName(n){
+    var s=String(n||'').toLowerCase();
+    if(/[\/&]/.test(s))return s.split(/[\/&]/).map(function(x){var w=x.trim().split(/\s+/);return w[w.length-1].replace(/[^a-z]/g,'')}).sort().join('+');
+    return s.replace(/[^a-z]/g,'');
+  }
   function normTourn(t){return String(t||'').toLowerCase().replace(/\s+(19|20)\d{2}\s*$/,'').replace(/[^a-z0-9]/g,'')}
   function betLine(t){
     var l=String(t||'').toLowerCase();
-    var m=l.match(/top\s*(5|10|20|30|40)/);
+    var m=l.match(/top\s*(3(?!0)|5|10|20|30|40)/);
     if(m)return parseInt(m[1],10);
     if(l.indexOf('winner')>-1&&l.indexOf('e/w')===-1&&l.indexOf('each-way')===-1&&l.indexOf('each way')===-1)return 1;
     return 0;
   }
   function betLabel(t){
     var s=String(t||'').trim();
-    var m=s.toLowerCase().match(/top\s*(5|10|20|30|40)/);
+    var m=s.toLowerCase().match(/top\s*(3(?!0)|5|10|20|30|40)/);
     if(m)return 'Top '+m[1];
     if(/winner/i.test(s)&&!/e\/w/i.test(s)&&!/each/i.test(s))return 'Winner';
     return s;
@@ -990,7 +980,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     else{pillCls='live-pill off'}
     h+='<span class="'+pillCls+'"><span class="dot"></span><span>'+pillTxt+'</span></span>';
     h+='<span>'+esc(feed.tournament)+(feed.course?' &middot; '+esc(feed.course):'')+'</span>'
-      +'<span>Round '+(feed.round||1)+' of 4</span>'
+      +'<span>Round '+(feed.round||1)+' of '+WEEK.rounds+'</span>'
       +'<span>Last updated <b style="color:var(--txt)">'+fmtTime(feed.updatedAt)+'</b></span>'
       +(!finalMode?'<span>Auto-refreshes every 60 seconds</span>':'')
       +'</div>';
@@ -1044,7 +1034,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function renderChart(){
     if(!feed)return;
     if(!hasField()){
-      mainEl().innerHTML='<p class="live-note">No live event right now. This block lights up when the next tournament tees off.</p>';
+      mainEl().innerHTML='<p class="live-note">Next up: the Grant Thornton Invitational, December 11 to 13. Live team standings appear here once Friday&rsquo;s first round starts.</p>';
       return;
     }
     var rows=tournRows();
@@ -1061,7 +1051,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     var h=metaHtml(finalMode);
     h+='<div class="tablewrap"><table id="pt-table"><thead><tr>'
       +'<th class="sticky">Pos</th><th class="sticky2">Player</th><th>Score</th><th>Thru</th>'
-      +'<th>R1</th><th>R2</th><th>R3</th><th>R4</th>'
+      +'<th>R1</th><th>R2</th><th>R3</th>'
       +'</tr></thead><tbody>';
     feed.players.forEach(function(p){
       var k=normName(p.name);
@@ -1087,7 +1077,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
         +'<td class="score '+scoreCls(p.total)+'">'+esc(p.total||'-')+'</td>'
         +'<td>'+(p.thru?esc(p.thru):'&ndash;')+'</td>'
         +'<td>'+roundCell(p,0)+'</td><td>'+roundCell(p,1)+'</td>'
-        +'<td>'+roundCell(p,2)+'</td><td>'+roundCell(p,3)+'</td></tr>';
+        +'<td>'+roundCell(p,2)+'</td></tr>';
     });
     h+='</tbody></table></div>';
     if(unlocked){
@@ -1161,6 +1151,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       if(m.tier==='best')cards.push({player:name,pick:'Winner '+esc(m.odds),line:1,result:'',ord:i++});
       else if(m.tier==='ew')cards.push({player:name,pick:'Each-way '+esc(m.odds),line:5,result:'',ord:i++});
       else if(m.tier==='fin')cards.push({player:name,pick:'Top 5 '+(m.top5?esc(m.top5):''),line:5,result:'',ord:i++});
+      else if(m.tier==='top3')cards.push({player:name,pick:'Top 3, '+esc(m.min)+' or longer',line:3,result:'',ord:i++});
       else if(m.tier==='watch')cards.push({player:name,pick:'Watch list',line:0,result:'',ord:i++});
     });
     function prep(list){
@@ -1256,7 +1247,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       +'<div class="mp-colors"><span>Your color</span>'+swatches+'</div>'
       +'<form class="code-form" id="mp-form" autocomplete="off">'
       +'<select id="mp-player" aria-label="Player">'+opts+'</select>'
-      +'<select id="mp-market" aria-label="Market"><option>Winner</option><option>Top 5</option><option>Top 10</option><option>Top 20</option></select>'
+      +'<select id="mp-market" aria-label="Market"><option>Winner</option><option>Top 3</option><option>Top 5</option><option>Top 10</option><option>Top 20</option></select>'
       +'<input id="mp-odds" type="text" placeholder="Odds (optional)" aria-label="Odds (optional)" autocomplete="off">'
       +'<button class="btn" type="submit">Add</button></form>'
       +'<div id="mp-list">'+chips+'</div>'
@@ -1289,7 +1280,9 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
 
   function loadFeed(){
-    return fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){feed=j});
+    return fetch(FEED,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      feed=normTourn(j&&j.tournament)===normTourn(WEEK.event)?j:{tournament:normTourn(WEEK.event),status:'NOT_STARTED',players:[]};
+    });
   }
   function loadSheet(){
     return fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()})

@@ -1,7 +1,7 @@
 # strokesedge-live Worker
 
 Feeds the live standings table on https://strokesedge.com/live with PGA Tour
-official scoring for the Hero World Challenge 2026 (tournament id `R2026478`).
+official scoring for the Grant Thornton Invitational 2026 (tournament id `R2026551`).
 
 ## Deploy (one time)
 

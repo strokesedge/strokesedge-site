@@ -1740,4 +1740,10 @@
     <loc>https://strokesedge.com/player-will-zalatoris</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
+  <url>
+    <loc>https://strokesedge.com/course-tiburon</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

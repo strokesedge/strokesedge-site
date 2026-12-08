@@ -11,12 +11,12 @@ change.
 """
 
 TOURNAMENT = {
-    "name": "Hero World Challenge",
+    "name": "Grant Thornton Invitational",
     "year": 2026,
-    "course_file": "course-albany.html",
-    "analysis_file": "analysis-hero-world-challenge-2026.html",
+    "course_file": "course-tiburon.html",
+    "analysis_file": "analysis-grant-thornton-invitational-2026.html",
     "methodology_file": "methodology.html",
-    "hashtag": "#HeroWorldChallenge",
+    "hashtag": "#GrantThorntonInvitational",
 }
 
 # site pages live under "Strokes Edge Website HTML/" inside the repo, not
@@ -25,29 +25,18 @@ TOURNAMENT = {
 # return None for every file).
 SITE_REPO = r"C:\Users\bkopp\strokesedge-site\Strokes Edge Website HTML"
 
-# Structured course facts, transcribed directly from the live site pages
-# (course-el-cardonal.html, analysis.html) as of 2026-11-02 — exists so chart_gen.py can plot them
-# without scraping/parsing HTML text at chart-generation time. Edit
-# alongside TOURNAMENT each week; never add a number that isn't actually
-# published on the site pages (same content-accuracy rule as everywhere
-# else in this pipeline). fairway_acres/notable_hole omitted this week —
-# not published as a specific number/hole on the course page, so left out
-# rather than guessed (chart_gen.py treats both as optional).
+# Structured course facts, transcribed from course-tiburon.html as of
+# 2026-12-08. Never add a number that is not published on the site pages.
 COURSE_STATS = {
     "par": 72,
-    "yardage": 7449,
-    "location": "New Providence, The Bahamas",
+    "yardage": 7382,
+    "location": "Naples, Florida",
 }
 
-# Full StrokesEdge model workbook ran for this event (real Data Golf
-# field/odds, not a directional estimate — see weekly-model/world-wide-
-# technology-championship/weights_proposal.md for the full weight table and backtest
-# trail). Top 5 weights, transcribed from analysis.html's "What Stats
-# Matter This Week" section as published, matching the live site exactly.
+# Team event: these are the format shares of the team model, as published on
+# analysis-grant-thornton-invitational-2026.html (not course stat weights).
 MODEL_WEIGHTS = [
-    ("SG: Approach", 22),
-    ("SG: Off the Tee", 16),
-    ("SG: Putting", 12),
-    ("Course-Fit Approach", 10),
-    ("Course History", 8),
+    ("Foursomes", 40),
+    ("Scramble", 30),
+    ("Modified Four-Ball", 30),
 ]

@@ -4,9 +4,9 @@
 // small normalized JSON that https://strokesedge.com/live renders.
 //
 // Upstream: POST https://orchestrator.pgatour.com/graphql
-//   operation: LeaderboardCompressedV3, tournament id R2026478
-//   (Hero World Challenge 2026 — note the scoring id is 478; the 468 id in the
-//    pgatour.com URL returns a NOT_STARTED shell.)
+//   operation: LeaderboardCompressedV3, tournament id R2026551
+//   (Grant Thornton Invitational 2026, a team event: each row is a pair,
+//    e.g. "Coughlin / Novak".)
 // The payload is base64 + gzip compressed JSON; we decompress and normalize.
 //
 // The x-api-key below is pgatour.com's PUBLIC frontend key — the same key their
@@ -15,7 +15,7 @@
 //   wrangler secret put PGA_API_KEY
 // and it will take precedence over the bundled value.
 
-const TOURNAMENT_ID = "R2026478";
+const TOURNAMENT_ID = "R2026551";
 const UPSTREAM = "https://orchestrator.pgatour.com/graphql";
 const QUERY =
   "query LeaderboardCompressedV3($leaderboardCompressedV3Id: ID!) { leaderboardCompressedV3(id: $leaderboardCompressedV3Id) { id payload } }";
@@ -68,13 +68,13 @@ function normalize(j) {
     };
   });
   return {
-    tournament: "Hero World Challenge",
-    course: "Albany GC, Bahamas",
+    tournament: "Grant Thornton Invitational",
+    course: "Tiburón GC, Naples",
     status: j.tournamentStatus || "",
     round: players.length ? players[0].currentRound : 1,
     updatedAt: new Date().toISOString(),
     source:
-      "PGA Tour official scoring (orchestrator.pgatour.com, LeaderboardCompressedV3, tournament R2026478)",
+      "PGA Tour official scoring (orchestrator.pgatour.com, LeaderboardCompressedV3, tournament R2026551)",
     players,
   };
 }
@@ -86,7 +86,7 @@ export default {
       return new Response("not found", { status: 404 });
     }
     const cache = caches.default;
-    const cacheKey = new Request("https://strokesedge-live/cache/hero-2026", { method: "GET" });
+    const cacheKey = new Request("https://strokesedge-live/cache/grant-thornton-2026", { method: "GET" });
     let hit = await cache.match(cacheKey);
     if (hit) return hit;
     try {

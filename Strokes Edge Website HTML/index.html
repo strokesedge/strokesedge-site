@@ -628,9 +628,9 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 
 <!--WEEK:desk--><div class="live-strip" id="desk">
   <div class="wrap ls-in">
-    <span class="ls-tag">Final</span>
-    <span class="ls-ev">Hero World Challenge &middot; Scheffler won at 22 under, best bet cashed at +210</span>
-    <span class="ls-top">Next: <b>Grant Thornton Invitational</b> &middot; Dec 11 to 13</span>
+    <span class="ls-tag">This week</span>
+    <span class="ls-ev">Grant Thornton Invitational &middot; Tiburón, Naples &middot; Dec 11 to 13</span>
+    <span class="ls-top">Model #1: <b>Brennan / Korda</b> &middot; 16 mixed teams</span>
     <a class="ls-link" href="analysis">Read the analysis <span aria-hidden="true">&rarr;</span></a>
   </div>
 </div><!--/WEEK:desk-->
@@ -820,7 +820,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   }
   function render(d){
     var ps=(d&&d.players)||[];
-    if(!d||!d.tournament||!ps.length){quiet();return}
+    /* this week only: a finished event's feed never shows */
+    if(!d||d.tournament!=='Grant Thornton Invitational'||!ps.length){strip.hidden=true;return}
     tag.style.display='';
     tag.textContent=d.status==='IN_PROGRESS'?'Live':'Latest';
     ev.textContent=d.tournament+(d.round?' \u00b7 Round '+d.round:'');
