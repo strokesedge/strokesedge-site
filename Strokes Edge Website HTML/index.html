@@ -213,7 +213,53 @@
       }).catch(function () { showTurnOnBar(reg); });
     }).catch(function () {});
   }
-  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+  function initAlertsInline() {
+    var box = document.getElementById('se-alerts-inline');
+    if (!box) return;
+    var msg = document.getElementById('se-alerts-msg');
+    var btn = document.getElementById('se-alerts-go');
+    function note(t) { if (msg) msg.textContent = t; }
+    function done(t) { if (btn) { btn.textContent = t; btn.disabled = true; btn.style.opacity = '.55'; btn.style.cursor = 'default'; } }
+    if (isIOS && !standalone) {
+      note('On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      note('Push alerts are not supported in this browser.');
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      note('Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          note('Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          done('Alerts on');
+          return;
+        }
+        if (btn) btn.addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            note('Alerts on. You will get the weekly model card and Sunday contention alerts.');
+            done('Alerts on');
+          }).catch(function () {
+            note('Could not turn on alerts, try again later.');
+          });
+        });
+      }).catch(function () {});
+    }).catch(function () {});
+  }
+  if (path === '/') {
+    window.addEventListener('load', function () { setTimeout(initAlertsInline, 800); });
+  } else {
+    window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+  }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://strokesedge.com/#org", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": "https://strokesedge.com/favicon-512x512.png", "sameAs": ["https://strokesedge.substack.com", "https://x.com/StrokesEdge"]}, {"@type": "WebSite", "@id": "https://strokesedge.com/#website", "url": "https://strokesedge.com/", "name": "StrokesEdge", "description": "Free PGA Tour betting picks, odds analysis and course guides every week. A strokes gained model, course-fit profiles and a public bet tracker.", "publisher": {"@id": "https://strokesedge.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best way to find value in PGA Tour betting?", "acceptedAnswer": {"@type": "Answer", "text": "Compare a player's strokes gained profile to what the course demands, then compare the model's win probability to the sportsbook price. A bet only has value when the model probability is higher than the price implies. StrokesEdge screens every player in the field this way each week."}}, {"@type": "Question", "name": "What is StrokesEdge?", "acceptedAnswer": {"@type": "Answer", "text": "StrokesEdge is a quantitative PGA Tour betting analysis site. It publishes a free picks article every tournament week, course betting guides, a strokes gained model methodology, and a public tracker of every bet."}}, {"@type": "Question", "name": "Are the PGA Tour betting picks free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The weekly picks article is free on the StrokesEdge Substack, and the top of every analysis page is free. The full model workbook with rankings for the whole field is $10 per week, or included with the $19.99 monthly membership."}}, {"@type": "Question", "name": "Which stats matter most for PGA Tour betting?", "acceptedAnswer": {"@type": "Answer", "text": "It changes by course. Strokes gained approach is the most common predictor, but the model re-weights approach, off the tee, around the green, putting and course fit for each venue. The methodology page shows how."}}, {"@type": "Question", "name": "Does StrokesEdge publish its results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every bet is logged on the public pick tracker with odds, wager and result, wins and losses included."}}]}]}</script>
@@ -555,10 +601,9 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
       <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <em>not the name.</em></h1>
       <p class="sub">Free weekly PGA Tour betting picks and odds analysis from a <strong>strokes gained model rebuilt for every course.</strong> Every bet we make goes on a public tracker.</p>
       <div class="ctas">
-        <a class="btn fill" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Free newsletter <span class="a">→</span></a>
-        <a class="btn line" href="membership.html">Membership · $19.99/mo <span class="a">→</span></a>
+        <a class="btn fill" href="/account">Create free account <span class="a">→</span></a>
+        <a class="btn line" href="membership.html">See membership <span class="a">→</span></a>
       </div>
-      <p class="note">Or grab this week's model workbook for <a href="membership.html">$10</a>.</p>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="fallback"></div>
@@ -637,6 +682,13 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
     <div id="tracker" style="margin-top:26px">
       <a class="btn fill" href="picks.html">Open the live tracker <span class="a">&rarr;</span></a>
       <p class="note" style="margin-top:14px">Add StrokesEdge to your home screen for card-drop and Sunday contention alerts.</p>
+    </div>
+    <div id="se-alerts-inline" style="margin-top:44px;max-width:720px">
+      <div class="eb">Alerts</div>
+      <p class="note" id="se-alerts-msg">Get the weekly model card and Sunday contention alerts.</p>
+      <div style="margin-top:16px;max-width:360px">
+        <button type="button" class="btn line" id="se-alerts-go" style="background:transparent;cursor:pointer;width:100%">Turn on alerts <span class="a">&rarr;</span></button>
+      </div>
     </div>
   </div>
 </section>
@@ -784,7 +836,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   load();setInterval(load,60000);
 })();
 </script>
-<script src="se-signup.js?v=20261117" defer></script>
+<script src="se-signup.js?v=20261208" defer></script>
 <script>
 /* Account link state: reads "Sign in", becomes "Account" with a live session. */
 (function(){var ls=document.querySelectorAll('[data-se-signin]');if(!ls.length)return;
