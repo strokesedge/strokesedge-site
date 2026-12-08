@@ -107,7 +107,8 @@
           return;
         }
         return res.json().catch(function () { return null; }).then(function (data) {
-          var usable = (res.status === 400 || res.status === 409 || res.status === 422) && data && (data.error || data.message);
+          var raw = data && (data.error || data.message);
+          var usable = (res.status === 400 || res.status === 409 || res.status === 422) && raw && /\s/.test(raw) ? raw : null;
           fail(usable || 'Could not create your account. Check the email and password and try again.');
         });
       }).catch(function () {
