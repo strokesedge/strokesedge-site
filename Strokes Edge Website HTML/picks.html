@@ -455,6 +455,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <h2 class="pt-h">Live this week</h2>
 <div id="pt-live" aria-live="polite"><p class="live-note">Loading this week&rsquo;s standings&hellip;</p></div>
+<div id="se-acct"></div>
 
 <div id="trk-stats" aria-live="polite"><div class="stat-row"><div><b>&hellip;</b><span>Net result</span></div><div><b>&hellip;</b><span>ROI on settled bets</span></div><div><b>&hellip;</b><span>Cashed - lost</span></div><div><b>&hellip;</b><span>Tournaments</span></div></div></div>
 <noscript><p>The tracker reads the live bet record with JavaScript. Enable it to see the numbers.</p></noscript>
@@ -807,6 +808,94 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     return {graded:{}};
   }
   function saveRecord(r){try{localStorage.setItem(RECORD_KEY,JSON.stringify(r))}catch(e){}}
+
+  /* ==== Account sync (Dec 7, 2026): a free account makes picks + record
+     persist across devices. Signed out, everything stays exactly as it was:
+     localStorage only, nothing leaves the device. Signed in, the on-device
+     state merges with the account copy on arrival (local picks win ties)
+     and pushes back on every save. ==== */
+  var acctUser=null, acctWeekCode='', acctPushTimer=null;
+  function acctFetch(path,opts){
+    opts=opts||{};opts.credentials='same-origin';
+    if(opts.body)opts.headers={'Content-Type':'application/json'};
+    return fetch(path,opts).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  }
+  function mergePickStates(local,remote){
+    if(!remote)return local;
+    var byKey={},order=[];
+    function kOf(p){return normName(p.player)+'|'+String(p.market||'Winner')}
+    (remote.picks||[]).forEach(function(p){var k=kOf(p);if(!byKey[k]){byKey[k]=p;order.push(k)}});
+    (local.picks||[]).forEach(function(p){var k=kOf(p);if(!byKey[k])order.push(k);byKey[k]=p});
+    var merged=order.map(function(k){return byKey[k]});
+    return {color:(local.picks&&local.picks.length)?local.color:(remote.color||local.color),picks:cleanPicks(merged)};
+  }
+  function mergeRecords(local,remote){
+    if(!remote||!remote.graded)return local;
+    var out={graded:{}};
+    Object.keys(remote.graded).forEach(function(k){out.graded[k]=remote.graded[k]});
+    Object.keys((local&&local.graded)||{}).forEach(function(k){out.graded[k]=local.graded[k]});
+    return out;
+  }
+  function acctPush(){
+    if(!acctUser)return;
+    if(acctPushTimer)clearTimeout(acctPushTimer);
+    acctPushTimer=setTimeout(function(){
+      var st=loadMyState(),payload={events:{},record:loadRecord()};
+      payload.events[WEEK.event]={color:st.color,picks:st.picks};
+      acctFetch('/account/data',{method:'PUT',body:JSON.stringify(payload)});
+    },700);
+  }
+  var _seSaveMyState=saveMyState;
+  saveMyState=function(){_seSaveMyState();acctPush();};
+  var _seSaveRecord=saveRecord;
+  saveRecord=function(r){_seSaveRecord(r);acctPush();};
+  function renderAcctBar(){
+    var el=document.getElementById('se-acct');
+    if(!el)return;
+    if(!acctUser){
+      el.innerHTML='<div class="lockbox"><p><strong>Your picks, on every device</strong></p>'
+        +'<p style="margin:.25rem 0 .5rem">On this page your picks and your record live on this device only. Sign in free and they follow you from phone to computer, with this week&rsquo;s tracker code in your account. No password, we email you a sign-in link.</p>'
+        +'<p style="margin:.25rem 0 0"><a class="btn" href="/account">Sign in free</a></p></div>';
+      return;
+    }
+    var h='<div class="lockbox"><p><strong>Signed in</strong> &middot; '+esc(acctUser.email)+'</p>';
+    if(acctWeekCode){
+      h+='<p style="margin:.25rem 0 .5rem">This week&rsquo;s tracker code: <strong>'+esc(acctWeekCode)+'</strong>'
+        +(unlocked?' &middot; already applied on this device.':' <button class="btn" type="button" id="se-acct-apply">Apply to the tracker</button>')
+        +'</p>';
+    }
+    h+='<p class="lockmini" style="margin:.25rem 0 .5rem">Your picks and record on this page save to your account as you change them.</p>'
+      +'<p style="margin:0"><button class="btn" type="button" id="se-acct-out">Sign out</button></p>'
+      +'<p class="lockmini" style="margin:.5rem 0 0">Not financial advice. Gamble responsibly.</p></div>';
+    el.innerHTML=h;
+    var ap=document.getElementById('se-acct-apply');
+    if(ap)ap.addEventListener('click',function(){
+      try{localStorage.setItem(CODE_KEY,acctWeekCode)}catch(x){}
+      unlocked=true;renderAcctBar();renderChart();renderLists();renderPanel();
+    });
+    var so=document.getElementById('se-acct-out');
+    if(so)so.addEventListener('click',function(){
+      acctFetch('/account/sign-out',{method:'POST'}).then(function(){location.reload()});
+    });
+  }
+  function acctInit(){
+    acctFetch('/account/me').then(function(me){
+      if(!me||!me.signedIn){renderAcctBar();return}
+      acctUser=me;renderAcctBar();
+      acctFetch('/account/week-code?event='+encodeURIComponent(WEEK.event)).then(function(wc){
+        if(wc&&wc.code){acctWeekCode=wc.code;renderAcctBar()}
+      });
+      acctFetch('/account/data').then(function(data){
+        if(!data)return;
+        var mp=mergePickStates(loadMyState(),(data.events||{})[WEEK.event]);
+        userPicks=mp.picks;userColor=mp.color;saveMyState();
+        saveRecord(mergeRecords(loadRecord(),data.record));
+        if(feed){renderChart();renderLists();renderPanel()}
+        renderAcctBar();
+      });
+    });
+  }
+
   function decOdds(o){
     var n=parseInt(String(o==null?'':o).replace('+',''),10);
     if(isNaN(n)||n===0||(n>-100&&n<100))return null;
@@ -860,7 +949,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     } else {
       h+='<p style="margin:.25rem 0 .5rem">No graded picks yet. Unlock the chart with this week&rsquo;s code, add your own picks, and they settle here from the final standings after the event ends.</p>';
     }
-    h+='<p class="lockmini">Your picks settle here on this device from the final standings when you visit after an event ends. Nothing is uploaded and there is no account; clearing the browser resets the record.</p></div>';
+    h+='<p class="lockmini">Your picks settle here from the final standings when you visit after an event ends. '+(acctUser?'They are saved to your account and follow you across devices.':'Sign in free and they follow you across devices. Until then they live on this device only, and clearing the browser resets the record.')+'</p></div>';
     return h;
   }
 
@@ -1214,6 +1303,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     loadSheet().then(refresh).catch(function(){});
   }
   boot();
+  acctInit();
 })();
 </script>
 </body>

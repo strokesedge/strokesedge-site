@@ -407,6 +407,7 @@ footer a:hover{color:var(--g)}
       </div>
     </div>
     <a href="../membership" class="nav-link">Membership</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
     <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -429,6 +430,7 @@ footer a:hover{color:var(--g)}
   <a href="../methodology">Methodology</a>
   <a href="../golf-odds-calculator">Odds Calculator</a>
   <a href="../membership">Membership</a>
+  <a href="/account" data-se-signin>Sign in</a>
   <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
 </div>
 
@@ -594,5 +596,12 @@ if(hbg&&mob){
 })();
 </script>
 <script src="../se-signup.js?v=20261117" defer></script>
+<script>
+/* Account link state: reads "Sign in", becomes "Account" with a live session. */
+(function(){var ls=document.querySelectorAll('[data-se-signin]');if(!ls.length)return;
+fetch('/account/me',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(me){
+if(me&&me.signedIn){for(var i=0;i<ls.length;i++)ls[i].textContent='Account';}
+}).catch(function(){});})();
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* StrokesEdge service worker — se-cache-v3
+/* StrokesEdge service worker — se-cache-v4
    Conservative caching:
    - Only GET requests are handled; everything else passes through.
    - Cross-origin requests are never intercepted (Stripe, Substack, Google,
@@ -7,11 +7,14 @@
      live data must never be served stale.
    - /push/* (Web Push endpoints, served by the strokesedge-push Worker)
      is never intercepted.
+   - /account and /account/* (member accounts, served by the
+     strokesedge-accounts Worker) are never intercepted either: session
+     cookies and sign-in links must not be cached.
    - Static same-origin assets (CSS, JS, images, fonts, icons) are cache-first.
    - Page navigations are network-first with a cache fallback.
    Web Push (v2, cache v3): 'push' shows the notification from the JSON payload
    ({title, body, url}); 'notificationclick' focuses or opens the payload URL. */
-var CACHE_NAME = 'se-cache-v3';
+var CACHE_NAME = 'se-cache-v4';
 var PRECACHE_URLS = [
   '/',
   '/se-theme.css',
@@ -55,6 +58,9 @@ self.addEventListener('fetch', function (event) {
 
   /* Push endpoints belong to the push Worker: never intercept. */
   if (url.pathname.indexOf('/push/') === 0) return;
+
+  /* Account endpoints belong to the accounts Worker: never intercept. */
+  if (url.pathname === '/account' || url.pathname.indexOf('/account/') === 0) return;
 
   /* Live data: network only, never cached. */
   if (NETWORK_ONLY_PATHS.indexOf(url.pathname) !== -1) return;
