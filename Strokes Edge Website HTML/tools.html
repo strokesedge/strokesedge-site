@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<meta name="description" content="Free StrokesEdge tools: the live pick tracker, Move the Line, the odds and edge calculator, your graded record, player profiles and course guides. No account needed.">
+<title>Golf Betting Tools: Live Tracker, Move the Line, Odds Calculator</title>
+<link rel="canonical" href="https://strokesedge.com/tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://strokesedge.com/tools">
+<meta property="og:title" content="Golf Betting Tools: Live Tracker, Move the Line, Odds Calculator">
+<meta property="og:description" content="Free StrokesEdge tools: the live pick tracker, Move the Line, the odds and edge calculator, your graded record, player profiles and course guides. No account needed.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta property="og:site_name" content="StrokesEdge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golf Betting Tools: Live Tracker, Move the Line, Odds Calculator">
+<meta name="twitter:description" content="Free StrokesEdge tools: the live pick tracker, Move the Line, the odds and edge calculator, your graded record, player profiles and course guides. No account needed.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--blue:#4a9eff;
+  --g-glow:rgba(0,230,118,0.12);
+  --bg:#050807;--bg2:#09110d;--sur:#0d1a14;
+  --bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);
+  --txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.6}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;transition:all .2s;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:201}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem;max-height:80vh;overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2);transition:color .2s;display:block}
+.mobile-menu a:hover{color:var(--txt)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:2}
+.hero{padding:7rem 0 2rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--g)}
+.major-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--y);text-transform:uppercase;border:1px solid rgba(240,180,41,.3);padding:4px 10px;border-radius:2px;margin-bottom:1rem;background:rgba(240,180,41,.05)}
+.hero-title{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(60px,10vw,100px);line-height:.92;letter-spacing:.02em;color:var(--txt);margin-bottom:1.2rem}
+.hero-title span{color:var(--g)}
+.hero-meta{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--txt2);text-transform:uppercase;margin-bottom:1.5rem}
+.hero-sub{font-size:16px;color:var(--txt2);max-width:680px;line-height:1.7;font-weight:300}
+.divider{height:1px;background:var(--bdr);margin:2.5rem 0}
+section{padding:2rem 0 1rem}
+.sec-num{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--txt3);text-transform:uppercase;margin-bottom:.75rem}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(32px,5vw,46px);color:var(--txt);line-height:1;margin-bottom:1.5rem}
+h2 span{color:var(--g)}
+.body-text{font-size:15px;color:var(--txt2);line-height:1.75;margin-bottom:1.25rem;font-weight:300}
+.body-text strong{color:var(--txt);font-weight:500}
+.body-text a{color:var(--g);text-decoration:none}
+.body-text a:hover{text-decoration:underline}
+
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0}
+.stat-cell{background:var(--sur);padding:1rem .75rem;text-align:center}
+.stat-n{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:26px;color:var(--g);line-height:1}
+.stat-l{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;margin-top:.35rem;line-height:1.4}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(3,1fr)}}
+
+.callout{border-left:2px solid var(--g);padding:1rem 1.25rem;background:rgba(0,230,118,.05);margin-bottom:1rem;border-radius:0 4px 4px 0}
+.callout-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--g);text-transform:uppercase;margin-bottom:.5rem}
+.callout-text{font-size:14px;color:var(--txt2);line-height:1.7;font-weight:300}
+.callout.fade{border-left-color:var(--r);background:rgba(224,82,82,.05)}
+.callout.fade .callout-label{color:var(--r)}
+.callout.note{border-left-color:var(--y);background:rgba(240,180,41,.05)}
+.callout.note .callout-label{color:var(--y)}
+
+/* Weight bars */
+.weight-grid{display:flex;flex-direction:column;gap:.75rem;margin:1.5rem 0}
+.w-row{display:grid;grid-template-columns:180px 1fr 60px;gap:1rem;align-items:center}
+.w-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);letter-spacing:.04em}
+.w-label.fade-stat{color:var(--r)}
+.w-bar-track{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.w-bar-fill{height:100%;background:var(--g);border-radius:3px;transition:width .3s}
+.w-bar-fill.fade{background:var(--r)}
+.w-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);text-align:right}
+@media(max-width:640px){.w-row{grid-template-columns:140px 1fr 50px}}
+
+/* Model table */
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:13px}
+thead tr{border-bottom:1px solid var(--g)}
+th{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--g);text-transform:uppercase;padding:.6rem .5rem;text-align:left;font-weight:400}
+td{padding:.55rem .5rem;color:var(--txt2);border-bottom:1px solid rgba(255,255,255,.04)}
+tr:hover td{background:rgba(0,230,118,.03)}
+.cg{color:var(--g)!important;font-weight:500}
+.cy{color:var(--y)!important}
+.cr{color:var(--r)!important}
+.cb{color:var(--blue)!important}
+.tag-pass{font-family:'DM Mono',monospace;font-size:9px;background:rgba(0,230,118,.12);color:var(--g);padding:2px 6px;border-radius:2px;letter-spacing:.06em}
+.tag-fail{font-family:'DM Mono',monospace;font-size:9px;background:rgba(224,82,82,.12);color:var(--r);padding:2px 6px;border-radius:2px;letter-spacing:.06em}
+.tag-soft{font-family:'DM Mono',monospace;font-size:9px;background:rgba(240,180,41,.12);color:var(--y);padding:2px 6px;border-radius:2px;letter-spacing:.06em}
+
+.divider-picks{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--txt3);text-align:center;margin:2rem 0;text-transform:uppercase}
+
+/* Course history table */
+.hist-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:13px}
+.hist-table th{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--g);text-transform:uppercase;padding:.6rem .5rem;text-align:left;border-bottom:1px solid var(--g)}
+.hist-table td{padding:.5rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--txt2)}
+.hist-table tr:hover td{background:rgba(0,230,118,.03)}
+.sg-high{color:var(--g);font-weight:500}
+.sg-mid{color:var(--y)}
+.sg-low{color:var(--txt3)}
+.sg-neg{color:var(--r)}
+
+/* Archive cards */
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:1.5rem}
+.archive-card{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.1rem 1.25rem;text-decoration:none;transition:border-color .2s,background .2s;display:block}
+.archive-card:hover{border-color:var(--g2);background:rgba(0,230,118,.04)}
+.archive-card-event{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;color:var(--txt);letter-spacing:.02em}
+.archive-card-meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);margin-top:4px}
+.archive-card-link{font-family:'DM Mono',monospace;font-size:11px;color:var(--g);margin-top:10px;display:flex;align-items:center;gap:4px}
+
+.cta-strip{background:rgba(0,230,118,.06);border:1px solid var(--bdr);border-radius:4px;padding:2rem;margin:2rem 0;text-align:center}
+.cta-strip h3{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:28px;color:var(--txt);margin-bottom:.5rem}
+.cta-strip p{font-size:14px;color:var(--txt2);margin-bottom:1.25rem}
+.cta-strip a{font-family:'DM Mono',monospace;font-size:12px;color:var(--g);text-decoration:none;border:1px solid var(--g);padding:10px 22px;border-radius:2px;letter-spacing:.06em;transition:all .2s;display:inline-block}
+.cta-strip a:hover{background:var(--g-glow)}
+.disclaimer{font-family:'DM Mono',monospace;font-size:10px;color:var(--txt3);text-align:center;padding:1.5rem 0;letter-spacing:.06em}
+footer{border-top:1px solid var(--bdr2);padding:1.5rem;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;position:relative;z-index:2}
+footer a{color:var(--txt3);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--g)}
+@media(hover:hover){*{cursor:none}html{cursor:none}
+.cursor{position:fixed;width:8px;height:8px;background:var(--g);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,opacity .2s;mix-blend-mode:screen}}
+
+/* top bar strip */
+.top-bar{background:var(--bg2);border:1px solid var(--bdr2);border-radius:4px;padding:1rem 1.5rem;margin:0 0 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.top-bar-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3)}
+.top-bar-link{font-family:'DM Mono',monospace;font-size:11px;color:var(--g);text-decoration:none;letter-spacing:.06em;border:1px solid var(--bdr);padding:8px 14px;border-radius:2px;white-space:nowrap;transition:background .2s}
+.top-bar-link:hover{background:var(--g-glow)}
+
+/* ── MODEL SALES ── */
+.model-sales{max-width:900px;margin:0 auto 3rem;padding:0 1.5rem;text-align:center;position:relative;z-index:2}
+.model-sales-copy{font-size:15px;color:var(--txt2);margin-bottom:1.5rem}
+.model-sales-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-model{display:inline-block;padding:13px 28px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;text-decoration:none;border-radius:2px;border:1px solid var(--g);transition:all .2s}
+.btn-model:hover{background:#33ff94;transform:translateY(-2px)}
+.btn-model-outline{background:transparent;color:var(--g)}
+.btn-model-outline:hover{background:rgba(0,230,118,.1)}
+
+/* ── CONTENT CLIFF GATE ── */
+.cliff-section{position:relative;margin-bottom:3rem}
+.cliff-blurred{filter:blur(8px);pointer-events:none;user-select:none}
+.cliff-overlay{position:absolute;inset:0;display:none;z-index:300;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 0%,rgba(8,11,7,0.85) 50%,rgba(8,11,7,0.95) 100%);min-height:300px}
+.cliff-overlay.active{display:flex}
+.cliff-overlay.hidden{display:none}
+.cliff-box{background:transparent;text-align:center;max-width:400px;padding:0}
+.cliff-title{font-size:16px;color:var(--txt);line-height:1.6;margin-bottom:1.5rem}
+.cliff-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.cliff-btn{display:block;width:100%;max-width:240px;margin:0 auto 1rem;padding:12px 24px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;text-decoration:none;border-radius:2px;border:none;cursor:pointer;transition:all .2s}
+.cliff-btn:hover{background:#33ff94}
+.cliff-form{margin-top:1.5rem;display:none}
+.cliff-form.active{display:block}
+.cliff-form input{width:100%;max-width:240px;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:2px;color:var(--txt);font-family:'Outfit',sans-serif;font-size:13px;margin-bottom:10px;display:block;margin-left:auto;margin-right:auto}
+.cliff-form input::placeholder{color:var(--txt3)}</style>
+<link rel="stylesheet" href="se-theme.css?v=20261117">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link active">Tools</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="courses">Courses</a>
+  <a href="picks">Live Tracker</a>
+  <a href="players">Players</a>
+  <a href="tools" class="active">Tools</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+</div>
+
+<div class="wrap">
+
+<style>
+.tool-list{display:flex;flex-direction:column;gap:12px;margin:1.5rem 0}
+.tool-item{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.1rem 1.25rem;text-decoration:none;transition:border-color .2s,background .2s}
+.tool-item:hover{border-color:var(--g2);background:rgba(0,230,118,.04)}
+.tool-name{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:19px;color:var(--txt);letter-spacing:.02em;white-space:nowrap}
+.tool-line{flex:1;min-width:220px;font-size:14px;color:var(--txt2);font-weight:300;line-height:1.55}
+.tool-go{font-family:'DM Mono',monospace;font-size:11px;color:var(--g);letter-spacing:.06em;white-space:nowrap}
+@media(max-width:640px){.tool-item{padding:.95rem 1rem}.tool-name{font-size:17px}}
+</style>
+<div class="top-bar">
+  <div class="top-bar-label">Tools &middot; Free &middot; No account</div>
+  <a href="analysis" class="top-bar-link">This Week&rsquo;s Analysis &rarr;</a>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">Free tools</div>
+  <h1 class="hero-title">The <span>tools.</span></h1>
+  <p class="hero-sub">Every tool the model leaves on the bench, in one place. All of them free, none of them behind a signup.</p>
+</section>
+
+<section>
+  <div class="tool-list">
+    <a class="tool-item" href="picks"><span class="tool-name">Live Pick Tracker</span><span class="tool-line">The full field, live every 60 seconds. The weekly code lights up our placed bets, and you can add your own picks in your color.</span><span class="tool-go">Open &rarr;</span></a>
+    <a class="tool-item" href="tools/move-the-line"><span class="tool-name">Move the Line</span><span class="tool-line">Drag this week&rsquo;s published outright prices to the number your book offers and watch the model edge and fair price move.</span><span class="tool-go">Open &rarr;</span></a>
+    <a class="tool-item" href="golf-odds-calculator"><span class="tool-name">Odds &amp; Edge Calculator</span><span class="tool-line">Convert any price to its implied probability and check it against a win probability to see whether there is an edge.</span><span class="tool-go">Open &rarr;</span></a>
+    <a class="tool-item" href="picks"><span class="tool-name">Your Record</span><span class="tool-line">Your picks, graded. Add picks on the tracker and they settle against the final standings, with your hit rate and return kept on the page.</span><span class="tool-go">Open &rarr;</span></a>
+    <a class="tool-item" href="players"><span class="tool-name">Player Profiles</span><span class="tool-line">261 PGA Tour profiles: model rank, win probability against the market, and percentile bars for every part of the game.</span><span class="tool-go">Open &rarr;</span></a>
+    <a class="tool-item" href="courses"><span class="tool-name">Course Guides</span><span class="tool-line">Every venue the model plays, broken down: what the course asks, which stats it rewards, and who it suits.</span><span class="tool-go">Open &rarr;</span></a>
+  </div>
+  <p class="body-text" style="font-size:13px;color:var(--txt3)">More tools land here as they ship. The full picks card and the model workbook stay with the <a href="membership">membership</a>. <strong>Not financial advice. Gamble responsibly.</strong></p>
+</section>
+
+</div>
+
+<footer>
+  <a href="index.html">Home</a> · <a href="methodology.html">Methodology</a> · <a href="picks.html">Pick Tracker</a> &middot; <a href="tools.html">Tools</a> · <a href="proof.html">Proof</a> · <a href="players.html">Players</a> · <a href="courses.html">Courses</a> · <a href="analysis.html">Analysis</a> · <a href="the-approach-shot.html">The Approach Shot</a> · <a href="pga-tour-betting-guide.html">Guides</a> · <a href="membership.html">Membership</a> · <a href="course-albany.html">Albany Course Guide</a> · <a href="https://strokesedge.substack.com" target="_blank" data-signup>Substack</a>
+  <p style="margin-top:1rem">© 2026 StrokesEdge · Independent quantitative golf betting analytics</p>
+<p class="se-rg"><strong style="color:var(--txt2);font-weight:400">21+ only.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help. <a href="privacy.html">Privacy</a> and <a href="terms.html">Terms</a>.</p></footer>
+
+<script>
+// Cursor
+var cur=document.getElementById('cursor');
+if(cur){document.addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});}
+
+// ── Hamburger ──
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){
+  hbg.addEventListener('click',function(e){
+    e.stopPropagation();
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  document.addEventListener('click',function(e){
+    if(!hbg.contains(e.target)&&!mob.contains(e.target)){
+      hbg.classList.remove('open');
+      mob.classList.remove('open');
+    }
+  });
+}
+</script>
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
