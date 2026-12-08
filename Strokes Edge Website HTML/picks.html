@@ -637,7 +637,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
      every open bet. Free account once play starts: only the open bet on
      the week's free pick, if we placed one. Otherwise the lockbox carries
      the sign-in prompt or the unlocks-when-play-starts line. */
-  var reveal={tier:'unknown',started:false,freePlayer:null};
+  var reveal={tier:'unknown',started:false,freePlayer:null,freeMarket:null};
   /* Same name key as the live script: team names reduce to both surnames,
      sorted, so "Michael Brennan / Nelly Korda" matches "Korda / Brennan". */
   function openNorm(n){
@@ -659,7 +659,17 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       return;
     }
     if(reveal.tier==='free'&&reveal.started&&reveal.freePlayer){
-      var rows=openRows.filter(function(r){return openNorm(r.player)===openNorm(reveal.freePlayer)});
+      /* The free play is one designated play in one market (Dec 8, 2026):
+         match the player AND the market, so a same-team bet in another
+         market stays member-only. Sheet types read Winner / Top 3 /
+         Top 5; the portal's Outright is the sheet's Winner. */
+      var fm=String(reveal.freeMarket||'Outright').toLowerCase().replace(/\s+/g,'');
+      if(fm==='outright')fm='winner';
+      var rows=openRows.filter(function(r){
+        if(openNorm(r.player)!==openNorm(reveal.freePlayer))return false;
+        var rm=String(r.type||'').toLowerCase().replace(/\s+/g,'');
+        return !reveal.freeMarket||rm===fm||rm.indexOf(fm)===0;
+      });
       if(rows.length){
         lb.hidden=true;w.hidden=false;
         w.innerHTML='<p class="lockmini" style="margin:0 0 .5rem">Your free account shows our open bet on this week&rsquo;s free pick:</p>'+openTable(rows);
@@ -869,7 +879,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   /* Publish the reveal state for the static Open bets section above,
      which lives in the record script and renders from window.SE_REVEAL. */
   function publishReveal(){
-    window.SE_REVEAL={tier:acctTier,started:playStarted(),freePlayer:freePick?freePick.player:null};
+    window.SE_REVEAL={tier:acctTier,started:playStarted(),freePlayer:freePick?freePick.player:null,freeMarket:freePick?freePick.market:null};
     try{document.dispatchEvent(new CustomEvent('se-reveal'))}catch(e){}
   }
   function mergePickStates(local,remote){
@@ -1065,7 +1075,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       }
       var fp=freePick,bits=[];
       bits.push(esc(fp.market==='Outright'?'Winner':(fp.market||'Winner'))+(fp.marketOdds?' '+esc(oddsFmt(fp.marketOdds)):''));
-      if(fp.winProb!=null)bits.push('Model '+fp.winProb+'%');
+      if(fp.winProb!=null)bits.push('Model '+(fp.market&&fp.market!=='Outright'?esc(fp.market)+' ':'win ')+fp.winProb+'%');
       if(fp.edge!=null)bits.push('Edge '+(fp.edge>0?'+':'')+fp.edge);
       var h='<div class="lockbox" style="margin-top:1.25rem"><p style="margin:0 0 .35rem"><strong>This week&rsquo;s free pick</strong></p>'
         +'<p style="margin:0"><strong>'+esc(fp.player)+'</strong> &middot; '+bits.join(' &middot; ')+'</p>';
