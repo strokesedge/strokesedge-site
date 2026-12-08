@@ -853,9 +853,9 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     var el=document.getElementById('se-acct');
     if(!el)return;
     if(!acctUser){
-      el.innerHTML='<div class="lockbox"><p><strong>Your picks, on every device</strong></p>'
-        +'<p style="margin:.25rem 0 .5rem">On this page your picks and your record live on this device only. Sign in free and they follow you from phone to computer, with this week&rsquo;s tracker code in your account. No password, we email you a sign-in link.</p>'
-        +'<p style="margin:.25rem 0 0"><a class="btn" href="/account">Sign in free</a></p></div>';
+      el.innerHTML='<div class="lockbox"><p><strong>Create a free account</strong></p>'
+        +'<p style="margin:.25rem 0 .5rem">Create a free account to save your picks and record across devices. On this page they live on this device only; with an account they follow you from phone to computer, and this week&rsquo;s tracker code shows in your account. No password, we email you a sign-in link.</p>'
+        +'<p style="margin:.25rem 0 0"><a class="btn" href="/account">Create your free account</a></p></div>';
       return;
     }
     var h='<div class="lockbox"><p><strong>Signed in</strong> &middot; '+esc(acctUser.email)+'</p>';
