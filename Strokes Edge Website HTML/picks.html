@@ -454,8 +454,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <p class="lede">Every bet we have logged, wins and losses, read live from the tracker sheet.</p>
 
 <h2 class="pt-h">Live this week</h2>
-<div id="pt-live" aria-live="polite"><p class="live-note">Loading this week&rsquo;s standings&hellip;</p></div>
 <div id="se-acct"></div>
+<div id="pt-live" aria-live="polite"><p class="live-note">Loading this week&rsquo;s standings&hellip;</p></div>
 
 <div id="trk-stats" aria-live="polite"><div class="stat-row"><div><b>&hellip;</b><span>Net result</span></div><div><b>&hellip;</b><span>ROI on settled bets</span></div><div><b>&hellip;</b><span>Cashed - lost</span></div><div><b>&hellip;</b><span>Tournaments</span></div></div></div>
 <noscript><p>The tracker reads the live bet record with JavaScript. Enable it to see the numbers.</p></noscript>
@@ -472,7 +472,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <button class="btn" type="submit">Unlock</button>
   </form>
   <p class="lockmsg" id="code-err" hidden>Invalid code. Check this week's newsletter.</p>
-  <p class="lockmini">No code yet? <a href="https://strokesedge.substack.com" data-signup>Get the free weekly picks</a> and it arrives with the email.</p>
+  <p class="lockmini" id="lockbox-getcode">No code yet? <a href="/account">Get the code free — create your free account</a> and it shows in your account.</p>
 </div>
 <div id="open-wrap" hidden></div>
 
@@ -852,6 +852,8 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function renderAcctBar(){
     var el=document.getElementById('se-acct');
     if(!el)return;
+    var gc=document.getElementById('lockbox-getcode');
+    if(gc)gc.style.display=acctUser?'none':'';
     if(!acctUser){
       el.innerHTML='<div class="lockbox"><p><strong>Create a free account</strong></p>'
         +'<p style="margin:.25rem 0 .5rem">Create a free account to save your picks and record across devices. On this page they live on this device only; with an account they follow you from phone to computer, and this week&rsquo;s tracker code shows in your account. No password, we email you a sign-in link.</p>'
@@ -882,6 +884,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     acctFetch('/account/me').then(function(me){
       if(!me||!me.signedIn){renderAcctBar();return}
       acctUser=me;renderAcctBar();
+      if(feed)renderPanel();
       acctFetch('/account/week-code?event='+encodeURIComponent(WEEK.event)).then(function(wc){
         if(wc&&wc.code){acctWeekCode=wc.code;renderAcctBar()}
       });
@@ -995,12 +998,26 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
 
   function codePanelHtml(){
+    if(acctUser){
+      /* Signed in: the account bar above leads with this week's code and
+         its Apply button, and there is no subscribe link. The manual code
+         box drops to a quiet secondary toggle for a different code. */
+      return '<div class="lockbox" style="margin-top:1.25rem"><p class="lockmini" style="margin:0"><button type="button" id="pt-code-toggle" style="background:none;border:none;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline;padding:0">Have a different code? Enter it</button></p>'
+        +'<div id="pt-code-wrap" hidden><p style="margin:.5rem 0">The full chart above is live for everyone. Enter a code to light up our picks on the chart and track your own picks.</p>'
+        +'<form class="code-form" id="pt-code-form" autocomplete="off"><input id="pt-code-in" type="text" placeholder="WEEKLY CODE" aria-label="Weekly subscriber code" autocomplete="off"><button class="btn" type="submit">Unlock picks</button></form>'
+        +'<p class="lockmsg" id="pt-code-err" hidden>That code does not match this week. Check the email or post it came in and try again.</p></div></div>';
+    }
     return '<div class="lockbox" style="margin-top:1.25rem"><p>The full chart above is live for everyone. Enter this week&rsquo;s code to light up our picks on the chart and track your own picks.</p>'
       +'<form class="code-form" id="pt-code-form" autocomplete="off"><input id="pt-code-in" type="text" placeholder="WEEKLY CODE" aria-label="Weekly subscriber code" autocomplete="off"><button class="btn" type="submit">Unlock picks</button></form>'
       +'<p class="lockmsg" id="pt-code-err" hidden>That code does not match this week. Check the email or post it came in and try again.</p>'
-      +'<p class="lockmini">No code yet? <a href="https://strokesedge.substack.com/subscribe">Get the code free — subscribe</a> &middot; <a href="/membership">Membership</a></p></div>';
+      +'<p class="lockmini">No code yet? <a href="/account">Get the code free — create your free account</a> &middot; <a href="/membership">Membership</a></p></div>';
   }
   function wireCodeForm(){
+    var tg=document.getElementById('pt-code-toggle');
+    if(tg)tg.addEventListener('click',function(){
+      var w=document.getElementById('pt-code-wrap');
+      if(w){w.hidden=!w.hidden;if(!w.hidden){var inp=document.getElementById('pt-code-in');if(inp)inp.focus();}}
+    });
     var f=document.getElementById('pt-code-form');
     if(!f)return;
     f.addEventListener('submit',function(e){
