@@ -381,13 +381,15 @@ h2 em{font:italic 400 1.05em/.9 var(--f-serif);color:var(--mint);letter-spacing:
 .paths::before{content:"";position:absolute;left:50%;top:40%;width:min(1100px,120vw);height:700px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,230,118,.14),transparent 70%);pointer-events:none}
 .paths-in{position:relative}
 .two{display:grid;gap:12px;margin-top:34px}
+.levels{display:grid;gap:12px;margin-top:34px}
+.path.lead{border-color:rgba(0,230,118,.55)}
 .path{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px 24px;display:flex;flex-direction:column;gap:22px;justify-content:space-between}
 .path small{font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
 .path h3{margin:12px 0 10px;font:800 clamp(30px,6vw,46px)/.98 var(--f-display);font-stretch:108%;letter-spacing:-.035em}
 .path p{margin:0;color:#b9c9bf;font-size:18px;max-width:40ch}
 .path .price{font:800 28px/1 var(--f-display);font-stretch:110%;letter-spacing:-.03em;color:var(--bone)}
 .path .price span{font:400 13px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:6px}
-@media(min-width:861px){.two{grid-template-columns:1fr 1fr;gap:16px}.path{padding:40px 36px;min-height:360px}}
+@media(min-width:861px){.two{grid-template-columns:1fr 1fr;gap:16px}.levels{grid-template-columns:repeat(3,1fr);gap:16px}.path{padding:40px 36px;min-height:360px}}
 
 /* read next */
 .read{padding-block:96px 8px}
@@ -610,7 +612,22 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 
 <section class="paths" id="join">
   <div class="wrap paths-in">
-    <div class="eb">Proof</div>
+    <h2>Start <em>free.</em></h2>
+    <div class="levels">
+      <div class="path lead">
+        <div><small>Free</small><h3>Free account</h3><p>• Tracker picks and record saved across devices<br>• Weekly tracker code in your account<br>• Free Substack newsletter, tools and articles included</p><div class="price" style="margin-top:18px">$0<span>no card needed</span></div></div>
+        <a class="btn fill" href="/account">Create free account <span class="a">→</span></a>
+      </div>
+      <div class="path">
+        <div><small>Membership</small><h3>Full model</h3><p>• Everything in the free account<br>• Full model in the portal: rankings, win probability, edge, Analyzer, full picks card<br>• Workbook by email, paid Substack articles included</p><div class="price" style="margin-top:18px">$19.99<span>per month · $150 a year</span></div><p class="note" style="margin-top:14px">This week: <b>Grant Thornton Invitational</b>. <a href="/members/model">Open the model &rarr;</a></p></div>
+        <a class="btn line" href="membership.html">See membership <span class="a">→</span></a>
+      </div>
+      <div class="path">
+        <div><small>One week</small><h3>Weekly Pass</h3><p>• That week&rsquo;s model in the portal, workbook included<br>• Nothing recurring</p><div class="price" style="margin-top:18px">$10<span>one time</span></div></div>
+        <a class="btn line" href="membership.html">Get the Weekly Pass <span class="a">→</span></a>
+      </div>
+    </div>
+    <div class="eb" style="margin-top:54px">Proof</div>
     <div class="calc-out" id="record" style="max-width:720px;margin-top:0">
       <div><b>450</b><span>Settled bets</span></div>
       <div><b style="color:#e05252">-$90.32</b><span>Net result</span></div>
@@ -619,21 +636,8 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
     <p class="note" style="margin-top:14px">82 won, 365 lost, 3 placed. <a href="proof.html">See the proof page &rarr;</a></p>
     <div id="tracker" style="margin-top:26px">
       <a class="btn fill" href="picks.html">Open the live tracker <span class="a">&rarr;</span></a>
-      <p class="note" style="margin-top:14px">Add StrokesEdge to your home screen for the tracker, card-drop alerts and Sunday contention alerts. No app store, no account.</p>
+      <p class="note" style="margin-top:14px">Add StrokesEdge to your home screen for card-drop and Sunday contention alerts.</p>
     </div>
-    <h2 style="margin-top:46px">Two ways <em>in.</em></h2>
-    <div class="two">
-      <div class="path">
-        <div><small>Free</small><h3>The free account</h3><p>• Tracker picks and your record, saved across devices<br>• The weekly tracker code, in your account<br>• All tools and articles, free to read</p></div>
-        <a class="btn line" href="/account">Create free account <span class="a">→</span></a>
-      </div>
-      <div class="path">
-        <div><small>Membership</small><h3>The full model</h3><p>• Every player ranked, with win probability and edge, in your account on the site<br>• The full picks card, plus the workbook by email<br>• The Substack paid articles, included</p><div class="price" style="margin-top:18px">$19.99<span>per month · $150 a year</span></div></div>
-        <a class="btn line" href="membership.html">See the membership <span class="a">→</span></a>
-      </div>
-    </div>
-    <p class="note" style="margin-top:18px">One week only? The Weekly Pass is <a href="membership.html">$10</a>.</p>
-    <p class="note" style="margin-top:18px">This week&rsquo;s model: <b>Grant Thornton Invitational</b>, ranked in the member portal. <a href="/members/model">Open the model &rarr;</a></p>
   </div>
 </section>
 
