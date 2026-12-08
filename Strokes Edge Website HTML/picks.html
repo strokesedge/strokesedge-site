@@ -382,8 +382,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .mp-chip{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.04em;padding:5px 6px 5px 12px;border-radius:20px;border:1px solid var(--bdr2);color:var(--txt2);margin:2px 4px 2px 0}
 .mp-chip button{background:none;border:0;color:var(--txt2);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}
 .mp-empty{font-size:14px;color:var(--txt2)}
-/* Open chart highlights (Dec 4, 2026): placed bets light up green on the chart once the
-   weekly code is in; visitor picks light up in the color they chose. */
+/* Open chart highlights (Dec 4, 2026; account reveal Dec 8, 2026): placed bets light up
+   green on the chart for signed-in accounts once play starts; visitor picks light up in
+   the color they chose. */
 #pt-table tr.bet-row td{background:rgba(0,230,118,.07)}
 #pt-table tr.bet-row td.sticky,#pt-table tr.bet-row td.sticky2{background:#122a1b}
 #pt-table tr.you-row td{background:var(--yt)}
@@ -466,13 +467,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <h2>Open bets this week</h2>
 <div class="lockbox" id="lockbox">
-  <p>This week's open bets are for newsletter subscribers. Enter the code from this week's email.</p>
-  <form class="code-form" id="code-form" autocomplete="off">
-    <input id="code-in" type="text" placeholder="ACCESS CODE" aria-label="Weekly access code" autocomplete="off">
-    <button class="btn" type="submit">Unlock</button>
-  </form>
-  <p class="lockmsg" id="code-err" hidden>Invalid code. Check this week's newsletter.</p>
-  <p class="lockmini" id="lockbox-getcode">No code yet? <a href="/account">Get the code free — create your free account</a> and it shows in your account.</p>
+  <p>Our open bets for this week are revealed on this page to signed-in accounts once play starts. Free accounts see the open bet on the week&rsquo;s free pick; members see every open bet.</p>
+  <p class="lockmini"><a href="/account">Sign in or create your free account</a> to see them here.</p>
 </div>
 <div id="open-wrap" hidden></div>
 
@@ -615,7 +611,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     $('by-tourn').innerHTML=h2;
 
     drawLedger();
-    if(unlocked())showOpen();
+    renderOpen();
   }
 
   /* ledger */
@@ -633,25 +629,53 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   $('led-q').addEventListener('input',drawLedger);$('led-res').addEventListener('change',drawLedger);
 
-  /* open bets: behind the weekly code (a signup funnel, not security: the sheet itself is public) */
-  var validCodes=['SCOTTISH26','OPEN2026','3MOPEN26','ROCKET2026','WYNDHAM26','WYNDHAM 2026','STJUDE26','FEDEX2026','BMW26','BMW2026','TOUR2026','BILTMORE26','PRESIDENTS26','UTAH26','BAYCURRENT26','BAYC2026','BERMUDA2026','VIDA2026','WORL2026','AUST2026','RSM2026','HERO2026','GRAN2026'];
-  var KEY='se_picks_unlocked';
-  function unlocked(){try{return sessionStorage.getItem(KEY)==='1'}catch(e){return false}}
-  function showOpen(){
-    $('lockbox').hidden=true;
-    var w=$('open-wrap');w.hidden=false;
-    if(!openRows.length){w.innerHTML='<p>No open bets right now. New bets are logged before the first round of each event.</p>';return}
-    var h='<div class="tablewrap"><table><tr><th>Player</th><th>Tournament</th><th>Type</th><th>Odds</th><th>Stake</th></tr>';
-    openRows.forEach(function(r){h+='<tr><td title="'+escA(r.player)+'">'+esc(r.player)+'</td><td>'+esc(r.tournament)+'</td><td>'+esc(r.type)+'</td><td>'+esc(odds(r.odds))+'</td><td>$'+(parseFloat(r.wager)||0).toFixed(0)+'</td></tr>'});
-    w.innerHTML=h+'</table></div>';
+  /* Open bets: revealed by ACCOUNT, not by a code (Dec 8, 2026; the weekly
+     code is retired). The live tracker script below resolves the visitor's
+     account tier (via /account/me + /members/model-data) and whether play
+     has started (via the /live-data feed), and publishes the pair as
+     window.SE_REVEAL with a se-reveal event on every change. Full member:
+     every open bet. Free account once play starts: only the open bet on
+     the week's free pick, if we placed one. Otherwise the lockbox carries
+     the sign-in prompt or the unlocks-when-play-starts line. */
+  var reveal={tier:'unknown',started:false,freePlayer:null};
+  /* Same name key as the live script: team names reduce to both surnames,
+     sorted, so "Michael Brennan / Nelly Korda" matches "Korda / Brennan". */
+  function openNorm(n){
+    var s=String(n||'').toLowerCase();
+    if(/[\/&]/.test(s))return s.split(/[\/&]/).map(function(x){var w=x.trim().split(/\s+/);return w[w.length-1].replace(/[^a-z]/g,'')}).sort().join('+');
+    return s.replace(/[^a-z]/g,'');
   }
-  $('code-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var c=$('code-in').value.toUpperCase().trim(),ok=false;
-    for(var i=0;i<validCodes.length;i++){if(validCodes[i]===c)ok=true}
-    if(ok){try{sessionStorage.setItem(KEY,'1')}catch(x){}$('code-err').hidden=true;showOpen()}
-    else{$('code-err').hidden=false;$('code-in').value='';$('code-in').focus()}
-  });
+  function openTable(rows){
+    var h='<div class="tablewrap"><table><tr><th>Player</th><th>Tournament</th><th>Type</th><th>Odds</th><th>Stake</th></tr>';
+    rows.forEach(function(r){h+='<tr><td title="'+escA(r.player)+'">'+esc(r.player)+'</td><td>'+esc(r.tournament)+'</td><td>'+esc(r.type)+'</td><td>'+esc(odds(r.odds))+'</td><td>$'+(parseFloat(r.wager)||0).toFixed(0)+'</td></tr>'});
+    return h+'</table></div>';
+  }
+  function renderOpen(){
+    if(window.SE_REVEAL)reveal=window.SE_REVEAL;
+    var lb=$('lockbox'),w=$('open-wrap');
+    if(reveal.tier==='full'&&reveal.started){
+      lb.hidden=true;w.hidden=false;
+      w.innerHTML=openRows.length?openTable(openRows):'<p>No open bets right now. New bets are logged before the first round of each event.</p>';
+      return;
+    }
+    if(reveal.tier==='free'&&reveal.started&&reveal.freePlayer){
+      var rows=openRows.filter(function(r){return openNorm(r.player)===openNorm(reveal.freePlayer)});
+      if(rows.length){
+        lb.hidden=true;w.hidden=false;
+        w.innerHTML='<p class="lockmini" style="margin:0 0 .5rem">Your free account shows our open bet on this week&rsquo;s free pick:</p>'+openTable(rows);
+        return;
+      }
+    }
+    w.hidden=true;lb.hidden=false;
+    if(reveal.tier==='free'||reveal.tier==='full'){
+      lb.innerHTML='<p>You are signed in. Our open bets for this week appear here once play starts'+(reveal.tier==='free'?' &mdash; free accounts see the open bet on the week&rsquo;s free pick, if we placed one.':'.')+'</p>';
+    }else if(reveal.tier==='out'){
+      lb.innerHTML='<p>Our open bets for this week are revealed on this page to signed-in accounts once play starts. Free accounts see the open bet on the week&rsquo;s free pick; members see every open bet.</p>'
+        +'<p class="lockmini"><a href="/account">Sign in or create your free account</a> to see them here.</p>';
+    }
+    /* tier 'unknown': the static lockbox copy already says the right thing. */
+  }
+  document.addEventListener('se-reveal',function(){renderOpen()});
 
   function fail(){$('trk-stats').innerHTML='<p>The live record could not load right now. Please try again shortly.</p>'}
   fetch(D).then(function(r){if(!r.ok)throw 0;return r.text()}).then(paint)
@@ -663,12 +687,15 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 /* Live tracker on the Pick Tracker page (the old /live page redirects here). Standings come
    from /live-data (PGA Tour official scoring via the strokesedge-live Worker).
    OPEN CHART (Dec 4, 2026): the full-field standings are live for everyone — 60-second
-   refresh, LIVE pill, plain styling, no pick information of any kind. The weekly subscriber
-   code is an overlay unlock, not a gate on the chart: entering it lights up the actual
-   placed bets (from the public tracker sheet) in green on the chart, reveals the Placed
-   bets / Model card lists below, and opens the Track your own picks panel, where visitors
-   pick a highlight color (blue, red, purple, orange) for their own players. The code is a
-   product gate, not security: the /live-data feed and the sheet are both public. */
+   refresh, LIVE pill, plain styling, no pick information of any kind. ACCOUNT REVEAL
+   (Dec 8, 2026; the weekly code is retired): our picks are an account overlay, not a
+   gate on the chart. Once play starts, a signed-in member sees the actual placed bets
+   (from the public tracker sheet) lit green on the chart plus the Placed bets / Model
+   card lists below; a signed-in free account sees exactly one pick, the week's free
+   pick, lit on the chart with its own card. The Track your own picks panel is open to
+   everyone, where visitors pick a highlight color (blue, red, purple, orange) for their
+   own players. The reveal is a product gate, not security: the /live-data feed and the
+   sheet are both public. */
 (function(){
   var D='https://docs.google.com/spreadsheets/d/e/2PACX-1vRn7eBjHWBs4nag5K5QHxnKiyeC-UEobNINAfjmEKsnBgX6aqm3lEZCY1i4lg5t5Lwy3I2p8ZLrR4Gc/pub?gid=0&single=true&output=csv';
   var FEED='/live-data';
@@ -676,14 +703,12 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   var box=document.getElementById('pt-live');
   if(!box)return;
 
-  /* ==== WEEKLY CONFIG: the weekly site update changes this one block (event name + code),
+  /* ==== WEEKLY CONFIG: the weekly site update changes this one block (event name),
      together with the MODEL card map below and the Worker tournament swap. ==== */
-  var WEEK = { event: "Grant Thornton Invitational 2026", code: "GRAN2026", rounds: 3 };
+  var WEEK = { event: "Grant Thornton Invitational 2026", rounds: 3 };
 
   /* ==== pure helpers (also exercised by the offline logic test) ==== */
-  var CODE_KEY='se_live_code:'+WEEK.event;
   var PICKS_KEY='se_my_picks:'+WEEK.event;
-  function codeMatches(v){return String(v==null?'':v).trim().toUpperCase()===WEEK.code}
   function marketLine(m){if(m==='Winner')return 1;if(m==='Top 3')return 3;if(m==='Top 5')return 5;if(m==='Top 10')return 10;if(m==='Top 20')return 20;return 0}
   function posNum(p){var m=String(p==null?'':p).match(/(\d+)/);return m?parseInt(m[1],10):NaN}
   function liveState(pos,line){var pn=posNum(pos);if(!line||isNaN(pn))return '';if(pn<=line)return 'cash';if(pn-line<=3)return 'close';return 'out'}
@@ -751,7 +776,13 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function resultOf(r){return String(r.result||'').toLowerCase().trim()}
   function isOpen(r){var s=resultOf(r);return s===''||s==='open'}
-  var unlocked=false,feed=null,sheetRows=null,timer=null;
+  var feed=null,sheetRows=null,timer=null;
+  /* Account reveal state (Dec 8, 2026): acctTier resolves from /account/me
+     ('out' when signed out, 'free' when signed in) and is upgraded by
+     /members/model-data — a full payload means 'full', the free payload
+     carries the week's freePick. lastReveal tracks the combined
+     tier + play-started level so the panel re-renders when it flips. */
+  var acctTier='unknown',freePick=null,lastReveal='';
   var myState=loadMyState();
   var userPicks=myState.picks;
   var userColor=myState.color;
@@ -804,11 +835,42 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
      localStorage only, nothing leaves the device. Signed in, the on-device
      state merges with the account copy on arrival (local picks win ties)
      and pushes back on every save. ==== */
-  var acctUser=null, acctWeekCode='', acctPushTimer=null;
+  var acctUser=null, acctPushTimer=null;
   function acctFetch(path,opts){
     opts=opts||{};opts.credentials='same-origin';
     if(opts.body)opts.headers={'Content-Type':'application/json'};
     return fetch(path,opts).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  }
+  /* Play-start gate: our picks show only once play has started for the
+     configured event. The feed carries an explicit status; prefer it, and
+     fall back to any player already holding a score or holes played. */
+  function playStarted(){
+    if(!feed)return false;
+    if(feed.status==='IN_PROGRESS'||feed.status==='COMPLETED')return true;
+    var ps=feed.players||[];
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i];
+      if(p.thru&&p.thru!=='-')return true;
+      if(p.total&&p.total!=='-')return true;
+      var rs=p.rounds||[];
+      for(var j=0;j<rs.length;j++){if(rs[j]&&rs[j]!=='-')return true}
+    }
+    return false;
+  }
+  /* The combined reveal level for Brian's picks: 'full' (member, or a
+     Weekly Pass covering this event), 'free' (free account: the one free
+     pick only), or 'none' (signed out, unknown, or play not started). */
+  function revealLevel(){
+    if(!playStarted())return 'none';
+    if(acctTier==='full')return 'full';
+    if(acctTier==='free')return 'free';
+    return 'none';
+  }
+  /* Publish the reveal state for the static Open bets section above,
+     which lives in the record script and renders from window.SE_REVEAL. */
+  function publishReveal(){
+    window.SE_REVEAL={tier:acctTier,started:playStarted(),freePlayer:freePick?freePick.player:null};
+    try{document.dispatchEvent(new CustomEvent('se-reveal'))}catch(e){}
   }
   function mergePickStates(local,remote){
     if(!remote)return local;
@@ -842,29 +904,19 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function renderAcctBar(){
     var el=document.getElementById('se-acct');
     if(!el)return;
-    var gc=document.getElementById('lockbox-getcode');
-    if(gc)gc.style.display=acctUser?'none':'';
     if(!acctUser){
       el.innerHTML='<div class="lockbox"><p><strong>Create a free account</strong></p>'
-        +'<p style="margin:.25rem 0 .5rem">Create a free account to save your picks and record across devices. On this page they live on this device only; with an account they follow you from phone to computer, and this week&rsquo;s tracker code shows in your account. No password, we email you a sign-in link.</p>'
+        +'<p style="margin:.25rem 0 .5rem">Create a free account to save your picks and record across devices. On this page they live on this device only; with an account they follow you from phone to computer. Sign in here during a tournament and our picks show on the chart once play starts: free accounts get the week&rsquo;s free pick, members get the full card.</p>'
         +'<p style="margin:.25rem 0 0"><a class="btn" href="/account">Create your free account</a></p></div>';
       return;
     }
-    var h='<div class="lockbox"><p><strong>Signed in</strong> &middot; '+esc(acctUser.email)+'</p>';
-    if(acctWeekCode){
-      h+='<p style="margin:.25rem 0 .5rem">This week&rsquo;s tracker code: <strong>'+esc(acctWeekCode)+'</strong>'
-        +(unlocked?' &middot; already applied on this device.':' <button class="btn" type="button" id="se-acct-apply">Apply to the tracker</button>')
-        +'</p>';
-    }
-    h+='<p class="lockmini" style="margin:.25rem 0 .5rem">Your picks and record on this page save to your account as you change them.</p>'
+    var tierLine=acctTier==='full'
+      ? 'Your membership is on: our full picks for the week show on this page once play starts.'
+      : 'Your free account shows this week&rsquo;s free pick on this page once play starts.';
+    el.innerHTML='<div class="lockbox"><p><strong>Signed in</strong> &middot; '+esc(acctUser.email)+'</p>'
+      +'<p class="lockmini" style="margin:.25rem 0 .5rem">'+tierLine+' Your picks and record on this page save to your account as you change them.</p>'
       +'<p style="margin:0"><button class="btn" type="button" id="se-acct-out">Sign out</button></p>'
       +'<p class="lockmini" style="margin:.5rem 0 0">Not financial advice. Gamble responsibly.</p></div>';
-    el.innerHTML=h;
-    var ap=document.getElementById('se-acct-apply');
-    if(ap)ap.addEventListener('click',function(){
-      try{localStorage.setItem(CODE_KEY,acctWeekCode)}catch(x){}
-      unlocked=true;renderAcctBar();renderChart();renderLists();renderPanel();
-    });
     var so=document.getElementById('se-acct-out');
     if(so)so.addEventListener('click',function(){
       acctFetch('/account/sign-out',{method:'POST'}).then(function(){location.reload()});
@@ -872,11 +924,19 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function acctInit(){
     acctFetch('/account/me').then(function(me){
-      if(!me||!me.signedIn){renderAcctBar();return}
-      acctUser=me;renderAcctBar();
+      if(!me||!me.signedIn){acctTier='out';renderAcctBar();publishReveal();if(feed){renderChart();renderPanel()}return}
+      acctUser=me;acctTier='free';renderAcctBar();publishReveal();
       if(feed)renderPanel();
-      acctFetch('/account/week-code?event='+encodeURIComponent(WEEK.event)).then(function(wc){
-        if(wc&&wc.code){acctWeekCode=wc.code;renderAcctBar()}
+      /* Entitlement state for the reveal comes from /members/model-data:
+         a full payload means this account is entitled for the current
+         event; the free payload carries the week's one free pick. A
+         non-200 (a Weekly Pass covering a different event, or no model
+         yet) leaves the account at the free tier with no pick attached. */
+      acctFetch('/members/model-data').then(function(md){
+        if(md&&md.free){acctTier='free';freePick=md.freePick||null}
+        else if(md){acctTier='full'}
+        renderAcctBar();publishReveal();
+        if(feed){renderChart();renderLists();renderPanel()}
       });
       acctFetch('/account/data').then(function(data){
         if(!data)return;
@@ -940,13 +1000,12 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     } else if(pending){
       h+='<p style="margin:.25rem 0 .5rem">'+pending+' of your picks for this event '+(pending===1?'is':'are')+' saved on the chart. '+(pending===1?'It settles':'They settle')+' here from the final standings once the event ends and you visit again.</p>';
     } else {
-      h+='<p style="margin:.25rem 0 .5rem">No graded picks yet. Unlock the chart with this week&rsquo;s code, add your own picks, and they settle here from the final standings after the event ends.</p>';
+      h+='<p style="margin:.25rem 0 .5rem">No graded picks yet. Add your own picks below, and they settle here from the final standings after the event ends.</p>';
     }
     h+='<p class="lockmini">Your picks settle here from the final standings when you visit after an event ends. '+(acctUser?'They are saved to your account and follow you across devices.':'Sign in free and they follow you across devices. Until then they live on this device only, and clearing the browser resets the record.')+'</p></div>';
     return h;
   }
 
-  function storedUnlock(){try{return codeMatches(localStorage.getItem(CODE_KEY))}catch(e){return false}}
   function stopTimer(){if(timer){clearInterval(timer);timer=null}}
   function fmtTime(iso){
     if(!iso)return '&hellip;';
@@ -987,46 +1046,39 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     return h;
   }
 
-  function codePanelHtml(){
-    if(acctUser){
-      /* Signed in: the account bar above leads with this week's code and
-         its Apply button, and there is no subscribe link. The manual code
-         box drops to a quiet secondary toggle for a different code. */
-      return '<div class="lockbox" style="margin-top:1.25rem"><p class="lockmini" style="margin:0"><button type="button" id="pt-code-toggle" style="background:none;border:none;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline;padding:0">Have a different code? Enter it</button></p>'
-        +'<div id="pt-code-wrap" hidden><p style="margin:.5rem 0">The full chart above is live for everyone. Enter a code to light up our picks on the chart and track your own picks.</p>'
-        +'<form class="code-form" id="pt-code-form" autocomplete="off"><input id="pt-code-in" type="text" placeholder="WEEKLY CODE" aria-label="Weekly subscriber code" autocomplete="off"><button class="btn" type="submit">Unlock picks</button></form>'
-        +'<p class="lockmsg" id="pt-code-err" hidden>That code does not match this week. Check the email or post it came in and try again.</p></div></div>';
+  /* The status block above the Track your own picks panel: what this
+     visitor can see of our picks, by account state. Signed out: the
+     sign-in prompt. Signed in before play: the unlocks-at-start line.
+     Free account in play: the week's free pick card (the pick itself is
+     also lit on the chart). Full member in play: nothing here — the
+     Placed bets / Model card lists above carry the whole card. */
+  function statusHtml(){
+    if(acctTier==='out'||acctTier==='unknown'){
+      return '<div class="lockbox" style="margin-top:1.25rem"><p style="margin:0">Our picks for this week appear on this chart once play starts. <a href="/account">Sign in or create a free account</a> to see them: free accounts get the week&rsquo;s free pick, members get the full card.</p></div>';
     }
-    return '<div class="lockbox" style="margin-top:1.25rem"><p>The full chart above is live for everyone. Enter this week&rsquo;s code to light up our picks on the chart and track your own picks.</p>'
-      +'<form class="code-form" id="pt-code-form" autocomplete="off"><input id="pt-code-in" type="text" placeholder="WEEKLY CODE" aria-label="Weekly subscriber code" autocomplete="off"><button class="btn" type="submit">Unlock picks</button></form>'
-      +'<p class="lockmsg" id="pt-code-err" hidden>That code does not match this week. Check the email or post it came in and try again.</p>'
-      +'<p class="lockmini">No code yet? <a href="/account">Get the code free — create your free account</a> &middot; <a href="/membership">Membership</a></p></div>';
-  }
-  function wireCodeForm(){
-    var tg=document.getElementById('pt-code-toggle');
-    if(tg)tg.addEventListener('click',function(){
-      var w=document.getElementById('pt-code-wrap');
-      if(w){w.hidden=!w.hidden;if(!w.hidden){var inp=document.getElementById('pt-code-in');if(inp)inp.focus();}}
-    });
-    var f=document.getElementById('pt-code-form');
-    if(!f)return;
-    f.addEventListener('submit',function(e){
-      e.preventDefault();
-      var v=document.getElementById('pt-code-in').value;
-      if(codeMatches(v)){
-        try{localStorage.setItem(CODE_KEY,String(v).trim().toUpperCase())}catch(x){}
-        unlocked=true;
-        renderChart();renderLists();renderPanel();
-      }else{
-        document.getElementById('pt-code-err').hidden=false;
-        document.getElementById('pt-code-in').value='';
-        document.getElementById('pt-code-in').focus();
+    if(!playStarted()){
+      return '<div class="lockbox" style="margin-top:1.25rem"><p class="lockmini" style="margin:0">You are signed in. Our picks unlock on this chart when play starts.</p></div>';
+    }
+    if(acctTier==='free'){
+      if(!freePick){
+        return '<div class="lockbox" style="margin-top:1.25rem"><p class="lockmini" style="margin:0">You are signed in. This week&rsquo;s free pick is in the <a href="/members/model">model portal</a>.</p></div>';
       }
-    });
+      var fp=freePick,bits=[];
+      bits.push(esc(fp.market==='Outright'?'Winner':(fp.market||'Winner'))+(fp.marketOdds?' '+esc(oddsFmt(fp.marketOdds)):''));
+      if(fp.winProb!=null)bits.push('Model '+fp.winProb+'%');
+      if(fp.edge!=null)bits.push('Edge '+(fp.edge>0?'+':'')+fp.edge);
+      var h='<div class="lockbox" style="margin-top:1.25rem"><p style="margin:0 0 .35rem"><strong>This week&rsquo;s free pick</strong></p>'
+        +'<p style="margin:0"><strong>'+esc(fp.player)+'</strong> &middot; '+bits.join(' &middot; ')+'</p>';
+      if(fp.betOnlyAt)h+='<p class="lockmini" style="margin:.35rem 0 0">Bet only at '+esc(fp.betOnlyAt)+'.</p>';
+      h+='<p class="lockmini" style="margin:.35rem 0 0">It is lit in green on the chart above. The full card is for <a href="/membership">members</a>.</p></div>';
+      return h;
+    }
+    return '';
   }
 
-  /* The full standings chart. Live for everyone; the placed-bet and your-picks overlays
-     are added only when unlocked. Placed bets (tracker sheet rows for this event) get a
+  /* The full standings chart. Live for everyone; the placed-bet overlay is added only
+     at the full reveal level, the free pick lights only at the free level, and your own
+     picks overlay for everyone. Placed bets (tracker sheet rows for this event) get a
      green row plus a tag per bet with its type, logged price and a status dot. Model-card
      names are never highlighted here. Visitor picks get a row tint and a YOU tag in the
      visitor's chosen color. In final mode the chart freezes: a placed bet keeps the green
@@ -1039,14 +1091,16 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     }
     var rows=tournRows();
     var finalMode=isFinal(rows);
+    var rv=revealLevel();
     var betsBy={},picksBy={};
-    if(unlocked){
+    if(rv==='full'){
       rows.forEach(function(b){
         var k=normName(b.player);
         (betsBy[k]=betsBy[k]||[]).push(b);
       });
-      userPicks.forEach(function(up){picksBy[normName(up.player)]=up});
     }
+    userPicks.forEach(function(up){picksBy[normName(up.player)]=up});
+    var freeKey=(rv==='free'&&freePick)?normName(freePick.player):null;
     var sw=swatchById(userColor);
     var h=metaHtml(finalMode);
     h+='<div class="tablewrap"><table id="pt-table"><thead><tr>'
@@ -1066,8 +1120,16 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
         else{st=liveState(p.pos,ln);dot=st||'out'}
         tags+='<span class="bet-dot '+dot+'"></span><span class="bet-tag">'+esc(betLabel(b.type))+' '+esc(oddsFmt(b.odds))+'</span>';
       });
+      var lit=bets.length>0;
+      if(freeKey&&k===freeKey){
+        var fln=marketLine(freePick.market)||1,fdot;
+        if(finalMode){var fst2=finalState(p.pos,fln);fdot=fst2==='won'?'cash':(fst2==='placed'?'close':'out');if(fst2==='won')wonFinal=true}
+        else{var fls=liveState(p.pos,fln);fdot=fls||'out'}
+        tags+='<span class="bet-dot '+fdot+'"></span><span class="bet-tag">Free pick '+esc(freePick.market==='Outright'?'Winner':(freePick.market||'Winner'))+(freePick.marketOdds?' '+esc(oddsFmt(freePick.marketOdds)):'')+'</span>';
+        lit=true;
+      }
       if(mine)tags+='<span class="you-tag" style="background:'+sw.hex+'">YOU</span>';
-      var greenRow=bets.length&&(!finalMode||wonFinal);
+      var greenRow=lit&&(!finalMode||wonFinal);
       var cls='',style='';
       if(greenRow)cls=' class="bet-row"';
       else if(mine){cls=' class="you-row"';style=' style="--yt:'+sw.tint+';--ys:'+sw.solid+'"'}
@@ -1080,10 +1142,12 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
         +'<td>'+roundCell(p,2)+'</td></tr>';
     });
     h+='</tbody></table></div>';
-    if(unlocked){
+    if(rv==='full'){
       h+='<p class="live-note">Our placed bets are lit up in green. Standings: PGA Tour official scoring.</p>';
+    }else if(rv==='free'){
+      h+='<p class="live-note">This week&rsquo;s free pick is lit up in green. Standings: PGA Tour official scoring.</p>';
     }else{
-      h+='<p class="live-note">Standings: PGA Tour official scoring, updating every 60 seconds. Our picks light up on this chart with the weekly code below.</p>';
+      h+='<p class="live-note">Standings: PGA Tour official scoring, updating every 60 seconds. Our picks light up on this chart for signed-in accounts once play starts.</p>';
     }
     /* Preserve the chart's sideways scroll across re-renders: this block rebuilds its
        innerHTML on every 60-second refresh and on every panel interaction, and a fresh
@@ -1115,15 +1179,16 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     return '';
   }
 
-  /* UNLOCKED lists under the chart, as shipped in the Dec 4 split: "Placed bets" — the
-     real bets from the tracker sheet, with stakes, full-strength styling, one accent only
-     (site green, for Cashing/Won). "Model card" — card names with no placed bet, in one
-     muted grey treatment. Fades sit in a plain list underneath; your own picks get their
-     own small list under ours, accented in your chosen color. Nothing here renders before
-     the code: no lists, no tags, no panel. */
+  /* FULL-REVEAL lists under the chart, as shipped in the Dec 4 split: "Placed bets" —
+     the real bets from the tracker sheet, with stakes, full-strength styling, one accent
+     only (site green, for Cashing/Won). "Model card" — card names with no placed bet, in
+     one muted grey treatment. Fades sit in a plain list underneath; your own picks get
+     their own small list under ours, accented in your chosen color. These lists render
+     only at the full reveal level (entitled account, play started): no lists, no tags
+     for anyone else. */
   function renderLists(){
     var el=listsEl();
-    if(!unlocked||!hasField()){el.innerHTML='';return}
+    if(revealLevel()!=='full'||!hasField()){el.innerHTML='';return}
     var rows=tournRows();
     var finalMode=isFinal(rows);
     var posBy={};
@@ -1222,12 +1287,13 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     }
   }
 
-  /* Bottom panel: before the code it is the code entry; after the code it is the
-     Track your own picks panel. localStorage only — nothing leaves the browser. */
+  /* Bottom panel: the account status block (sign-in prompt / unlocks at
+     play start / the free pick card), then the Track your own picks panel,
+     open to everyone. Own picks are localStorage only unless the visitor
+     is signed in, when they sync to the account. */
   function renderPanel(){
     var panel=panelEl();
-    if(!unlocked){panel.innerHTML=(hasField()?codePanelHtml():'')+recordHtml();wireCodeForm();return}
-    if(!hasField()){panel.innerHTML='';return}
+    if(!hasField()){panel.innerHTML=statusHtml()+recordHtml();return}
     var sw=swatchById(userColor);
     var opts='';
     (feed&&feed.players?feed.players:[]).forEach(function(p){opts+='<option value="'+esc(p.name)+'" title="'+escA(p.name)+'">'+esc(p.name)+'</option>'});
@@ -1243,7 +1309,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
     SWATCHES.forEach(function(s){
       swatches+='<button type="button" class="mp-sw'+(s.id===userColor?' sel':'')+'" data-color="'+s.id+'" style="background:'+s.hex+'" aria-label="Use '+s.id+' for my picks" aria-pressed="'+(s.id===userColor)+'"></button>';
     });
-    panel.innerHTML='<div class="lockbox mypicks"><p><strong>Track your own picks</strong></p>'
+    panel.innerHTML=statusHtml()+'<div class="lockbox mypicks"><p><strong>Track your own picks</strong></p>'
       +'<div class="mp-colors"><span>Your color</span>'+swatches+'</div>'
       +'<form class="code-form" id="mp-form" autocomplete="off">'
       +'<select id="mp-player" aria-label="Player">'+opts+'</select>'
@@ -1251,7 +1317,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
       +'<input id="mp-odds" type="text" placeholder="Odds (optional)" aria-label="Odds (optional)" autocomplete="off">'
       +'<button class="btn" type="submit">Add</button></form>'
       +'<div id="mp-list">'+chips+'</div>'
-      +'<p class="lockmini" style="margin-top:10px">Your picks and your color are saved on this device only. Nothing is uploaded, there is no account, and clearing the browser removes them.</p></div>';
+      +'<p class="lockmini" style="margin-top:10px">'+(acctUser?'Your picks and your color save to your account and follow you across devices.':'Your picks and your color are saved on this device only. Sign in free and they follow you across devices.')+'</p></div>';
     document.getElementById('mp-form').addEventListener('submit',function(e){
       e.preventDefault();
       var player=document.getElementById('mp-player').value;
@@ -1291,6 +1357,8 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function refresh(){
     renderChart();renderLists();
+    var rv=revealLevel();
+    if(rv!==lastReveal){lastReveal=rv;renderPanel();publishReveal()}
     if(gradeMyPicks())renderPanel();
   }
   function startTimer(){
@@ -1303,9 +1371,8 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   function boot(){
     box.innerHTML='<div id="pt-main"><p class="live-note">Loading this week&rsquo;s standings&hellip;</p></div><div id="pt-lists"></div><div id="pt-panel"></div>';
-    unlocked=storedUnlock();
     loadFeed().then(function(){
-      renderChart();renderLists();renderPanel();startTimer();
+      renderChart();renderLists();renderPanel();lastReveal=revealLevel();startTimer();
       if(gradeMyPicks())renderPanel();
     }).catch(function(){
       mainEl().innerHTML='<p class="live-note">Live standings are unavailable right now. Please try again shortly.</p>';
