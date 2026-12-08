@@ -471,6 +471,21 @@ h2 em{font:italic 400 1.05em/.9 var(--f-serif);color:var(--mint);letter-spacing:
 .calc-note{margin:12px 0 0;font:400 12px/1.5 var(--f-mono);letter-spacing:.06em;color:var(--dim)}
 .tool-links{display:grid;gap:12px}
 @media(min-width:861px){.tool-grid{grid-template-columns:1.1fr .9fr;gap:16px}}
+
+/* model band (Dec 8, 2026) */
+.model-band{margin-top:28px;border-block:1px solid var(--line2);background:linear-gradient(180deg,var(--deep),var(--ink));padding-block:54px}
+.model-band h2{margin-bottom:26px}
+.mb-grid{display:grid;gap:12px}
+.mb-free-big{font:800 clamp(26px,4.5vw,38px)/1.05 var(--f-display);font-stretch:108%;letter-spacing:-.03em;margin:0 0 16px}
+.mb-free-big em{font:italic 400 1.05em/.9 var(--f-serif);color:var(--mint);letter-spacing:-.01em}
+.mb-free p{margin:0;color:#b9c9bf;font-size:17px}
+.mb-inside{display:flex;flex-direction:column}
+.mb-list{list-style:none;margin:0 0 22px;padding:0}
+.mb-list li{padding:11px 0;border-top:1px solid var(--line2);color:#b9c9bf;font-size:16px}
+.mb-list li:first-child{border-top:0;padding-top:0}
+.mb-list li::before{content:"\2022";color:var(--mint);margin-right:10px}
+.mb-inside .btn{margin-top:auto}
+@media(min-width:861px){.mb-grid{grid-template-columns:5fr 7fr;gap:16px}}
 /* faq */
 .faq{padding-block:96px 8px}
 .faq-in{display:grid;gap:26px}
@@ -635,6 +650,33 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   </div>
 </div><!--/WEEK:desk-->
 
+
+
+
+<!--WEEK:model--><section class="model-band" id="model">
+  <div class="wrap">
+    <div class="eb">This week&rsquo;s model &middot; Dec 11-13, 2026</div>
+    <h2>Grant Thornton <em>Invitational</em></h2>
+    <div class="mb-grid">
+      <div class="cell mb-free">
+        <h3>Free inside</h3>
+        <p class="mb-free-big">One play from this week&rsquo;s card is <em>free inside.</em></p>
+        <p>A free account unlocks one real play from the card, with the Analyzer on it. No card needed.</p>
+      </div>
+      <div class="cell mb-inside">
+        <h3>Behind the membership</h3>
+        <ul class="mb-list">
+          <li>The model&rsquo;s #1 pick and best bet</li>
+          <li>Full rankings: win probability and edge for all 16 teams</li>
+          <li>Full picks card with bet-only-at prices</li>
+          <li>The Analyzer on every team</li>
+        </ul>
+        <a class="btn fill" href="/members/model">Open this week&rsquo;s model <span class="a">&rarr;</span></a>
+        <p class="note">Free account? One play from the card is yours, plus the Analyzer on it. Members get the #1 pick and everything else.</p>
+      </div>
+    </div>
+  </div>
+</section><!--/WEEK:model-->
 
 
 
