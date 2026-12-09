@@ -130,3 +130,8 @@ th{font-size:13px!important}
 
 /* footer column headings were 10px at weight 400 */
 .foot-cols h3{font-size:13px!important;font-weight:600!important}
+
+/* mop-up from the after-audit: last sub-12px stragglers */
+.stat-row span,.ks-w{font-size:12px!important}
+.tool-go{font-size:13px!important}
+.badge{font-size:12px!important}
