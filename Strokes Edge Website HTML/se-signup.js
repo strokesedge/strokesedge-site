@@ -28,6 +28,8 @@
     '.se-form input{display:block;width:100%;margin-top:6px;padding:12px 14px;background:#0a1a11;border:1px solid rgba(0,230,118,.35);border-radius:2px;color:#e8efe9;font:400 16px/1.4 Outfit,sans-serif;text-transform:none;letter-spacing:0;box-sizing:border-box}',
     '.se-form input:focus{outline:2px solid #00e676;outline-offset:1px}',
     '.se-form .se-go{display:block;width:100%;margin-top:6px;padding:14px 16px;background:#00e676;color:#031008;border:0;border-radius:2px;font:600 15px/1.2 Outfit,sans-serif;cursor:pointer}',
+    '.se-form .se-go:hover,.se-form .se-go:active,.se-form .se-go:focus,.se-form .se-go:visited{background:#00e676;color:#031008}',
+    '.se-form .se-go:focus-visible{outline:2px solid #e8efe9;outline-offset:2px}',
     '.se-form .se-go[disabled]{opacity:.55;cursor:default}',
     '.se-form .se-err{margin:0 0 12px;font-size:14px;line-height:1.5;color:#e05252}',
     '.se-dlg .se-alt{margin:14px 0 0;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.06em;color:#8da398}',
@@ -107,6 +109,15 @@
           return;
         }
         return res.json().catch(function () { return null; }).then(function (data) {
+          var reason = data && (data.reason || data.error);
+          if (reason === 'account_exists') {
+            fail('That email already has an account. Use the Sign in link below instead.');
+            return;
+          }
+          if (reason === 'password_too_short') {
+            fail('That password is too short. Use 8 characters or more.');
+            return;
+          }
           var raw = data && (data.error || data.message);
           var usable = (res.status === 400 || res.status === 409 || res.status === 422) && raw && /\s/.test(raw) ? raw : null;
           fail(usable || 'Could not create your account. Check the email and password and try again.');
