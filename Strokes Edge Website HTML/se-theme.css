@@ -3,7 +3,7 @@
   --g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,.12);
   --bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;
   --bdr:rgba(0,230,118,.16);--bdr2:rgba(232,239,233,.09);
-  --txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076;
+  --txt:#e8efe9;--txt2:#8da398;--txt3:#819a8c;
   color-scheme:dark;
 }
 html{scroll-behavior:smooth}
@@ -37,7 +37,7 @@ h1 span,h2 span,.hero-title span,.sec-title span,.cta-title span{font-family:'In
 footer{flex-wrap:wrap;border-top:1px solid var(--bdr2)!important;color:var(--txt2)}
 footer a{color:var(--txt2);text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--g)}
-.se-rg{display:block;flex-basis:100%;width:100%;margin:14px 0 0;font:300 13px/1.7 'Outfit',sans-serif;color:var(--txt3);text-align:left}
+.se-rg{display:block;flex-basis:100%;width:100%;margin:14px 0 0;font:400 13px/1.7 'Outfit',sans-serif;color:var(--txt3);text-align:left}
 .se-rg a{color:var(--txt2);text-decoration:underline}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -51,7 +51,7 @@ footer a:not([class]){color:var(--txt2)}
 .toc a:hover{color:var(--g)}
 
 /* analysis-page gate: honest unlock button (replaces the old email box that never sent the email anywhere) */
-.cliff-link{display:inline-block;margin-top:16px;background:none;border:0;padding:6px 4px;color:var(--txt2);font:400 12px/1.4 'DM Mono',monospace;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cliff-link{display:inline-block;margin-top:16px;background:none;border:0;padding:6px 4px;color:var(--txt2);font:400 13px/1.4 'DM Mono',monospace;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cliff-link:hover{color:var(--txt)}
 
 /* phone fixes from the 390px check (2026-11-05) */
@@ -71,13 +71,13 @@ footer a:not([class]){color:var(--txt2)}
 /* Dropdown nav (added Nov 17, 2026) */
 .nav-drop{position:relative}
 .nav-drop-btn{background:none;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;padding:0}
-.nav-caret{font-size:9px;color:var(--g)}
+.nav-caret{font-size:11px;color:var(--g)}
 .nav-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(4px);min-width:236px;background:rgba(8,11,7,.98);border:1px solid var(--bdr2);border-radius:4px;padding:.5rem 0;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s;z-index:120;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .nav-menu::before{content:'';position:absolute;top:-14px;left:0;right:0;height:14px}
 .nav-drop:hover .nav-menu,.nav-drop:focus-within .nav-menu,.nav-drop.open .nav-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 .nav-menu a{display:block;padding:.55rem 1.1rem;font-size:13px;color:var(--txt2);text-decoration:none;white-space:nowrap;letter-spacing:.02em}
 .nav-menu a:hover{color:var(--txt);background:rgba(0,230,118,.06)}
-.mobile-menu .mob-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);padding:1rem 0 .2rem}
+.mobile-menu .mob-head{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);padding:1rem 0 .2rem}
 @media(max-width:860px){.nav-drop{display:none}}
 
 /* Mobile menu scroll fix (Dec 7, 2026): the slide-in .mobile-menu is
@@ -86,3 +86,47 @@ footer a:not([class]){color:var(--txt2)}
    bottom of the screen and can never be reached. Cap the panel at the
    viewport height under the header and let it scroll internally. */
 .mobile-menu{max-height:calc(100vh - 57px);max-height:calc(100dvh - 57px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* Readability floor (Dec 8, 2026): Brian: "the font is too small typically
+   even with blog posts, just very thin and hard to read sometimes."
+   Measured before this block (390px render): analysis .body-text ran
+   13-15px at weight 300, table headers 9px, meta/labels 9-12px, and the
+   muted --txt3 (#6b8076, now #819a8c above) sat at 4.23:1 on #0d1a14.
+   Floors enforced here: body prose >=17px at weight >=400, secondary
+   labels >=13px, dense in-component labels >=12px, nothing under 12px,
+   table headers 13px, muted text AA on the dark surfaces. This file
+   loads last on every inner page (and on the Worker account/portal
+   chrome), so these rules win over each page's own inline styles. */
+
+/* prose: bigger and no more 300-weight body copy */
+.body-text{font-size:17px!important;font-weight:400!important}
+.hero-sub{font-size:17px!important;font-weight:400!important}
+.callout-text{font-size:16px!important;font-weight:400!important}
+.mtl-out{font-size:15px!important;font-weight:400!important}
+.cta-strip p{font-size:16px!important}
+.model-sales-copy{font-size:16px!important}
+.faq-item p{font-size:17px!important}
+.tool-line{font-size:15px!important;font-weight:400!important}
+.h2h-rationale{font-size:14px!important}
+.ks-note{font-size:14px!important}
+
+/* secondary text and labels: 13px floor */
+.eyebrow,.meta,.hero-meta,.top-bar-label,.top-bar-link,.callout-label,.cliff-label,.archive-card-meta,.archive-card-link,.tkmeta,.live-note,.foot-rg,.ks-cap,.src,.note,.psearch-none,small{font-size:13px!important}
+figcaption{font-size:13px!important}
+.p-photo figcaption{color:var(--txt2)!important}
+
+/* dense in-component labels: 12px floor, never below */
+.sec-num,.stat-l,.w-label,.w-pct,.mtl-lab,.mtl-tag,.divider-picks,.major-badge,.disclaimer,.foot-note,.toc b{font-size:12px!important}
+.tag-pass,.tag-soft,.tag-fail{font-size:12px!important}
+footer{font-size:12px!important}
+
+/* tables: headers were 9-10px */
+th{font-size:13px!important}
+@media(max-width:640px){.holes-table{font-size:13px!important}}
+
+/* nav and buttons that sat at 12px */
+.nav-link,.nav-cta{font-size:13px!important}
+.btn-model,.cliff-btn,.cta-strip a{font-size:13px!important}
+
+/* footer column headings were 10px at weight 400 */
+.foot-cols h3{font-size:13px!important;font-weight:600!important}
