@@ -668,6 +668,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://strokesedge.com/the-approach-shot-the-sentry-2027</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://strokesedge.com/the-approach-shot-pebble-beach-pro-am-2027</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://strokesedge.com/the-approach-shot-grant-thornton-invitational-2026</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -1746,6 +1758,24 @@
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://strokesedge.com/course-pga-west-stadium</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://strokesedge.com/course-pga-west-nicklaus-tournament</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://strokesedge.com/course-la-quinta-country-club</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://strokesedge.com/grant-thornton-invitational-2026-picks-best-bets-tiburon</loc>
     <lastmod>2026-12-08</lastmod>

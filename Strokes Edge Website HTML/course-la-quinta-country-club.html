@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<title>La Quinta Country Club Guide | StrokesEdge</title>
+<meta name="description" content="La Quinta Country Club guide: Lawrence Hughes's 1959 par 72 at 7,060 yards, the oldest host in The American Express rotation, and where the low rounds live.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/course-la-quinta-country-club">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://strokesedge.com/course-la-quinta-country-club">
+<meta property="og:title" content="La Quinta Country Club Guide | StrokesEdge">
+<meta property="og:description" content="La Quinta Country Club guide: Lawrence Hughes's 1959 par 72 at 7,060 yards, the oldest host in The American Express rotation, and where the low rounds live.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta property="og:site_name" content="StrokesEdge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Quinta Country Club Guide | StrokesEdge">
+<meta name="twitter:description" content="La Quinta Country Club guide: the 1959 Lawrence Hughes par 72 that has hosted The American Express more than 50 times, more than any other course.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--blue:#4a9eff;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076;}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.6}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:.08em;color:var(--txt);text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;transition:all .2s;white-space:nowrap}
+.nav-cta:hover{background:rgba(0,230,118,.12)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:201}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem;max-height:80vh;overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2);transition:color .2s;display:block}
+.mobile-menu a:hover{color:var(--txt)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+.breadcrumb{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:6.5rem 1.5rem 0;font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em}
+.breadcrumb a{color:var(--txt3);text-decoration:none;transition:color .2s}
+.breadcrumb a:hover{color:var(--g)}
+.breadcrumb span{margin:0 8px;color:var(--txt3)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:2}
+.hero{padding:2rem 0 3rem}
+.course-tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1.25rem;background:rgba(0,230,118,.07);border:1px solid var(--bdr);border-radius:2px;padding:5px 12px}
+.course-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--g)}
+h1.hero-title{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(52px,10vw,90px);line-height:.92;letter-spacing:.03em;margin-bottom:.75rem;opacity:0;animation:up .7s .1s forwards}
+h1.hero-title span{color:var(--g);display:block}
+.hero-meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:up .7s .2s forwards}
+.hero-sub{font-size:16px;color:var(--txt2);line-height:1.85;max-width:620px;opacity:0;animation:up .7s .3s forwards;margin-bottom:2rem}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.facts-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin-bottom:3rem}
+.fact{background:var(--bg2);padding:1.25rem 1rem;text-align:center}
+.fact-n{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:32px;color:var(--g);line-height:1;margin-bottom:4px;letter-spacing:.03em}
+.fact-l{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt2);letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.divider{height:1px;background:var(--bdr2);margin:3rem 0}
+.sec-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--g);letter-spacing:.12em;margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.sec-num::after{content:'';height:1px;width:40px;background:var(--bdr)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:.04em;margin-bottom:1rem}
+h2 span{color:var(--g)}
+.body-text{font-size:15px;color:var(--txt2);line-height:1.85;margin-bottom:1.5rem}
+.body-text strong{color:var(--txt);font-weight:400}
+.stat-bars{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.stat-bar-row{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem 1.25rem;transition:border-color .2s}
+.stat-bar-row:hover{border-color:var(--bdr)}
+.stat-bar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.stat-bar-name{font-size:14px;color:var(--txt);font-weight:400}
+.stat-bar-rank{font-family:'DM Mono',monospace;font-size:10px;color:var(--g);letter-spacing:.08em}
+.stat-bar-track{height:4px;background:var(--bg2);border-radius:2px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:2px;background:var(--g)}
+.stat-bar-row.fade .stat-bar-fill{background:var(--r)}
+.stat-bar-note{font-size:12px;color:var(--txt3);margin-top:.5rem;line-height:1.5}
+.callout{background:var(--sur);border:1px solid var(--bdr);border-radius:4px;padding:1.75rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.callout::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--g)}
+.callout.red::before{background:var(--r)}
+.callout.note::before{background:var(--y)}
+.callout-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--g);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.callout.red .callout-label{color:var(--r)}
+.callout.note .callout-label{color:var(--y)}
+.callout-text{font-size:14px;color:var(--txt);line-height:1.75}
+.dna-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem}
+.dna-card{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem;transition:border-color .2s}
+.dna-card:hover{border-color:var(--bdr)}
+.dna-card.must{border-color:var(--g2)}
+.dna-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.dna-val{font-size:20px;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;color:var(--txt);letter-spacing:.03em;line-height:1;margin-bottom:4px}
+.dna-desc{font-size:12px;color:var(--txt2);line-height:1.5}
+.tips{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.tip{display:grid;grid-template-columns:36px 1fr;gap:1rem;align-items:start;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem;transition:border-color .2s}
+.tip:hover{border-color:var(--bdr)}
+.tip-num{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:28px;color:var(--g3);line-height:1;letter-spacing:.04em}
+.tip-title{font-size:14px;color:var(--txt);font-weight:400;margin-bottom:4px}
+.tip-body{font-size:13px;color:var(--txt2);line-height:1.65}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:3rem 2rem;text-align:center;margin:3rem 0;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:50%;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.cta-title{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,5vw,48px);letter-spacing:.04em;line-height:1;margin-bottom:.75rem;color:var(--txt)}
+.cta-title span{color:var(--g)}
+.cta-sub{font-size:15px;color:var(--txt2);max-width:420px;margin:0 auto 2rem;line-height:1.75}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-block;padding:13px 32px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:all .2s}
+.btn-primary:hover{background:#33ff94;transform:translateY(-2px)}
+.btn-ghost{display:inline-block;padding:13px 32px;border:1px solid var(--bdr2);color:var(--txt2);font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:all .2s}
+.btn-ghost:hover{border-color:var(--bdr);color:var(--txt)}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:3rem}
+.related-card{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem;text-decoration:none;transition:all .2s;display:block}
+.related-card:hover{border-color:var(--bdr);transform:translateY(-2px)}
+.related-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--g);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.related-title{font-size:15px;color:var(--txt);font-weight:400;margin-bottom:4px}
+.related-desc{font-size:12px;color:var(--txt2);line-height:1.5}
+footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-note{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3)}
+@media(max-width:640px){
+  h1.hero-title{font-size:clamp(46px,14vw,68px)}
+  .dna-grid{grid-template-columns:1fr}
+  .related{grid-template-columns:1fr}
+  .facts-bar{grid-template-columns:repeat(3,1fr)}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+}
+.substack-nudge{display:flex;align-items:center;justify-content:center;gap:2rem;background:rgba(0,230,118,.06);border-top:1px solid rgba(0,230,118,.2);border-bottom:1px solid rgba(0,230,118,.2);padding:1.1rem 1.5rem;position:relative;z-index:2;text-align:center;flex-wrap:wrap}
+.substack-nudge-text{font-family:'DM Mono',monospace;font-size:12px;color:var(--txt2);letter-spacing:.04em;line-height:1.6}
+.substack-nudge-text strong{color:var(--g);font-weight:500}
+.substack-nudge-link{font-family:'DM Mono',monospace;font-size:11px;padding:9px 24px;background:var(--g);color:#031008;text-decoration:none;border-radius:2px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:all .2s;flex-shrink:0;display:inline-block}
+.substack-nudge-link:hover{background:#33ff94;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,230,118,.25)}
+@media(max-width:640px){.substack-nudge{flex-direction:column;align-items:center;gap:1rem;padding:1.25rem 1.5rem}.substack-nudge-text{text-align:center}.substack-nudge-link{width:100%;text-align:center;padding:12px 24px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261117">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "La Quinta Country Club Guide", "description": "La Quinta Country Club guide: Lawrence Hughes's 1959 par 72 at 7,060 yards, the oldest host in The American Express rotation, and where the low rounds live.", "url": "https://strokesedge.com/course-la-quinta-country-club", "mainEntityOfPage": "https://strokesedge.com/course-la-quinta-country-club", "author": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}, "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}}
+</script>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="courses" class="nav-link active">Courses</a>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="players" class="nav-link">Players</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="courses" class="active">Courses</a>
+  <a href="picks">Live Tracker</a>
+  <a href="players">Players</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">StrokesEdge</a>
+  <span>›</span>
+  <a href="courses.html">Course Guides</a>
+  <span>›</span>
+  La Quinta Country Club, La Quinta
+</div>
+
+<div class="substack-nudge">
+  <div class="substack-nudge-text">Get the picks that go with this guide. <strong>Full model rankings, value screen, best bets</strong>, free on Substack.</div>
+  <a href="https://strokesedge.substack.com" class="substack-nudge-link" target="_blank" rel="noopener" data-signup>Get the picks →</a>
+</div>
+
+<div class="wrap">
+
+<section class="hero">
+  <div class="course-tag"><div class="course-tag-dot"></div>Course Guide · 2027 The American Express</div>
+  <h1 class="hero-title">La Quinta<span>Country Club.</span></h1>
+  <div class="hero-meta">La Quinta Country Club · La Quinta, California · Par 72 · 7,060 yards · Host: The American Express (Jan 21-24)</div>
+  <p class="hero-sub">La Quinta Country Club opened in 1959 beneath the Santa Rosa Mountains and first hosted this tournament in 1964. It has hosted the desert event more than 50 times, more than any other course.</p>
+</section>
+
+<div class="facts-bar">
+  <div class="fact"><div class="fact-n">Par 72</div><div class="fact-l">Course<br>Par</div></div>
+  <div class="fact"><div class="fact-n">7,060</div><div class="fact-l">Course<br>Yardage</div></div>
+  <div class="fact"><div class="fact-n">1959</div><div class="fact-l">Opened<br>Lawrence Hughes</div></div>
+  <div class="fact"><div class="fact-n">1964</div><div class="fact-l">First hosted<br>the event</div></div>
+  <div class="fact"><div class="fact-n">50+</div><div class="fact-l">Editions<br>hosted</div></div>
+  <div class="fact"><div class="fact-n">Private</div><div class="fact-l">Member-owned<br>club</div></div>
+</div>
+
+<div class="divider"></div>
+
+<section>
+  <div class="sec-num">01 — Course Fingerprint</div>
+  <h2>Old desert golf, <span>still on the schedule.</span></h2>
+  <p class="body-text">Lawrence M. Hughes designed La Quinta Country Club, which opened in 1959. Bing Crosby and Bob Hope played in the inaugural round, and President Dwight D. Eisenhower dedicated the club in 1960. It is a member-owned private club on a compact, walkable site of about 130 acres beneath the Santa Rosa Mountains.</p>
+  <p class="body-text">The golf is traditional parkland: narrow, tree-lined fairways and small greens, where a run-up shot is still an option. Damian Pascuzzo renovated the course in 1999.</p>
+  <div class="callout note">
+    <div class="callout-label">Where the low rounds live</div>
+    <div class="callout-text">The scoring shows up here most years. In the 2026 edition, Andrew Putnam shot 60 at La Quinta Country Club in the first round, and Scottie Scheffler opened his win with a 63 on this course.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="sec-num">02 — The Character</div>
+  <h2>Small greens, <span>narrow corridors.</span></h2>
+  <div class="tips">
+    <div class="tip"><div class="tip-num">01</div><div>
+      <div class="tip-title">Tree-lined fairways</div>
+      <div class="tip-body">Narrow, tree-lined fairways put position ahead of distance off the tee. The course asks for the ball to be placed, not just hit.</div>
+    </div></div>
+    <div class="tip"><div class="tip-num">02</div><div>
+      <div class="tip-title">Small greens</div>
+      <div class="tip-body">The greens are small by modern tour standards, so approach proximity decides the birdie count. Misses leave short chips with room to run the ball up.</div>
+    </div></div>
+    <div class="tip"><div class="tip-num">03</div><div>
+      <div class="tip-title">The ground game</div>
+      <div class="tip-body">The greens accept run-up shots, a skill the modern tour rarely asks for. On a compact 130-acre site, the course rewards the shot played along the ground.</div>
+    </div></div>
+    <div class="tip"><div class="tip-num">04</div><div>
+      <div class="tip-title">Records since 1964</div>
+      <div class="tip-body">Charlie Sifford set the course competition record with a 66 in the first round here in 1964, the club's first year hosting the event. The low scoring has not stopped: Putnam's 60 came in 2026.</div>
+    </div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="sec-num">03 — The American Express Here</div>
+  <h2>The rotation's <span>constant.</span></h2>
+  <p class="body-text">La Quinta Country Club is the rotation's constant. Every professional plays it once in the first three days, and its tree-lined holes have been part of this event, under its various names, since 1964.</p>
+  <div class="dna-grid">
+    <div class="dna-card must">
+      <div class="dna-label">Defending champion</div>
+      <div class="dna-val">Scheffler</div>
+      <div class="dna-desc">Won the 2026 edition at 27 under par, opening with a 63 on this course.</div>
+    </div>
+    <div class="dna-card">
+      <div class="dna-label">Rotation role</div>
+      <div class="dna-val">One round</div>
+      <div class="dna-desc">Played once by every professional across the first three days, with an amateur partner.</div>
+    </div>
+    <div class="dna-card">
+      <div class="dna-label">The cut</div>
+      <div class="dna-val">Low 65 and ties</div>
+      <div class="dna-desc">After 54 holes the field moves to the Stadium Course for the Sunday final round.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="sec-num">04 — The Rotation</div>
+  <h2>In and out for decades, <span>full-time since 2010.</span></h2>
+  <p class="body-text">The club first hosted the tournament in 1964, when it was the Palm Springs Golf Classic, and moved in and out of the rotation for decades. It returned full-time in 2010, replacing Bermuda Dunes, and has sat out only one edition since, the COVID-protocol event in 2021. Its 50-plus appearances are the most of any course in the event's history.</p>
+  <p class="body-text">The companion guides cover the <a href="course-pga-west-stadium.html">Stadium Course</a> and the <a href="course-pga-west-nicklaus-tournament.html">Nicklaus Tournament Course</a> at PGA West. The week's full analysis will be published on the <a href="analysis.html">analysis page</a> when the field is set.</p>
+</section>
+
+<div class="divider"></div>
+
+<div class="cta-box">
+  <h2 class="cta-title">Get the full <span>American Express</span> breakdown.</h2>
+  <p class="cta-sub">Full pick card, value screen, fades, and course fit rankings, delivered before the first tee shot every week.</p>
+  <div class="cta-btns">
+    <a href="https://strokesedge.substack.com" class="btn-primary" target="_blank" data-signup>Subscribe on Substack →</a>
+    <a href="picks.html" class="btn-ghost">See the pick tracker</a>
+  </div>
+</div>
+
+<section>
+  <div class="sec-num">More from StrokesEdge</div>
+  <h2>Keep <span>reading.</span></h2>
+  <div class="related">
+    <a href="analysis.html" class="related-card">
+      <div class="related-label">Analysis</div>
+      <div class="related-title">The American Express Analysis</div>
+      <div class="related-desc">Model rankings, picks and fades for the current event, updated weekly on the analysis page.</div>
+    </a>
+    <a href="course-pga-west-stadium.html" class="related-card">
+      <div class="related-label">Course Guide</div>
+      <div class="related-title">Stadium Course</div>
+      <div class="related-desc">Pete Dye's 1986 PGA West test, with the Alcatraz island 17th and the Sunday final round.</div>
+    </a>
+    <a href="course-pga-west-nicklaus-tournament.html" class="related-card">
+      <div class="related-label">Course Guide</div>
+      <div class="related-title">Nicklaus Tournament Course</div>
+      <div class="related-desc">Jack Nicklaus's 1987 PGA West layout, with two island greens and one double green.</div>
+    </a>
+    <a href="methodology.html" class="related-card">
+      <div class="related-label">Methodology</div>
+      <div class="related-title">How the model works</div>
+      <div class="related-desc">The three-step framework behind every pick: course profiling, player screening, and value screening.</div>
+    </a>
+  </div>
+</section>
+
+<!--RELATED-LINKS-->
+
+<style>.se-more{margin:2.5rem 0 3rem}.se-more h2{font:700 20px/1.2 'Archivo',sans-serif;margin:0 0 1rem;color:var(--txt)}.se-more div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.se-more a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:16px 18px}.se-more a:hover{border-color:var(--bdr)}.se-more small{display:block;font:400 10px/1.3 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:6px}.se-more strong{display:block;font:600 16px/1.3 'Outfit',sans-serif;color:var(--txt)}</style><section class="se-more"><h2>Keep reading</h2><div><a href="course-pga-west-stadium.html"><small>Course Guide</small><strong>Stadium Course at PGA West</strong></a><a href="course-pga-west-nicklaus-tournament.html"><small>Course Guide</small><strong>Nicklaus Tournament Course at PGA West</strong></a><a href="pga-tour-betting-guide.html"><small>Guide</small><strong>PGA Tour betting guide</strong></a><a href="each-way-golf-betting-explained.html"><small>Guide</small><strong>Each-way betting explained</strong></a><a href="golf-matchup-bets-explained.html"><small>Guide</small><strong>Matchup bets explained</strong></a></div></section>
+<!--/RELATED-LINKS-->
+</div>
+
+<footer>
+  <div class="foot-logo">Strokes<span>Edge</span></div>
+  <div class="foot-note">Not financial advice. Gamble responsibly.</div>
+<div class="foot-note"><a href="membership.html" style="color:var(--g)">StrokesEdge Membership</a></div>
+<div class="foot-note"><a href="proof.html" style="color:var(--g)">StrokesEdge Proof</a></div>
+<div class="foot-note"><a href="players.html" style="color:var(--g)">StrokesEdge Players</a></div>
+<p class="se-rg"><strong style="color:var(--txt2);font-weight:400">21+ only.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help. <a href="privacy.html">Privacy</a> and <a href="terms.html">Terms</a>.</p></footer>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){
+  hbg.addEventListener('click',function(e){
+    e.stopPropagation();
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+  });
+  document.addEventListener('click',function(e){
+    if(!hbg.contains(e.target)&&!mob.contains(e.target)){
+      hbg.classList.remove('open');
+      mob.classList.remove('open');
+    }
+  });
+}
+</script>
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
