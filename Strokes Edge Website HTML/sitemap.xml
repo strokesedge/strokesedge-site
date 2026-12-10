@@ -1752,12 +1752,18 @@
     <loc>https://strokesedge.com/player-will-zalatoris</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
-  <url>
-    <loc>https://strokesedge.com/course-tiburon</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url>
+
+    <loc>https://strokesedge.com/course-tiburon</loc>
+
+    <lastmod>2026-12-08</lastmod>
+
+    <changefreq>yearly</changefreq>
+
+    <priority>0.8</priority>
+
+  </url>
+
   <url>
     <loc>https://strokesedge.com/course-pga-west-stadium</loc>
     <lastmod>2026-12-09</lastmod>
@@ -1779,6 +1785,13 @@
   <url>
     <loc>https://strokesedge.com/grant-thornton-invitational-2026-picks-best-bets-tiburon</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://strokesedge.com/pga-tour-2027-schedule</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

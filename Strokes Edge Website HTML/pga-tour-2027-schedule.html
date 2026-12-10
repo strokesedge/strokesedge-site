@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 PGA Tour Schedule: Dates, Courses and Changes</title>
+<meta name="description" content="2027 PGA Tour schedule: all 36 events with dates and courses, the majors and Signature Events, and the changes, with no Hawaii and The Sentry at Torrey Pines.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/pga-tour-2027-schedule">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://strokesedge.com/pga-tour-2027-schedule">
+<meta property="og:title" content="2027 PGA Tour Schedule: Dates, Courses and Changes">
+<meta property="og:description" content="2027 PGA Tour schedule: all 36 events with dates and courses, the majors and Signature Events, and the changes, with no Hawaii and The Sentry at Torrey Pines.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="2027 PGA Tour Schedule: Dates, Courses and Changes">
+<meta name="twitter:description" content="2027 PGA Tour schedule: all 36 events with dates and courses, the majors and Signature Events, and the changes, with no Hawaii and The Sentry at Torrey Pines.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "2027 PGA Tour Schedule: Dates, Courses and Changes", "description": "2027 PGA Tour schedule: all 36 events with dates and courses, the majors and Signature Events, and the changes, with no Hawaii and The Sentry at Torrey Pines.", "url": "https://strokesedge.com/pga-tour-2027-schedule", "mainEntityOfPage": "https://strokesedge.com/pga-tour-2027-schedule", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://strokesedge.com/og-image.png", "author": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}, "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": {"@type": "ImageObject", "url": "https://strokesedge.com/favicon-512x512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://strokesedge.com/"}, {"@type": "ListItem", "position": 2, "name": "2027 PGA Tour Schedule", "item": "https://strokesedge.com/pga-tour-2027-schedule"}]}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,0.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:0.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 3rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:.03em;margin-bottom:1.25rem}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:var(--txt2);line-height:1.75;margin-bottom:2rem;max-width:680px}
+.meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2.5rem}
+.toc{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:3rem}
+.toc b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400}
+.toc ol{margin:.6rem 0 0 1.2rem;font-size:14px}
+.toc a{color:var(--txt2);text-decoration:none}
+.toc a:hover{color:var(--g)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;line-height:1.05;margin:3rem 0 1rem;color:var(--txt)}
+h3{font-size:17px;font-weight:400;color:var(--txt);margin:1.75rem 0 .5rem}
+p{font-size:17px;color:var(--txt2);margin-bottom:1.1rem}
+p strong,li strong{color:var(--txt);font-weight:400}
+ul,ol{margin:0 0 1.25rem 1.3rem;color:var(--txt2);font-size:16px}
+li{margin-bottom:.45rem}
+a{color:var(--g)}
+.callout{background:rgba(0,230,118,.05);border-left:2px solid var(--g);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 3px 3px 0}
+.callout p{margin:0;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:15px}
+th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bdr2)}
+th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:400}
+td{color:var(--txt2)}
+td:first-child{color:var(--txt)}
+.tablewrap{overflow-x:auto}
+.faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
+.faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--g);font-family:'DM Mono',monospace}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item p{margin-top:.7rem;font-size:15px}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem 2rem;text-align:center;margin:3.5rem 0 1rem}
+.cta-box h2{margin:0 0 .75rem}
+.cta-box p{max-width:480px;margin:0 auto 1.5rem}
+.btn{display:inline-block;padding:13px 30px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;margin:.25rem}
+.btn:hover{background:#33ff94}
+.btn.ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.4rem 1.5rem;font-size:20px;color:var(--txt)}
+.tas-hero{width:100%;height:auto;border-radius:6px;margin:1.5rem 0 .5rem;border:1px solid var(--bdr2)}
+.related a:hover{border-color:var(--bdr)}
+.related small{display:block;font-size:12px;color:var(--txt2);margin-top:.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0 2rem}
+.stat-row div{background:var(--bg2);padding:1.25rem .75rem;text-align:center}
+.stat-row b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:34px;font-weight:400;letter-spacing:.03em;line-height:1;color:var(--g)}
+.stat-row b.neg{color:var(--r)}
+.stat-row span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2)}
+.chart{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem;margin:1rem 0 2rem}
+.chart svg{width:100%;height:auto;display:block}
+.foot-wrap{position:relative;z-index:2;border-top:1px solid var(--bdr2);max-width:1200px;margin:2rem auto 0;padding:2.5rem 1.5rem 2rem}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-cols h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400;margin:0 0 .9rem}
+.foot-cols a{display:block;font-size:13px;color:var(--txt2);text-decoration:none;padding:.2rem 0}
+.foot-cols a:hover{color:var(--txt)}
+.foot-blurb{font-size:13px;color:var(--txt2);line-height:1.7;max-width:320px;margin:.8rem 0 0}
+.foot-rg{border-top:1px solid var(--bdr2);padding-top:1.25rem;font-size:12px;color:var(--txt3);line-height:1.7;margin:0}
+.foot-rg strong{color:var(--txt2);font-weight:400}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:900px){.foot-cols{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.foot-cols{grid-template-columns:1fr}main{padding-top:6.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* long-form prose (Dec 8, 2026 readability pass) */
+main p{font-size:18px;line-height:1.78}
+main li{font-size:17px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261117">
+<style>
+.lede{font-size:20px}
+.lede::first-letter{font-family:'Archivo',sans-serif;font-weight:800;font-size:3.1em;float:left;line-height:.82;padding:.06em .12em 0 0;color:var(--g)}
+.tas-figure{margin:2.25rem 0}
+.tas-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--bdr2)}
+.tas-figure figcaption{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--txt3);margin-top:.55rem;line-height:1.6}
+.pullquote{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(24px,3.4vw,32px);line-height:1.35;color:var(--txt);border-left:2px solid var(--g);padding:.25rem 0 .25rem 1.5rem;margin:2.25rem 0}
+
+.tag{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);border:1px solid var(--bdr);border-radius:2px;padding:2px 6px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.sched td strong{color:var(--txt);font-weight:500}
+@media(max-width:640px){.sched{font-size:13px}.sched th,.sched td{padding:.55rem .5rem}}
+</style></head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="players" class="nav-link">Players</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="courses">Courses</a>
+  <a href="picks">Live Tracker</a>
+  <a href="players">Players</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+</div>
+<main>
+
+<div class="eyebrow">Season Primer · 2027</div>
+<h1>2027 PGA Tour Schedule</h1>
+<p class="lede">The 2027 PGA Tour schedule is the last of its kind: 36 events from La Quinta in January to East Lake in August, played under the format the Tour has run for two decades, one year before the calendar splits into a Championship Series and a Challenger Series. It is also a schedule with real surgery in it. Hawaii is gone. The Sentry has moved to Torrey Pines. The Florida swing has been reordered around THE PLAYERS. This primer walks through what changed, then lists every event with its dates, course, location and FedExCup points.</p>
+<div class="meta">December 9, 2026 · Season primer</div>
+
+<div class="stat-row">
+<div><b>36</b><span>Events through the TOUR Championship</span></div>
+<div><b>4</b><span>Major championships</span></div>
+<div><b>8</b><span>Signature Events</span></div>
+<div><b>3</b><span>FedExCup Playoff events</span></div>
+</div>
+
+<div class="toc"><b>On this page</b>
+<ol>
+<li><a href="#changes">What changed in 2027</a></li>
+<li><a href="#schedule">The full 2027 PGA Tour schedule</a></li>
+<li><a href="#majors">The majors</a></li>
+<li><a href="#signature">The Signature Events</a></li>
+<li><a href="#flow">How the 2027 PGA Tour schedule flows</a></li>
+</ol>
+</div>
+
+<h2 id="changes">What changed in 2027</h2>
+<p>The PGA Tour published this schedule on August 26, 2026, and the headline is subtraction as much as addition. Familiar stops are gone, two events have swapped places around THE PLAYERS, and the season starts in a different state for the first time in decades. The changes that matter:</p>
+<ul>
+<li><strong>The season opens in California, not Hawaii.</strong> The American Express opens the year across three La Quinta courses, the <a href="course-pga-west-stadium">PGA West Stadium Course</a>, the <a href="course-pga-west-nicklaus-tournament">PGA West Nicklaus Tournament Course</a> and <a href="course-la-quinta-country-club">La Quinta Country Club</a>, with rounds from January 21 to 24. It is the first of three straight California events. There is no Hawaii stop at all: The Sentry's Kapalua home and the Sony Open are both off the schedule. The Kapalua event was canceled in 2026 after Maui's water crisis, and the Tour did not bring Hawaii back for 2027.</li>
+<li><strong>The Sentry moves to Torrey Pines.</strong> The name lands on San Diego's municipal courses, January 27 to 30, as a full-field event with the only Saturday finish on the Tour. Our explainer on <a href="the-approach-shot-the-sentry-2027">The Sentry 2027 and the move to Torrey Pines</a> covers how the winners' tournament became a full-field stop.</li>
+<li><strong>The Farmers Insurance Open is gone.</strong> Farmers let its title deal at Torrey Pines expire after 2026, and its slot on the calendar is the one The Sentry now occupies.</li>
+<li><strong>The Florida swing is reordered.</strong> The Cadillac Championship moves to March 4 to 7 at Trump National Doral's Blue Monster course, the week before THE PLAYERS. The Arnold Palmer Invitational moves the other way, to March 18 to 21, the week after THE PLAYERS. The Valspar Championship leaves March entirely and moves to May 6 to 9, in the slot before the Truist Championship. One more structural note: none of the eight Signature Events fall in consecutive weeks in 2027.</li>
+<li><strong>One new event: the Sompo Championship.</strong> It debuts July 29 to August 1 at Silverado Resort's North Course in Napa, California, as the penultimate event of the regular season. Silverado previously hosted a Tour event from 2014 to 2025.</li>
+<li><strong>Pebble Beach hosts twice.</strong> The AT&amp;T Pebble Beach Pro-Am runs February 4 to 7, and the U.S. Open follows on the same ground from June 17 to 20. Our <a href="the-approach-shot-pebble-beach-pro-am-2027">AT&amp;T Pebble Beach Pro-Am 2027 explainer</a> breaks down the February edition.</li>
+<li><strong>The majors go to showcase venues.</strong> The PGA Championship is played at PGA Frisco in Texas, and The Open returns to the Old Course at St Andrews. Details are in the majors section below.</li>
+<li><strong>The BMW Championship moves to Liberty National.</strong> The second Playoff event shifts to Jersey City, New Jersey, August 19 to 22. Liberty National hosted the 2017 Presidents Cup and last held a FedExCup Playoffs event in 2019.</li>
+<li><strong>Two more events come off:</strong> the Puerto Rico Open and the Rocket Classic in Detroit are not on the 2027 schedule.</li>
+<li><strong>2027 is the last season under the current format.</strong> From 2028, the Tour splits its calendar into the PGA Tour Championship Series and the PGA Tour Challenger Series. The Tour has said eligibility details for the two series will follow; 2027 is the farewell run for the single-schedule model.</li>
+</ul>
+
+<h2 id="schedule">The full 2027 PGA Tour schedule</h2>
+<p>All 36 events in order, with tournament round dates, courses and locations as published by the PGA Tour. Points are the FedExCup points awarded to the winner. The Tour has not announced the 2027 FedExCup Fall schedule yet, so this table runs through the TOUR Championship at East Lake on August 26 to 29. The opposite-field event in Genesis week is listed as TBD, exactly as the Tour lists it.</p>
+<div class="tablewrap">
+<table class="sched">
+<thead><tr><th>Dates</th><th>Tournament</th><th>Course</th><th>Location</th><th>FedExCup Points</th></tr></thead>
+<tbody>
+<tr><td>Jan 21-24</td><td><strong>The American Express</strong></td><td>PGA WEST (Pete Dye Stadium Course, Nicklaus Tournament Course, La Quinta Country Club)</td><td>La Quinta, California</td><td>500</td></tr>
+<tr><td>Jan 27-30</td><td><strong>The Sentry</strong></td><td>Torrey Pines Golf Course (South Course, North Course)</td><td>San Diego, California</td><td>500</td></tr>
+<tr><td>Feb 4-7</td><td><strong>AT&amp;T Pebble Beach Pro-Am</strong><span class="tag">Signature Event</span></td><td>Pebble Beach Golf Links, Spyglass Hill Golf Course</td><td>Pebble Beach, California</td><td>700</td></tr>
+<tr><td>Feb 11-14</td><td><strong>WM Phoenix Open</strong></td><td>TPC Scottsdale (Stadium Course)</td><td>Scottsdale, Arizona</td><td>500</td></tr>
+<tr><td>Feb 18-21</td><td><strong>The Genesis Invitational</strong><span class="tag">Signature Event</span></td><td>The Riviera Country Club</td><td>Pacific Palisades, California</td><td>700</td></tr>
+<tr><td>Feb 18-21</td><td><strong>TBD</strong></td><td>TBD</td><td>TBD</td><td>300</td></tr>
+<tr><td>Feb 25-28</td><td><strong>Cognizant Classic in The Palm Beaches</strong></td><td>PGA National Resort (The Champion Course)</td><td>Palm Beach Gardens, Florida</td><td>500</td></tr>
+<tr><td>Mar 4-7</td><td><strong>Cadillac Championship</strong><span class="tag">Signature Event</span></td><td>Trump National Doral (Blue Monster)</td><td>Miami, Florida</td><td>700</td></tr>
+<tr><td>Mar 11-14</td><td><strong>THE PLAYERS Championship</strong><span class="tag">Flagship</span></td><td>TPC Sawgrass (THE PLAYERS Stadium Course)</td><td>Ponte Vedra Beach, Florida</td><td>750</td></tr>
+<tr><td>Mar 18-21</td><td><strong>Arnold Palmer Invitational presented by Mastercard</strong><span class="tag">Signature Event</span></td><td>Arnold Palmer's Bay Hill Club &amp; Lodge</td><td>Orlando, Florida</td><td>700</td></tr>
+<tr><td>Mar 25-28</td><td><strong>Texas Children's Houston Open</strong></td><td>Memorial Park Golf Course</td><td>Houston, Texas</td><td>500</td></tr>
+<tr><td>Apr 1-4</td><td><strong>Valero Texas Open</strong></td><td>TPC San Antonio (Oaks Course)</td><td>San Antonio, Texas</td><td>500</td></tr>
+<tr><td>Apr 8-11</td><td><strong>Masters Tournament</strong><span class="tag">Major</span></td><td>Augusta National Golf Club</td><td>Augusta, Georgia</td><td>750</td></tr>
+<tr><td>Apr 15-18</td><td><strong>RBC Heritage</strong><span class="tag">Signature Event</span></td><td>Harbour Town Golf Links</td><td>Hilton Head Island, South Carolina</td><td>700</td></tr>
+<tr><td>Apr 22-25</td><td><strong>Zurich Classic of New Orleans</strong></td><td>TPC Louisiana</td><td>Avondale, Louisiana</td><td>400</td></tr>
+<tr><td>Apr 29-May 2</td><td><strong>THE CJ CUP Byron Nelson</strong></td><td>TPC Craig Ranch</td><td>McKinney, Texas</td><td>500</td></tr>
+<tr><td>May 6-9</td><td><strong>Valspar Championship</strong></td><td>Innisbrook Resort (Copperhead Course)</td><td>Palm Harbor, Florida</td><td>500</td></tr>
+<tr><td>May 13-16</td><td><strong>Truist Championship</strong><span class="tag">Signature Event</span></td><td>Quail Hollow Club</td><td>Charlotte, North Carolina</td><td>700</td></tr>
+<tr><td>May 13-16</td><td><strong>ONEflight Myrtle Beach Classic</strong></td><td>Dunes Golf and Beach Club</td><td>Myrtle Beach, South Carolina</td><td>300</td></tr>
+<tr><td>May 20-23</td><td><strong>PGA Championship</strong><span class="tag">Major</span></td><td>PGA Frisco</td><td>Frisco, Texas</td><td>750</td></tr>
+<tr><td>May 27-30</td><td><strong>Charles Schwab Challenge</strong></td><td>Colonial Country Club</td><td>Fort Worth, Texas</td><td>500</td></tr>
+<tr><td>Jun 3-6</td><td><strong>The Memorial Tournament presented by Workday</strong><span class="tag">Signature Event</span></td><td>Muirfield Village Golf Club</td><td>Dublin, Ohio</td><td>700</td></tr>
+<tr><td>Jun 10-13</td><td><strong>RBC Canadian Open</strong></td><td>TPC Toronto at Osprey Valley (North Course)</td><td>Caledon, Ontario, Canada</td><td>500</td></tr>
+<tr><td>Jun 17-20</td><td><strong>U.S. Open</strong><span class="tag">Major</span></td><td>Pebble Beach Golf Links</td><td>Pebble Beach, California</td><td>750</td></tr>
+<tr><td>Jun 24-27</td><td><strong>Travelers Championship</strong><span class="tag">Signature Event</span></td><td>TPC River Highlands</td><td>Cromwell, Connecticut</td><td>700</td></tr>
+<tr><td>Jul 1-4</td><td><strong>John Deere Classic</strong></td><td>TPC Deere Run</td><td>Silvis, Illinois</td><td>500</td></tr>
+<tr><td>Jul 8-11</td><td><strong>Genesis Scottish Open</strong></td><td>The Renaissance Club</td><td>North Berwick, Scotland</td><td>500</td></tr>
+<tr><td>Jul 8-11</td><td><strong>ISCO Championship</strong></td><td>Hurstbourne Country Club</td><td>Louisville, Kentucky</td><td>300</td></tr>
+<tr><td>Jul 15-18</td><td><strong>The Open Championship</strong><span class="tag">Major</span></td><td>St Andrews Links (Old Course)</td><td>Fife, Scotland</td><td>750</td></tr>
+<tr><td>Jul 15-18</td><td><strong>Corales Puntacana Championship</strong></td><td>Puntacana Resort &amp; Club (Corales Golf Course)</td><td>Punta Cana, Dominican Republic</td><td>300</td></tr>
+<tr><td>Jul 22-25</td><td><strong>3M Open</strong></td><td>TPC Twin Cities</td><td>Blaine, Minnesota</td><td>500</td></tr>
+<tr><td>Jul 29-Aug 1</td><td><strong>Sompo Championship</strong></td><td>Silverado Resort (North Course)</td><td>Napa, California</td><td>500</td></tr>
+<tr><td>Aug 5-8</td><td><strong>GO by Raymond James</strong></td><td>Sedgefield Country Club</td><td>Greensboro, North Carolina</td><td>500</td></tr>
+<tr><td>Aug 12-15</td><td><strong>FedEx St. Jude Championship</strong><span class="tag">Playoffs</span></td><td>TPC Southwind</td><td>Memphis, Tennessee</td><td>750</td></tr>
+<tr><td>Aug 19-22</td><td><strong>BMW Championship</strong><span class="tag">Playoffs</span></td><td>Liberty National Golf Club</td><td>Jersey City, New Jersey</td><td>750</td></tr>
+<tr><td>Aug 26-29</td><td><strong>TOUR Championship</strong><span class="tag">Playoffs</span></td><td>East Lake Golf Club</td><td>Atlanta, Georgia</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Sentry is the only event that does not finish on a Sunday: its final round is played on Saturday, January 30. The PGA Tour's published table leaves the TOUR Championship points cell blank, so it is shown the same way here. Three weeks carry two events each, with an opposite-field tournament running against The Genesis Invitational (the TBD slot), the Truist Championship and The Open.</p>
+
+<h2 id="majors">The majors</h2>
+<p>The PGA Tour majors 2027 lineup pairs the two fixed homes with two showcase venues. Augusta National and the Old Course need no introduction. The interest is in the other two: a first major at the Tour's new Texas headquarters, and a return to Pebble Beach four months after the Pro-Am plays the same course.</p>
+<ul>
+<li><strong>Masters Tournament</strong>, April 8 to 11, Augusta National Golf Club, Augusta, Georgia.</li>
+<li><strong>PGA Championship</strong>, May 20 to 23, PGA Frisco, Frisco, Texas. The championship is played on the Fields Ranch East course at the PGA of America's Frisco headquarters.</li>
+<li><strong>U.S. Open</strong>, June 17 to 20, Pebble Beach Golf Links, Pebble Beach, California. The seventh U.S. Open at Pebble Beach.</li>
+<li><strong>The Open Championship</strong>, July 15 to 18, the Old Course at St Andrews, Fife, Scotland.</li>
+</ul>
+<p>Each major awards 750 FedExCup points to the winner, level with THE PLAYERS and the first two Playoff events, and clear of the 700 on offer at the Signature Events.</p>
+
+<h2 id="signature">The Signature Events</h2>
+<p>The Signature Events 2027 list is the same eight as 2026, with the same structure: limited fields built around the top 50 from the previous season's FedExCup standings, plus in-season qualifiers through the Aon Next 10 and Aon Swing 5, and 700 points to the winner. The three player-hosted events, The Genesis Invitational, the Arnold Palmer Invitational and the Memorial Tournament, keep their 36-hole cut to the top 50 and ties, plus anyone within 10 shots of the lead. The other five play without a cut.</p>
+<ul>
+<li><strong>AT&amp;T Pebble Beach Pro-Am</strong>, February 4 to 7</li>
+<li><strong>The Genesis Invitational</strong>, February 18 to 21</li>
+<li><strong>Cadillac Championship</strong>, March 4 to 7</li>
+<li><strong>Arnold Palmer Invitational presented by Mastercard</strong>, March 18 to 21</li>
+<li><strong>RBC Heritage</strong>, April 15 to 18</li>
+<li><strong>Truist Championship</strong>, May 13 to 16</li>
+<li><strong>The Memorial Tournament presented by Workday</strong>, June 3 to 6</li>
+<li><strong>Travelers Championship</strong>, June 24 to 27</li>
+</ul>
+<p>The spacing is the quiet change. In 2026 the Signature Events twice ran back to back. In 2027, no two are played in consecutive weeks.</p>
+
+<h2 id="flow">How the 2027 PGA Tour schedule flows</h2>
+<p><strong>The West Coast start.</strong> Three California events open the season: The American Express in La Quinta, The Sentry at Torrey Pines and the AT&amp;T Pebble Beach Pro-Am. The WM Phoenix Open follows in Scottsdale, finishing on Super Bowl Sunday, and The Genesis Invitational at Riviera closes the western stretch in mid-February.</p>
+<p><strong>The Florida swing.</strong> The Cognizant Classic starts four straight Florida weeks on February 25, followed by the Cadillac Championship at Doral, THE PLAYERS at TPC Sawgrass and the Arnold Palmer Invitational at Bay Hill. Two Texas events, Houston and the Valero Texas Open, then lead straight into the Masters.</p>
+<p><strong>Spring into summer.</strong> The RBC Heritage follows the Masters, as it always does. May is Texas and majors: the PGA Championship at Frisco sits between the Truist Championship and the Charles Schwab Challenge at Colonial. June runs from the Memorial Tournament through the RBC Canadian Open to the U.S. Open at Pebble Beach and the Travelers Championship. July crosses the Atlantic twice in effect, with the Genesis Scottish Open and The Open in consecutive weeks, then comes home for the 3M Open, the new Sompo Championship and the regular-season finale in Greensboro.</p>
+<p><strong>The Playoffs.</strong> The top 70 players in the FedExCup standings qualify for the Playoffs, which open with the FedEx St. Jude Championship at TPC Southwind, August 12 to 15. The BMW Championship follows at Liberty National, August 19 to 22, and the season ends with the 30-man TOUR Championship at East Lake, August 26 to 29, where the FedExCup champion is crowned. It is the 21st edition of the Playoffs, and the last under this format.</p>
+<p><strong>The fall.</strong> The FedExCup Fall schedule has not been announced. The Tour has said it will be published at a later date, along with the eligibility rules for the 2028 series split.</p>
+<p>StrokesEdge scores every full-field week on this schedule. The current week's model is on the <a href="analysis">analysis page</a>, and the framework behind it, the strokes gained model, the course-fit profiling and the value screen, is laid out in our <a href="methodology">methodology</a>. When a week on this calendar arrives, that is where the work lives.</p>
+
+<div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
+<p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on.</p>
+<a class="btn" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a></div>
+<div class="cta-box"><h2>Get the full model <span style="color:var(--g)">every week.</span></h2>
+<p>Membership covers all 36 events on the 2027 schedule: the weekly workbook and the model rankings, emailed before the first round of every event.</p>
+<a class="btn" href="membership">See membership</a>
+<a class="btn ghost" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free</a></div>
+<h2>Keep reading</h2>
+<div class="related">
+<a href="the-approach-shot-the-sentry-2027">The Sentry 2027, explained<small>The winners' event at Kapalua is gone. The Sentry name moves to Torrey Pines on January 27 to 30, with a full field and the season's only Saturday finish.</small></a>
+<a href="the-approach-shot-pebble-beach-pro-am-2027">AT&amp;T Pebble Beach Pro-Am 2027, explained<small>Eighty professionals, 80 amateurs, two courses and no cut: how the Signature Event version of the Pebble Beach Pro-Am works, four months before the U.S. Open on the same ground.</small></a>
+<a href="methodology">How the StrokesEdge model works<small>Strokes gained modeling, course-fit profiling and value screening: the framework that scores every week on this schedule.</small></a>
+</div>
+<p style="margin-top:2rem;font-size:13px;color:var(--txt3)">Not financial advice. Gamble responsibly.</p>
+</main>
+
+<div class="foot-wrap">
+  <div class="foot-cols">
+    <div><div class="foot-logo">Strokes<span>Edge</span></div><p class="foot-blurb">Quantitative PGA Tour betting analysis. A strokes gained model, course guides and a public bet tracker.</p></div>
+    <div><h3>Site</h3><a href="analysis">Analysis</a><a href="picks">Pick Tracker</a><a href="proof">Proof</a><a href="players">Players</a><a href="courses">Courses</a><a href="methodology">Methodology</a><a href="the-approach-shot">The Approach Shot</a></div>
+    <div><h3>Guides</h3><a href="pga-tour-betting-guide">PGA Tour Betting Guide</a><a href="strokes-gained-explained">Strokes Gained Explained</a><a href="how-to-bet-on-golf">How to Bet on Golf</a><a href="weekly-picks">Weekly Picks</a><a href="golf-odds-calculator">Odds Calculator</a><a href="each-way-calculator">Each-Way Calculator</a><a href="about">About</a><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    <div><h3>Follow</h3><a href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Substack</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X / Twitter</a><a href="membership">Membership</a></div>
+  </div>
+  <p class="foot-rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+</div>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}
+</script>
+
+<script src="se-signup.js?v=20261117" defer></script>
+</body>
+</html>
