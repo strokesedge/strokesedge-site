@@ -121,6 +121,7 @@ import matplotlib
 matplotlib.use("Agg")  # non-interactive backend — required for an unattended/headless script
 import matplotlib.pyplot as plt
 
+import dpwt_model
 from openpyxl import Workbook
 from openpyxl.drawing.image import Image as XLImage
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -206,6 +207,22 @@ FACTOR_CATALOG = {
 # field is the whole field and books do not post it (seen 2026-11-30).
 FINISH_A, FINISH_B = 10, 20
 
+# Defaults captured at import so each event starts from a clean slate. apply_event_overrides() mutates these
+# module globals per event, and one firing can process several events (PGA main, opposite field, DP World Tour).
+_DEFAULT_FACTOR_CATALOG = dict(FACTOR_CATALOG)
+_DEFAULT_FINISH = (FINISH_A, FINISH_B)
+_DEFAULT_SG_BLEND = (SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT)
+
+
+def reset_event_globals() -> None:
+    global SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT, FINISH_A, FINISH_B
+    SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT = _DEFAULT_SG_BLEND
+    FINISH_A, FINISH_B = _DEFAULT_FINISH
+    FACTOR_CATALOG.clear()
+    FACTOR_CATALOG.update(_DEFAULT_FACTOR_CATALOG)
+    TIER_LABELS.clear()
+    TIER_LABELS.update(_DEFAULT_TIER_LABELS)
+
 
 def finish_label(sep: str = " / ") -> str:
     return f"Top {FINISH_A}{sep}Top {FINISH_B}"
@@ -219,6 +236,15 @@ def apply_event_overrides(state: dict) -> None:
       pre_renovation_labels         : relabel course-history and course-fit factors as pre-renovation data.
     Mutates module globals and FACTOR_CATALOG, so call it before build_player_metrics()/workbooks."""
     global SG_BLEND_SKILL_WEIGHT, SG_BLEND_L30_WEIGHT, FINISH_A, FINISH_B
+    reset_event_globals()
+    if state.get("tour") == dpwt_model.TOUR:
+        # DP World Tour: no strokes gained categories exist, so only the factors in dpwt_model are offered,
+        # and a stale previous-week course-fit file must never be used.
+        FACTOR_CATALOG.clear()
+        FACTOR_CATALOG.update(dpwt_model.FACTORS)
+        if not state.get("overrides"):
+            state["overrides"] = {}
+        state["overrides"]["require_matching_decompositions"] = True
     ov = state.get("overrides") or {}
     if ov.get("finish_markets"):
         FINISH_A, FINISH_B = (int(str(m).replace("top_", "")) for m in ov["finish_markets"])
@@ -481,6 +507,24 @@ def _make_event(entry: dict, tour: str, is_main: bool, event_type: str) -> dict:
 
 
 def detect_events_this_week() -> list:
+    """PGA Tour events (main plus opposite field) and, separately, the DP World Tour event of the week.
+    A failure on one tour never hides the other; it only raises if nothing at all was found."""
+    events, pga_error = [], None
+    try:
+        events = _detect_pga_events()
+    except Exception as e:
+        pga_error = e
+        logger.error(f"PGA Tour event detection failed: {e}")
+    try:
+        events += dpwt_model.detect_euro_events(sys.modules[__name__], events)
+    except Exception as e:
+        logger.error(f"DP World Tour event detection failed (PGA unaffected): {e}")
+    if not events and pga_error is not None:
+        raise pga_error
+    return events
+
+
+def _detect_pga_events() -> list:
     """Returns one dict per PGA Tour event happening this week — always at
     least the main event, plus an opposite-field event if one exists.
 
@@ -763,7 +807,7 @@ def wikipedia_course_facts(course_name: str) -> dict:
 CLAUDE_MODEL_WEIGHTS = "claude-sonnet-5"
 CLAUDE_MAX_TOKENS_WEIGHTS = 2500
 
-WEIGHT_PROPOSAL_PROMPT = """You are the model architect for StrokesEdge, a quantitative PGA Tour golf betting brand. Propose Layer-1 course-fit weights and Layer-2 hard gates for this week's model.
+WEIGHT_PROPOSAL_PROMPT = """You are the model architect for StrokesEdge, a quantitative {brand} golf betting brand. Propose Layer-1 course-fit weights and Layer-2 hard gates for this week's model.
 
 TOURNAMENT: {event_name}
 COURSE: {course_name}
@@ -802,13 +846,13 @@ GATES:
 """
 
 
-def propose_weights(event: dict, course_facts: dict, is_major: bool) -> str:
+def propose_weights(event: dict, course_facts: dict, is_major: bool, field: dict | None = None) -> str:
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY environment variable is not set")
 
     catalog_text = "\n".join(f"  {k} — {v}" for k, v in FACTOR_CATALOG.items())
-    prompt = WEIGHT_PROPOSAL_PROMPT.format(
+    prompt = WEIGHT_PROPOSAL_PROMPT.format(brand=dpwt_model.label(event), 
         event_name=event["event_name"],
         course_name=event.get("course_name") or "unknown",
         location=event.get("location") or "unknown",
@@ -820,6 +864,9 @@ def propose_weights(event: dict, course_facts: dict, is_major: bool) -> str:
         is_major="yes" if is_major else "no",
         factor_catalog=catalog_text,
     )
+    if event.get("tour") == dpwt_model.TOUR:
+        scale = dpwt_model.field_scale_note(sys.modules[__name__], event, field) if field else ""
+        prompt = prompt.replace("TASK — respond", dpwt_model.PROMPT_NOTE + scale + "\nTASK — respond", 1)
     body = json.dumps({
         "model": CLAUDE_MODEL_WEIGHTS,
         "max_tokens": CLAUDE_MAX_TOKENS_WEIGHTS,
@@ -923,7 +970,11 @@ def weights_proposal_path(slug: str) -> Path:
 CORE_SG_FACTORS = ("sg_app_blend", "sg_putt_blend", "sg_arg_blend", "sg_ott_blend")
 
 
-def detect_zeroed_core_factors(proposal: dict) -> list:
+def _core_factors(event: dict) -> tuple:
+    return dpwt_model.CORE_FACTORS if event.get("tour") == dpwt_model.TOUR else CORE_SG_FACTORS
+
+
+def detect_zeroed_core_factors(proposal: dict, core: tuple | None = None) -> list:
     """Returns a list of human-readable warnings, one per core SG category
     absent from the proposed weights (Claude's response format only lists
     factors it chose to weight — an absent key IS a zero, just an implicit
@@ -931,7 +982,7 @@ def detect_zeroed_core_factors(proposal: dict) -> list:
     per the ask: make it impossible to miss, not impossible to accept."""
     used_keys = {w["key"] for w in proposal["weights"]}
     warnings = []
-    for key in CORE_SG_FACTORS:
+    for key in (core or CORE_SG_FACTORS):
         if key not in used_keys:
             label = FACTOR_CATALOG.get(key, key)
             warnings.append(f"{key} ({label}) — ZEROED, not included in this week's weights at all")
@@ -939,7 +990,7 @@ def detect_zeroed_core_factors(proposal: dict) -> list:
 
 
 def render_proposal_md(event: dict, proposal: dict, status: str = "PENDING REVIEW") -> str:
-    zero_warnings = detect_zeroed_core_factors(proposal)
+    zero_warnings = detect_zeroed_core_factors(proposal, _core_factors(event))
     lines = [
         f"STATUS: {status}",
         "",
@@ -1053,7 +1104,8 @@ def get_year_rounds_cached(tour: str, year: int) -> dict:
     return _rounds_cache[key]
 
 
-def compute_l30_window_stats(tour: str, as_of: date) -> tuple:
+def compute_l30_window_stats(tour: str, as_of: date, window_days: int | None = None,
+                             min_rounds: int | None = None, include_prev_year: bool = False) -> tuple:
     """Returns (l30_by_dg_id, rate_by_dg_id). l30_by_dg_id maps dg_id ->
     {'sg_app','sg_arg','sg_ott','sg_putt','rounds'}; entries with fewer
     than L30_MIN_ROUNDS are omitted entirely (caller must treat a missing
@@ -1066,11 +1118,17 @@ def compute_l30_window_stats(tour: str, as_of: date) -> tuple:
     bob_pct: share of holes that were NOT a double bogey or worse, same
     holes-played denominator, so a higher number is always better for both.
     """
-    cutoff = as_of - timedelta(days=L30_WINDOW_DAYS)
-    rounds_data = get_year_rounds_cached(tour, as_of.year)
+    cutoff = as_of - timedelta(days=window_days or L30_WINDOW_DAYS)
+    min_rounds = min_rounds or L30_MIN_ROUNDS
+    # Defaults reproduce the PGA behaviour exactly. The DP World Tour passes a longer window and the previous
+    # calendar year's file (its season straddles New Year and it plays far less often than the PGA Tour).
+    sources = [get_year_rounds_cached(tour, as_of.year)]
+    if include_prev_year and cutoff.year < as_of.year:
+        sources.append(get_year_rounds_cached(tour, cutoff.year))
+    all_events = [ev for rd in sources for ev in rd.values()]
 
     accum: dict = {}
-    for event in rounds_data.values():
+    for event in all_events:
         if not isinstance(event, dict):
             continue
         completed_raw = event.get("event_completed")
@@ -1090,14 +1148,14 @@ def compute_l30_window_stats(tour: str, as_of: date) -> tuple:
             dg_id = score.get("dg_id")
             if dg_id is None:
                 continue
-            bucket = accum.setdefault(dg_id, {"sg_app": [], "sg_arg": [], "sg_ott": [], "sg_putt": [],
+            bucket = accum.setdefault(dg_id, {"sg_app": [], "sg_arg": [], "sg_ott": [], "sg_putt": [], "sg_total": [],
                                                 "birdies_plus": 0, "doubles_plus": 0, "holes": 0, "rounds": 0,
                                                 "gir_sum": 0.0, "scrambling_sum": 0.0, "rate_rounds": 0})
             for rk, rv in score.items():
                 if not rk.startswith("round_") or not isinstance(rv, dict):
                     continue
                 bucket["rounds"] += 1
-                for stat in ("sg_app", "sg_arg", "sg_ott", "sg_putt"):
+                for stat in ("sg_app", "sg_arg", "sg_ott", "sg_putt", "sg_total"):
                     if isinstance(rv.get(stat), (int, float)):
                         bucket[stat].append(rv[stat])
                 birdies = rv.get("birdies") or 0
@@ -1115,13 +1173,14 @@ def compute_l30_window_stats(tour: str, as_of: date) -> tuple:
 
     l30, rates = {}, {}
     for dg_id, b in accum.items():
-        if b["rounds"] < L30_MIN_ROUNDS:
+        if b["rounds"] < min_rounds:
             continue
         l30[dg_id] = {
             "sg_app": sum(b["sg_app"]) / len(b["sg_app"]) if b["sg_app"] else None,
             "sg_arg": sum(b["sg_arg"]) / len(b["sg_arg"]) if b["sg_arg"] else None,
             "sg_ott": sum(b["sg_ott"]) / len(b["sg_ott"]) if b["sg_ott"] else None,
             "sg_putt": sum(b["sg_putt"]) / len(b["sg_putt"]) if b["sg_putt"] else None,
+            "sg_total": sum(b["sg_total"]) / len(b["sg_total"]) if b["sg_total"] else None,
             "rounds": b["rounds"],
         }
         entry = {"rounds": b["rounds"]}
@@ -1455,7 +1514,7 @@ def compute_l3(l1_results: dict, market_data: dict) -> dict:
 # in this section as provisional pending comparison against a real week's
 # output alongside Brian's own judgment.
 # ─────────────────────────────────────────────────────────────────────────
-def assign_pick_tiers(l2_results: dict, l3: dict, market_data: dict) -> dict:
+def assign_pick_tiers(l2_results: dict, l3: dict, market_data: dict, priced_only: bool = False) -> dict:
     passers = [dg_id for dg_id, r in l2_results.items() if r["pass"] and dg_id in l3]
     passers.sort(key=lambda d: l3[d]["l1_score"], reverse=True)
 
@@ -1487,6 +1546,9 @@ def assign_pick_tiers(l2_results: dict, l3: dict, market_data: dict) -> dict:
 
     # Top 10 / Top 20: next-best L2-pass players by L1 rank, not already used.
     remaining = [d for d in passers if d not in used]
+    if priced_only:
+        # DP World Tour boards price only about half the field; a finish pick with no posted price is not a bet.
+        remaining = [d for d in remaining if l3[d]["win_odds"] is not None]
     # Small fields (Hero World Challenge, 20 players): 6 finish picks would be 30% of the field and reach
     # median-ranked players with no edge, so cap at 4 when 30 or fewer players are scored.
     tiers["top10_top20"] = remaining[:4 if len(l3) <= 30 else 6]
@@ -1636,6 +1698,7 @@ TIER_LABELS = {
     "ew_winner": "E/W WINNER", "longshot_value": "LONGSHOT / VALUE",
     "top10_top20": "TOP 10 / TOP 20", "matchup": "MATCHUP", "fade": "FADE",
 }
+_DEFAULT_TIER_LABELS = dict(TIER_LABELS)
 
 # ─────────────────────────────────────────────────────────────────────────
 # Brand styling — every color/font below was read directly off real
@@ -2130,8 +2193,9 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     write_title_row(ws, f"STROKESEDGE — {event['event_name'].upper()} {year} | FULL MODEL RANKINGS", 12)
     weight_str = " / ".join(f"{w['key']} {w['weight_pct']:g}%" for w in weights)
     l30_note = ctx.get("l30_window_note", "")
-    write_meta_row(ws, f"Weights: {weight_str}  |  SG Source: Data Golf skill-ratings baseline blended 60/40 "
-                       f"with computed L30 ({l30_note})  |  L2 PASS = clears all {len(gates)} Winner DNA gates")
+    tour_lines = ctx.get("tour_lines") or {}
+    sg_source = tour_lines.get("sg_source") or f"Data Golf skill-ratings baseline blended 60/40 with computed L30 ({l30_note})"
+    write_meta_row(ws, f"Weights: {weight_str}  |  SG Source: {sg_source}  |  L2 PASS = clears all {len(gates)} Winner DNA gates")
     write_plain_row(ws, [])
     dfs_index = ctx.get("dfs_index", {})
     headers = (["RK", "PLAYER", "DK SALARY"] + [k.upper() for k in factor_keys]
@@ -2178,10 +2242,12 @@ def build_workbook(event: dict, ctx: dict) -> Path:
     ws = wb.create_sheet("Model Weights")
     write_title_row(ws, f"STROKESEDGE — {(event.get('course_name') or event['event_name']).upper()} {year} | "
                         f"MODEL WEIGHTS, STAT SOURCES & L2 GATE REFERENCE", 11)
-    supplement_note = "PGA Tour CSV supplement used this week" if ctx.get("pga_supplement_used") else "no PGA Tour CSV supplement this week — Data Golf only"
+    supplement_note = (tour_lines.get("supplement") or
+                       ("PGA Tour CSV supplement used this week" if ctx.get("pga_supplement_used") else "no PGA Tour CSV supplement this week — Data Golf only"))
+    endpoints_note = tour_lines.get("endpoints") or ("preds/skill-ratings, preds/approach-skill, preds/player-decompositions, "
+                                                     "historical-raw-data/rounds, betting-tools/outrights, betting-tools/matchups")
     dfs_note = "preds/fantasy-projection-defaults" if ctx.get("dfs_index") else "preds/fantasy-projection-defaults (not released yet this week)"
-    write_meta_row(ws, f"Data Golf endpoints: preds/skill-ratings, preds/approach-skill, preds/player-decompositions, "
-                       f"historical-raw-data/rounds, betting-tools/outrights, betting-tools/matchups, {dfs_note}. "
+    write_meta_row(ws, f"Data Golf endpoints: {endpoints_note}, {dfs_note}. "
                        f"L30 window: {l30_note}. {supplement_note}.")
     write_plain_row(ws, [])
     write_header_row(ws, ["STAT/CATEGORY", "WEIGHT", "SOURCE", "RATIONALE", "L2 GATE", "GATE VALUE", "PRIORITY"])
@@ -2359,6 +2425,14 @@ ACCESS_CODE_OVERRIDES = {"baycurrent-classic": "BAYC2026",
                          "the-rsm-classic": "RSM2026"}
 
 
+def access_code_line(event: dict, year: int) -> str:
+    """Footer line with the pick-tracker code. The tracker codes are added to picks.html by the PGA weekly site
+    update, so a DP World Tour article points at the public record instead of advertising a code that would not work."""
+    if event.get("tour") == dpwt_model.TOUR:
+        return f"Past results, wins and losses both, are on the public pick tracker: {SITE_LINKS['picks']}"
+    return f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}"
+
+
 def weekly_access_code(event: dict, year: int) -> str:
     """Pick-tracker access code for this event. Must match the code added to validCodes in
     picks.html by the weekly site update (never remove old codes there). Default is the first
@@ -2448,7 +2522,7 @@ def render_full_picks_card_section(event: dict, ctx: dict, win_idx: dict, rank_o
     return "\n".join(lines)
 
 
-ARTICLE_NARRATIVE_PROMPT = """You are the voice behind StrokesEdge, a quantitative PGA Tour golf betting brand publishing on Substack. Write ONLY the four short narrative blocks below for this week's picks article — nothing else, no other sections, no headers.
+ARTICLE_NARRATIVE_PROMPT = """You are the voice behind StrokesEdge, a quantitative {brand} golf betting brand publishing on Substack. Write ONLY the four short narrative blocks below for this week's picks article — nothing else, no other sections, no headers.
 
 TOURNAMENT: {event_name}
 COURSE: {course_name}
@@ -2499,7 +2573,7 @@ def generate_article_narrative(event: dict, ctx: dict, weather: dict | None, ran
         weather_text = "forecast unavailable this run — write generically about typical conditions for this venue/season"
 
     course_facts = ctx.get("course_facts", {})
-    prompt = ARTICLE_NARRATIVE_PROMPT.format(
+    prompt = ARTICLE_NARRATIVE_PROMPT.format(brand=dpwt_model.label(event), 
         event_name=event["event_name"], course_name=event.get("course_name") or "unknown",
         location=event.get("location") or "unknown", weather_text=weather_text,
         par=course_facts.get("par") or "unknown", yardage=course_facts.get("yardage") or "unknown",
@@ -3031,7 +3105,7 @@ def build_seo_fields(event: dict, year: int, article_title: str, l3: dict, l2_re
 
     # Tags — exactly 5, fixed order, last slot is the headline player's
     # full name (First Last), never left blank.
-    tags = ["Golf", name, "Golf Betting", "PGA Tour", headline_name_full or "TBD"]
+    tags = ["Golf", name, "Golf Betting", dpwt_model.label(event), headline_name_full or "TBD"]
 
     # Post URL Slug — event['slug'] is already Data Golf's own lowercase-hyphenated tournament slug,
     # reused directly. Under 60 chars: add the short course name only when it fits.
@@ -3150,7 +3224,7 @@ LONG: <3-4 sentences>
 SHORT: <2-3 sentences>
 """
 
-ARTICLE_NARRATIVE_PROMPT_V2 = """You are the voice behind StrokesEdge, a quantitative PGA Tour golf betting brand publishing on Substack. Write ONLY the four narrative blocks below for this week's picks article. No headers, nothing else.
+ARTICLE_NARRATIVE_PROMPT_V2 = """You are the voice behind StrokesEdge, a quantitative {brand} golf betting brand publishing on Substack. Write ONLY the four narrative blocks below for this week's picks article. No headers, nothing else.
 
 TOURNAMENT: {event_name}
 COURSE: {course_name}
@@ -3400,7 +3474,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
             f"wind {weather['wind_mph_range'][0]}-{weather['wind_mph_range'][1]} mph (gusts to {weather['gust_mph_max']}), "
             f"temps {weather['temp_f_range'][0]}-{weather['temp_f_range'][1]}F, {weather['precip_days']} day(s) with meaningful rain")
     facts = ctx.get("course_facts", {})
-    prompt = ARTICLE_NARRATIVE_PROMPT_V2.format(
+    prompt = ARTICLE_NARRATIVE_PROMPT_V2.format(brand=dpwt_model.label(event), 
         event_name=name, course_name=course, location=event.get("location") or "unknown", weather_text=wtxt,
         par=facts.get("par") or "unknown", yardage=facts.get("yardage") or "unknown", n_scored=n_scored, n_pass=n_pass,
         field_size=field_size, n_gates=len(ctx["gates"]),
@@ -3567,7 +3641,7 @@ def generate_substack_article(event: dict, ctx: dict) -> Path:
            "**Is the full card free or paid this week?**", free_a]
 
     close = ["---",
-             f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
+             access_code_line(event, year),
              f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  Methodology: {SITE_LINKS['methodology']}",
              f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)",
              MEMBERSHIP_LINE, "",
@@ -3694,7 +3768,7 @@ def generate_substack_article_legacy(event: dict, ctx: dict) -> Path:
         render_faq_section(event, year, course_facts, faq_extra),
         "",
         "---",
-        f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
+        access_code_line(event, year),
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
         f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['membership_stripe']} ($19.99/mo)",
@@ -3717,7 +3791,7 @@ def generate_substack_article_legacy(event: dict, ctx: dict) -> Path:
 # GPP Lineup / Cash Lineup / The Chalk Problem / Weather Note / Full
 # Salary Board Reference) — see CLAUDE.md.
 # ─────────────────────────────────────────────────────────────────────────
-DFS_NARRATIVE_PROMPT = """You are the voice behind StrokesEdge, a quantitative PGA Tour golf betting brand publishing on Substack. Write ONLY the five short narrative blocks below for this week's DraftKings DFS article — nothing else, no other sections, no headers.
+DFS_NARRATIVE_PROMPT = """You are the voice behind StrokesEdge, a quantitative {brand} golf betting brand publishing on Substack. Write ONLY the five short narrative blocks below for this week's DraftKings DFS article — nothing else, no other sections, no headers.
 
 TOURNAMENT: {event_name}
 COURSE: {course_name}
@@ -3784,7 +3858,7 @@ def generate_dfs_narrative(event: dict, weather: dict | None, lineups: dict, dfs
     else:
         weather_text = "forecast unavailable this run — write generically about typical conditions for this venue/season"
 
-    prompt = DFS_NARRATIVE_PROMPT.format(
+    prompt = DFS_NARRATIVE_PROMPT.format(brand=dpwt_model.label(event), 
         event_name=event["event_name"], course_name=event.get("course_name") or "unknown",
         gpp_summary=_lineup_summary(lineups["gpp"]), cash_summary=_lineup_summary(lineups["cash"]),
         chalk_summary=chalk_summary, weather_text=weather_text,
@@ -3943,7 +4017,7 @@ def generate_dfs_article(event: dict, ctx: dict) -> Path | None:
         render_faq_section(event, year, course_facts, faq_extra),
         "",
         "---",
-        f"Pick tracker access code this week: {weekly_access_code(event, year)}  ·  Unlock it at {SITE_LINKS['picks']}",
+        access_code_line(event, year),
         f"Full betting record: {SITE_LINKS['picks']}  ·  Analysis: {SITE_LINKS['analysis']}  ·  "
         f"Methodology: {SITE_LINKS['methodology']}",
         f"Weekly model workbook: {SITE_LINKS['weekly_pass']} ($10)  ·  Membership: {SITE_LINKS['membership_stripe']} ($19.99/mo)",
@@ -4009,7 +4083,7 @@ def render_proposal_email_body(event: dict, proposal: dict, file_path: Path) -> 
     directly in the body — Brian should be able to gut-check it without
     opening the file every time (explicit requirement, not just a
     courtesy)."""
-    zero_warnings = detect_zeroed_core_factors(proposal)
+    zero_warnings = detect_zeroed_core_factors(proposal, _core_factors(event))
     lines = [
         f"StrokesEdge weekly model — weight proposal for {event['event_name']} "
         f"({'main event' if event['is_main_event'] else 'opposite-field event'})",
@@ -4067,7 +4141,7 @@ def maybe_escalate(event: dict, state: dict) -> None:
         return
     if datetime.now() >= escalation_threshold(event):
         send_email(
-            f"StrokesEdge: {event['event_name']} model may be delayed",
+            f"{dpwt_model.tag(event)}StrokesEdge: {event['event_name']} model may be delayed",
             f"'{event['event_name']}' is still stuck at pipeline step '{state['step']}' as of "
             f"{datetime.now().isoformat(timespec='minutes')}, past the Wednesday-evening checkpoint. "
             f"This tournament may not get a workbook this week if this doesn't clear soon.\n\n"
@@ -4129,18 +4203,18 @@ def _step_new(event: dict, state: dict, test_mode: bool) -> None:
         return
 
     try:
-        raw = propose_weights(event, course_facts, is_major)
+        raw = propose_weights(event, course_facts, is_major, field)
         proposal = parse_claude_weight_response(raw)
     except Exception as e:
         logger.error(f"[{event['slug']}] weight proposal failed: {e}")
         return
 
     path = write_proposal(event, proposal)
-    zero_warnings = detect_zeroed_core_factors(proposal)
+    zero_warnings = detect_zeroed_core_factors(proposal, _core_factors(event))
     change_flag = proposal.get("course_change_flag", {})
     flagged = change_flag.get("status") in ("yes", "uncertain")
     subject_prefix = ("[COURSE CHANGE] " if flagged else "") + ("[ZEROED FACTOR] " if zero_warnings else "")
-    send_email(f"{subject_prefix}StrokesEdge: {event['event_name']} — weight proposal ready for review",
+    send_email(f"{dpwt_model.tag(event)}{subject_prefix}StrokesEdge: {event['event_name']} — weight proposal ready for review",
                render_proposal_email_body(event, proposal, path))
     if zero_warnings:
         logger.info(f"[{event['slug']}] zeroed core factor(s) flagged: {'; '.join(zero_warnings)}")
@@ -4181,8 +4255,9 @@ def _step_weights_approved(event: dict, state: dict, test_mode: bool) -> None:
         if not field or not field.get("field"):
             logger.info(f"[{event['slug']}] field pull failed at L1/L2 step — will retry next firing")
             return
-        skill_ratings = dg_skill_ratings()
-        approach_skill = dg_approach_skill()
+        euro = event["tour"] == dpwt_model.TOUR
+        skill_ratings = {} if euro else dg_skill_ratings()
+        approach_skill = {} if euro else dg_approach_skill()
         decompositions = dg_player_decompositions(event["tour"])
         if (state.get("overrides") or {}).get("require_matching_decompositions"):
             # Data Golf keeps serving the previous event's decompositions until it publishes the new
@@ -4201,9 +4276,17 @@ def _step_weights_approved(event: dict, state: dict, test_mode: bool) -> None:
                     return
         apply_event_overrides(state)
         as_of = date.today()
-        l30_by_id, rate_by_id = compute_l30_window_stats(event["tour"], as_of)
-        metrics = build_player_metrics(event, field, skill_ratings, approach_skill, decompositions,
-                                        l30_by_id, rate_by_id)
+        l30_by_id, rate_by_id = compute_l30_window_stats(event["tour"], as_of, include_prev_year=euro)
+        if euro:
+            # Birdie and double-bogey rates need a longer sample than the 30-day form window on this tour.
+            _, rate_by_id = compute_l30_window_stats(event["tour"], as_of, window_days=dpwt_model.RATE_WINDOW_DAYS,
+                                                     min_rounds=dpwt_model.RATE_MIN_ROUNDS, include_prev_year=True)
+        if euro:
+            metrics = dpwt_model.build_player_metrics(sys.modules[__name__], event, field, decompositions,
+                                                      l30_by_id, rate_by_id)
+        else:
+            metrics = build_player_metrics(event, field, skill_ratings, approach_skill, decompositions,
+                                            l30_by_id, rate_by_id)
         supplement = load_pga_supplement(event)
         attach_pga_supplement(metrics, supplement)
 
@@ -4217,6 +4300,8 @@ def _step_weights_approved(event: dict, state: dict, test_mode: bool) -> None:
     state["l1_results"] = l1_results
     state["l2_results"] = l2_results
     state["l30_window_note"] = f"{(as_of - timedelta(days=L30_WINDOW_DAYS)).isoformat()} to {as_of.isoformat()}"
+    if euro:
+        state["l30_window_note"] += f"; birdie and double-bogey rates over the last {dpwt_model.RATE_WINDOW_DAYS} days"
     state["pga_supplement_used"] = supplement is not None
     state["step"] = "l1l2_complete"
     n_pass = sum(1 for r in l2_results.values() if r["pass"])
@@ -4234,7 +4319,7 @@ def _build_and_deliver(event: dict, state: dict, market_data: dict) -> None:
     l2_results = _int_keyed(state["l2_results"])
 
     l3 = compute_l3(l1_results, market_data)
-    tiers = assign_pick_tiers(l2_results, l3, market_data)
+    tiers = assign_pick_tiers(l2_results, l3, market_data, priced_only=event.get("tour") == dpwt_model.TOUR)
 
     # DFS salaries — best-effort, separate from the odds-readiness gate
     # above. DK sometimes finalizes salaries a bit later in the week than
@@ -4250,7 +4335,10 @@ def _build_and_deliver(event: dict, state: dict, market_data: dict) -> None:
         logger.info(f"[{event['slug']}] DK salaries not available this firing "
                      f"(preds/fantasy-projection-defaults empty or not released yet)")
 
+    tour_lines = (dpwt_model.source_lines(sys.modules[__name__], state.get("l30_window_note", "unknown"))
+                  if event.get("tour") == dpwt_model.TOUR else None)
     ctx = {
+        "tour_lines": tour_lines,
         "metrics": metrics, "l1_results": l1_results, "l2_results": l2_results, "l3": l3,
         "tiers": tiers, "market_data": market_data,
         "weights": state["weights"], "gates": state["gates"],
@@ -4300,14 +4388,27 @@ def _build_and_deliver(event: dict, state: dict, market_data: dict) -> None:
         logger.error(f"[{event['slug']}] DFS article generation failed, continuing without it: {e}")
         dfs_note = "\n(DFS article generation failed this run — see log. Workbook/picks article unaffected.)\n"
 
+    # Member portal direct feed (DIRECT-FEED-SPEC.md). Never blocks the workbook: if it fails, no
+    # portal-data.json is left behind and the email says so.
+    try:
+        import portal_feed
+        feed_path = portal_feed.write_feed(event, ctx, workbook_path, sys.modules[__name__])
+        attachments.insert(1, feed_path)
+        feed_note = "\nportal-data.json (member portal feed) is attached next to the workbook.\n"
+    except Exception as e:
+        logger.error(f"[{event['slug']}] portal-data.json failed: {e}")
+        feed_note = (f"\n!! PORTAL FEED FAILED: portal-data.json was NOT produced, so the portal would fall "
+                     f"back to the workbook. Error: {e}\n")
+
     send_email(
-        f"StrokesEdge: {event['event_name']} model workbook ready",
+        f"{dpwt_model.tag(event)}StrokesEdge: {event['event_name']} model workbook ready",
         f"The {event['event_name']} weekly model workbook is attached.\n\n"
         f"{len(l2_results)} players scored, {n_pass} passed L2.\n"
         f"Top model pick: {top_pick}\n"
         f"Matchups tier: {'included' if market_data['matchups_ready'] else 'skipped — matchup odds never posted this week'}\n"
         f"{article_note}"
-        f"{dfs_note}",
+        f"{dfs_note}"
+        f"{feed_note}",
         attachment_paths=attachments,
     )
     state["step"] = "complete"

@@ -1,0 +1,20 @@
+{
+  "match_date": "2027-01-05",
+  "home": "Example Home",
+  "away": "Example Away",
+  "home_players": [
+    "Rory McIlroy",
+    "Tommy Fleetwood",
+    "Justin Rose"
+  ],
+  "away_players": [
+    "Scottie Scheffler",
+    "Xander Schauffele",
+    "Max Homa"
+  ],
+  "odds": {
+    "home": -110,
+    "away": -110
+  },
+  "notes": "Odds are American moneyline from the book you will bet at. Names must match Data Golf spelling."
+}

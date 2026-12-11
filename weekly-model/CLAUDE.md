@@ -441,3 +441,17 @@ Otherwise ready to move to implementation.
 ## Weekly Access Code in Articles (Brian, 2026-10-07)
 
 Every picks (Substack) article and DFS article must include that week's pick-tracker access code in the footer: `Pick tracker access code this week: CODE  ·  Unlock it at strokesedge.com/picks.html`. Enforced in code by `weekly_access_code()` in `weekly_model_pipeline.py` (both `generate_substack_article()` and `generate_dfs_article()`). Default is the first four letters of the tournament name plus the 4-digit year; pin a specific code in `ACCESS_CODE_OVERRIDES` (e.g. `baycurrent-classic` -> `BAYC2026`). The same code must be added to `validCodes` in the site's `picks.html` during the weekly site update (never remove old codes).
+
+## DP World Tour (added 2026-12-11)
+
+The same scheduled pipeline now also covers the DP World Tour event of the week (`dpwt_model.py`). Nothing new to schedule.
+- **Detection:** `detect_events_this_week()` = PGA events (unchanged) + `dpwt_model.detect_euro_events()` (a `euro` event starting within 7 days; co-sanctioned events already in the PGA list are skipped). Euro seasons run Nov to Nov, so the schedule is read for this year and next year. A failure on one tour never hides the other.
+- **Model:** Data Golf has only total SG for this tour (no APP/OTT/ARG/PUTT, no GIR). Factors: `sg_total_blend` (0.60 DG decomposition baseline + 0.40 L30 total SG), `bob_pct`, `dba_pct` (180-day window, min 8 rounds), and the DG course-fit adjustments (history, experience, driving distance/accuracy). Only ~43% of a field has a DG skill rating, so the decomposition file is used for all players. Players with decomposition `sample_size` under 30 go to the Watch List.
+- **Weights/gates:** the proposal prompt gets a euro data note and the field's real percentiles (`field_scale_note`) so gates land on the right scale. Approval flow is identical (edit `weights_proposal.md` STATUS). Emails are subject-tagged `[DP World Tour]`.
+- **Odds:** books price only ~70 of ~155 players, so finish-market picks are restricted to priced players (`priced_only`). Matchups usually never post.
+- **Not extended to DP World Tour:** site pages, tweets, portal publishing by hand, pick-tracker codes (the article footer points at the public tracker instead). The portal feed (`portal-data.json`) IS produced and attached.
+- `apply_event_overrides` now calls `reset_event_globals()` first, so one event's overrides can no longer leak into the next event in the same firing.
+
+## TGL (added 2026-12-11)
+
+TGL has no Data Golf feed and no public stat feed, so it is NOT in the unattended pipeline. `tgl_model.py` is a manual match-night tool: copy `tgl/match_inputs.example.json` to `tgl/match_inputs.json`, fill in the date, teams, three players each, and the moneyline odds, then run `python tgl_model.py [--email]`. It rates lineups by Data Golf `sg_total`, converts the gap to a win probability, compares with the no-vig market, and flags a play at 3+ points of edge. SPREAD/SHRINK are uncalibrated guesses; log results and tune after 20+ matches. It refuses (no guessing) if a player name has no Data Golf rating.

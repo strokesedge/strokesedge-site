@@ -13,3 +13,9 @@ weekly-model/**/pga_tour_supplement.csv
 weekly-model/**/*.xlsx
 
 tools/__pycache__/
+
+# Member portal feed and its spec contain the paid model data. This repo is public.
+weekly-model/**/portal-data.json
+weekly-model/DIRECT-FEED-SPEC.md
+weekly-model/tgl/*_MODEL.md
+weekly-model/tgl/match_inputs.json
