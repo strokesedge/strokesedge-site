@@ -190,3 +190,11 @@
   document.addEventListener('click', function () { closeAll(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
 })();
+
+/* Account link state (Dec 11, 2026): every [data-se-signin] element reads
+   "Sign in" and becomes "Account" when a session is live. Runs sitewide
+   from here so individual pages no longer need their own copy. */
+(function(){var ls=document.querySelectorAll('[data-se-signin]');if(!ls.length)return;
+fetch('/account/me',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(me){
+if(me&&me.signedIn){for(var i=0;i<ls.length;i++)ls[i].textContent='Account';}
+}).catch(function(){});})();
