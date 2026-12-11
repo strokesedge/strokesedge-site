@@ -126,7 +126,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .callout{background:var(--sur);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem;position:relative;overflow:hidden}
 .callout::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--g)}
 .callout-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--g);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem}
-.callout-text{font-size:16px;color:var(--txt);line-height:1.75;font-style:italic}
+.callout-text{font-size:16px;color:var(--txt);line-height:1.75;font-style:normal}
 .callout-attr{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);margin-top:1rem}
 
 /* ── CTA ── */
@@ -432,9 +432,10 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 3rem;display:flex;justify-c
         <a href="weekly-picks">Weekly Picks</a>
       </div>
     </div>
-    <a href="courses" class="nav-link">Courses</a>
     <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="courses" class="nav-link">Courses</a>
     <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link">Tools</a>
     <div class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-menu">
@@ -447,7 +448,8 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 3rem;display:flex;justify-c
       </div>
     </div>
     <a href="membership" class="nav-link">Membership</a>
-    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
+    <a href="/account" class="nav-cta" data-signup>Join free →</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -456,9 +458,10 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 3rem;display:flex;justify-c
   <a href="analysis">This Week's Analysis</a>
   <a href="picks">Pick Tracker</a>
   <a href="weekly-picks">Weekly Picks</a>
-  <a href="courses">Courses</a>
   <a href="picks">Live Tracker</a>
+  <a href="courses">Courses</a>
   <a href="players">Players</a>
+  <a href="tools">Tools</a>
   <span class="mob-head">Learn</span>
   <a href="the-approach-shot">The Approach Shot</a>
   <a href="pga-tour-betting-guide">Betting Guides</a>
@@ -467,7 +470,8 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 3rem;display:flex;justify-c
   <a href="methodology" class="active">Methodology</a>
   <a href="golf-odds-calculator">Odds Calculator</a>
   <a href="membership">Membership</a>
-  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  <a href="/account" data-se-signin>Sign in</a>
+  <a href="/account" class="mob-cta" data-signup>Join free →</a>
 </div>
 
 <section class="hero">

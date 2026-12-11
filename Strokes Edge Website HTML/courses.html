@@ -325,9 +325,10 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
         <a href="weekly-picks">Weekly Picks</a>
       </div>
     </div>
-    <a href="courses" class="nav-link active">Courses</a>
     <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="courses" class="nav-link active">Courses</a>
     <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link">Tools</a>
     <div class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-menu">
@@ -340,7 +341,8 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
       </div>
     </div>
     <a href="membership" class="nav-link">Membership</a>
-    <a href="https://strokesedge.substack.com" class="nav-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
+    <a href="/account" class="nav-cta" data-signup>Join free →</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -349,9 +351,10 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
   <a href="analysis">This Week's Analysis</a>
   <a href="picks">Pick Tracker</a>
   <a href="weekly-picks">Weekly Picks</a>
-  <a href="courses" class="active">Courses</a>
   <a href="picks">Live Tracker</a>
+  <a href="courses" class="active">Courses</a>
   <a href="players">Players</a>
+  <a href="tools">Tools</a>
   <span class="mob-head">Learn</span>
   <a href="the-approach-shot">The Approach Shot</a>
   <a href="pga-tour-betting-guide">Betting Guides</a>
@@ -360,7 +363,8 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
   <a href="methodology">Methodology</a>
   <a href="golf-odds-calculator">Odds Calculator</a>
   <a href="membership">Membership</a>
-  <a href="https://strokesedge.substack.com" class="mob-cta" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+  <a href="/account" data-se-signin>Sign in</a>
+  <a href="/account" class="mob-cta" data-signup>Join free →</a>
 </div>
 
 <div class="wrap">
@@ -446,29 +450,52 @@ footer{border-top:1px solid var(--bdr2);padding:2rem 1.5rem;display:flex;justify
         <div class="card-link">Read guide →</div>
       </div>
     </a>
-    <!-- Tiburón — added 2026-12-08, current -->
-    <a href="course-tiburon.html" class="course-card featured" data-tags="new approach putting live">
-      <div class="card-header">
-        <div>
-          <div class="card-tournament">Grant Thornton Invitational · Naples, FL</div>
-          <div class="card-name">Tiburón Gold</div>
-          <div class="card-location">Par 72 · 7,382 yards</div>
-        </div>
-        <span class="card-badge badge-live">Guide live</span>
-      </div>
-      <div class="card-body">
-        <div class="card-stats">
-          <div class="cs-item"><div class="cs-val">40%</div><div class="cs-label">Foursomes weight</div></div>
-          <div class="cs-item"><div class="cs-val">-28</div><div class="cs-label">2025 winning score</div></div>
-        </div>
-        <div class="card-predictor"><strong>Key model insight:</strong> Sixteen PGA Tour and LPGA pairs over three formats. The team model rates each pair per format, with a small adjustment for how the LPGA partner finished here in November.</div>
-      </div>
-      <div class="card-footer">
-        <div class="card-date">Grant Thornton Invitational · Dec 11-13</div>
-        <div class="card-link">Read guide →</div>
-      </div>
-    </a>
-
+    <!-- Tiburón — added 2026-12-08, current -->
+
+    <a href="course-tiburon.html" class="course-card featured" data-tags="new approach putting live">
+
+      <div class="card-header">
+
+        <div>
+
+          <div class="card-tournament">Grant Thornton Invitational · Naples, FL</div>
+
+          <div class="card-name">Tiburón Gold</div>
+
+          <div class="card-location">Par 72 · 7,382 yards</div>
+
+        </div>
+
+        <span class="card-badge badge-live">Guide live</span>
+
+      </div>
+
+      <div class="card-body">
+
+        <div class="card-stats">
+
+          <div class="cs-item"><div class="cs-val">40%</div><div class="cs-label">Foursomes weight</div></div>
+
+          <div class="cs-item"><div class="cs-val">-28</div><div class="cs-label">2025 winning score</div></div>
+
+        </div>
+
+        <div class="card-predictor"><strong>Key model insight:</strong> Sixteen PGA Tour and LPGA pairs over three formats. The team model rates each pair per format, with a small adjustment for how the LPGA partner finished here in November.</div>
+
+      </div>
+
+      <div class="card-footer">
+
+        <div class="card-date">Grant Thornton Invitational · Dec 11-13</div>
+
+        <div class="card-link">Read guide →</div>
+
+      </div>
+
+    </a>
+
+
+
     <!-- Albany — archived 2026-12-08, Hero World Challenge concluded Dec 6 -->
     <a href="course-albany.html" class="course-card featured" data-tags="approach driving distance live">
       <div class="card-header">
