@@ -663,7 +663,7 @@
   </url>
   <url>
     <loc>https://strokesedge.com/the-approach-shot-pnc-championship-2026</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -676,6 +676,12 @@
   <url>
     <loc>https://strokesedge.com/the-approach-shot-pebble-beach-pro-am-2027</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://strokesedge.com/the-approach-shot-the-american-express-2027</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1752,12 +1758,18 @@
     <loc>https://strokesedge.com/player-will-zalatoris</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
-  <url>
-    <loc>https://strokesedge.com/course-tiburon</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url>
+
+    <loc>https://strokesedge.com/course-tiburon</loc>
+
+    <lastmod>2026-12-08</lastmod>
+
+    <changefreq>yearly</changefreq>
+
+    <priority>0.8</priority>
+
+  </url>
+
   <url>
     <loc>https://strokesedge.com/course-pga-west-stadium</loc>
     <lastmod>2026-12-09</lastmod>
