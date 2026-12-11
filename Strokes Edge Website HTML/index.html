@@ -551,70 +551,68 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261211">
+<style id="se-nav-layout">nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,.95);backdrop-filter:blur(16px)}.nav-links{display:flex;align-items:center;gap:1.5rem}.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}.nav-link.active{color:var(--txt)}.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;color:var(--txt);text-decoration:none}.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:201}.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px}.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}.mobile-menu.open{display:flex}.mobile-menu a{color:var(--txt2);text-decoration:none;padding:.45rem 0;font-size:15px}.mobile-menu a.active{color:var(--txt)}@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}</style>
 </head>
 <body>
-<header class="top" id="top">
-  <div class="wrap">
-    <nav class="nav" aria-label="Main">
-      <a class="logo" href="/">Strokes<b>Edge</b></a>
-      <div class="links">
-        <div class="nav-drop">
-          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
-          <div class="nav-menu">
-            <a href="analysis">This Week's Analysis</a>
-            <a href="picks">Pick Tracker</a>
-            <a href="weekly-picks">Weekly Picks</a>
-          </div>
-        </div>
-        <a href="courses">Courses</a>
-        <a href="picks">Live Tracker</a>
-        <a href="players">Players</a>
-        <a href="tools">Tools</a>
-        <div class="nav-drop">
-          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
-          <div class="nav-menu">
-            <a href="the-approach-shot">The Approach Shot</a>
-            <a href="pga-tour-betting-guide">Betting Guides</a>
-            <a href="how-to-bet-on-golf">How to Bet on Golf</a>
-            <a href="strokes-gained-explained">Strokes Gained Explained</a>
-            <a href="methodology">Methodology</a>
-            <a href="golf-odds-calculator">Odds Calculator</a>
-          </div>
-        </div>
-        <a href="membership">Membership</a>
-        <a href="/account" class="nav-link" data-se-signin>Join free / Sign in</a>
-        <a class="navbtn" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Subscribe →</a>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
       </div>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </nav>
-    <div class="mob" id="mob">
-      <span class="mob-head">Picks</span>
-      <a href="analysis">This Week's Analysis</a>
-      <a href="picks">Pick Tracker</a>
-      <a href="weekly-picks">Weekly Picks</a>
-      <a href="courses">Courses</a>
-      <a href="picks">Live Tracker</a>
-      <a href="players">Players</a>
-      <a href="tools">Tools</a>
-      <span class="mob-head">Learn</span>
-      <a href="the-approach-shot">The Approach Shot</a>
-      <a href="pga-tour-betting-guide">Betting Guides</a>
-      <a href="how-to-bet-on-golf">How to Bet on Golf</a>
-      <a href="strokes-gained-explained">Strokes Gained Explained</a>
-      <a href="methodology">Methodology</a>
-      <a href="golf-odds-calculator">Odds Calculator</a>
-      <a href="membership">Membership</a>
-      <a href="/account" data-se-signin>Join free / Sign in</a>
-      <a class="pri" href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Subscribe →</a>
     </div>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link">Tools</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
+    <a href="/account" class="nav-cta" data-signup>Join free →</a>
   </div>
-</header>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="picks">Live Tracker</a>
+  <a href="courses">Courses</a>
+  <a href="players">Players</a>
+  <a href="tools">Tools</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="/account" data-se-signin>Sign in</a>
+  <a href="/account" class="mob-cta" data-signup>Join free →</a>
+</div>
 
 <main>
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="copy">
-      <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <em>not the name.</em></h1>
+      <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <strong>not the name.</strong></h1>
       <p class="sub">Free weekly PGA Tour betting picks and odds analysis from a <strong>strokes gained model rebuilt for every course.</strong> Every bet we make goes on a public tracker.</p>
       <div class="ctas">
         <a class="btn fill" href="/account">Create free account <span class="a">→</span></a>
@@ -629,7 +627,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
       <div class="call c3"><b>7,449</b>Yards · Par 72</div><!--/WEEK:callouts-->
     </div>
   </div>
-  <div class="wrap"><div class="src"><span><!--WEEK:src-->Albany · Dec 3 to 6<!--/WEEK:src--></span><span>Built on Data Golf strokes gained data</span><span>21+ · Gamble responsibly</span></div></div>
+  <div class="wrap"><div class="src"><span><!--WEEK:src-->Tiburón · Dec 11 to 13<!--/WEEK:src--></span><span>Built on Data Golf strokes gained data</span><span>21+ · Gamble responsibly</span></div></div>
 </section>
 <div class="wrap"><img class="page-hero" src="pga-tour-betting-picks-hero.webp" alt="Rory McIlroy putting on a green in front of a packed gallery at the Masters, a PGA Tour major championship" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" style="margin-bottom:.4rem"><div style="font:400 11px/1.5 var(--f-mono);letter-spacing:.08em;color:var(--dim);text-align:right;margin:0 0 1.1rem">Photo: Chris Waugaman, CC BY-SA 4.0, via Wikimedia Commons</div></div>
 
@@ -642,14 +640,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   </div>
 </div>
 
-<!--WEEK:desk--><div class="live-strip" id="desk">
-  <div class="wrap ls-in">
-    <span class="ls-tag">This week</span>
-    <span class="ls-ev">Grant Thornton Invitational &middot; Tiburón, Naples &middot; Dec 11 to 13</span>
-    <span class="ls-top">Model #1: <b>Brennan / Korda</b> &middot; 16 mixed teams</span>
-    <a class="ls-link" href="analysis">Read the analysis <span aria-hidden="true">&rarr;</span></a>
-  </div>
-</div><!--/WEEK:desk-->
+
 
 
 
@@ -657,11 +648,11 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 <!--WEEK:model--><section class="model-band" id="model">
   <div class="wrap">
     <div class="eb">This week&rsquo;s model &middot; Dec 11-13, 2026</div>
-    <h2>Grant Thornton <em>Invitational</em></h2>
+    <h2>Grant Thornton <strong>Invitational</strong></h2>
     <div class="mb-grid">
       <div class="cell mb-free">
         <h3>Free inside</h3>
-        <p class="mb-free-big">One play from this week&rsquo;s card is <em>free inside.</em></p>
+        <p class="mb-free-big">One play from this week&rsquo;s card is <strong>free inside.</strong></p>
         <p>A free account unlocks one real play from the card, with the Analyzer on it. No card needed.</p>
       </div>
       <div class="cell mb-inside">
@@ -701,7 +692,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 
 <section class="paths" id="join">
   <div class="wrap paths-in">
-    <h2>Start <em>free.</em></h2>
+    <h2>Start <strong>free.</strong></h2>
     <div class="levels">
       <div class="path lead">
         <div><small>Free</small><h3>Free account</h3><p>• Tracker picks and record saved across devices<br>• The week&rsquo;s free pick on the tracker once play starts<br>• Free Substack newsletter, tools and articles included</p><div class="price" style="margin-top:18px">$0<span>no card needed</span></div></div>
@@ -889,5 +880,6 @@ fetch('/account/me',{credentials:'same-origin'}).then(function(r){return r.ok?r.
 if(me&&me.signedIn){for(var i=0;i<ls.length;i++)ls[i].textContent='Account';}
 }).catch(function(){});})();
 </script>
+<script>(function(){var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}})();</script>
 </body>
 </html>
