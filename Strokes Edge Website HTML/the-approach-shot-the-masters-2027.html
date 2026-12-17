@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Masters 2027: Dates, Field, Tickets, TV and How to Watch</title>
+<meta name="description" content="The Masters 2027: April 8 to 11 at Augusta National. The field and how players qualify, the ticket lottery, past champions, the Tiger question and how to watch.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/the-approach-shot-the-masters-2027">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://strokesedge.com/the-approach-shot-the-masters-2027">
+<meta property="og:title" content="The Masters 2027: Dates, Field, Tickets, TV and How to Watch">
+<meta property="og:description" content="The Masters 2027: April 8 to 11 at Augusta National. The field and how players qualify, the ticket lottery, past champions, the Tiger question and how to watch.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="The Masters 2027: Dates, Field, Tickets, TV and How to Watch">
+<meta name="twitter:description" content="The Masters 2027: April 8 to 11 at Augusta National. The field and how players qualify, the ticket lottery, past champions, the Tiger question and how to watch.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The Masters 2027: Dates, Field, Tickets, TV and How to Watch", "description": "The Masters 2027: April 8 to 11 at Augusta National. The field and how players qualify, the ticket lottery, past champions, the Tiger question and how to watch.", "url": "https://strokesedge.com/the-approach-shot-the-masters-2027", "mainEntityOfPage": "https://strokesedge.com/the-approach-shot-the-masters-2027", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "image": "https://strokesedge.com/og-image.png", "author": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}, "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": {"@type": "ImageObject", "url": "https://strokesedge.com/favicon-512x512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://strokesedge.com/"}, {"@type": "ListItem", "position": 2, "name": "The Approach Shot", "item": "https://strokesedge.com/the-approach-shot"}, {"@type": "ListItem", "position": 3, "name": "The Masters 2027: Dates, Field, Tickets, TV and How to Watch", "item": "https://strokesedge.com/the-approach-shot-the-masters-2027"}]}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,0.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:0.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 3rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:.03em;margin-bottom:1.25rem}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:var(--txt2);line-height:1.75;margin-bottom:2rem;max-width:680px}
+.meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2.5rem}
+.toc{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:3rem}
+.toc b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400}
+.toc ol{margin:.6rem 0 0 1.2rem;font-size:14px}
+.toc a{color:var(--txt2);text-decoration:none}
+.toc a:hover{color:var(--g)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;line-height:1.05;margin:3rem 0 1rem;color:var(--txt)}
+h3{font-size:17px;font-weight:400;color:var(--txt);margin:1.75rem 0 .5rem}
+p{font-size:17px;color:var(--txt2);margin-bottom:1.1rem}
+p strong,li strong{color:var(--txt);font-weight:400}
+ul,ol{margin:0 0 1.25rem 1.3rem;color:var(--txt2);font-size:16px}
+li{margin-bottom:.45rem}
+a{color:var(--g)}
+.callout{background:rgba(0,230,118,.05);border-left:2px solid var(--g);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 3px 3px 0}
+.callout p{margin:0;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:15px}
+th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bdr2)}
+th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:400}
+td{color:var(--txt2)}
+td:first-child{color:var(--txt)}
+.tablewrap{overflow-x:auto}
+.faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
+.faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--g);font-family:'DM Mono',monospace}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item p{margin-top:.7rem;font-size:15px}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem 2rem;text-align:center;margin:3.5rem 0 1rem}
+.cta-box h2{margin:0 0 .75rem}
+.cta-box p{max-width:480px;margin:0 auto 1.5rem}
+.btn{display:inline-block;padding:13px 30px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;margin:.25rem}
+.btn:hover{background:#33ff94}
+.btn.ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.4rem 1.5rem;font-size:20px;color:var(--txt)}
+.tas-hero{width:100%;height:auto;border-radius:6px;margin:1.5rem 0 .5rem;border:1px solid var(--bdr2)}
+.related a:hover{border-color:var(--bdr)}
+.related small{display:block;font-size:12px;color:var(--txt2);margin-top:.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0 2rem}
+.stat-row div{background:var(--bg2);padding:1.25rem .75rem;text-align:center}
+.stat-row b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:34px;font-weight:400;letter-spacing:.03em;line-height:1;color:var(--g)}
+.stat-row b.neg{color:var(--r)}
+.stat-row span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2)}
+.chart{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem;margin:1rem 0 2rem}
+.chart svg{width:100%;height:auto;display:block}
+.foot-wrap{position:relative;z-index:2;border-top:1px solid var(--bdr2);max-width:1200px;margin:2rem auto 0;padding:2.5rem 1.5rem 2rem}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-cols h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400;margin:0 0 .9rem}
+.foot-cols a{display:block;font-size:13px;color:var(--txt2);text-decoration:none;padding:.2rem 0}
+.foot-cols a:hover{color:var(--txt)}
+.foot-blurb{font-size:13px;color:var(--txt2);line-height:1.7;max-width:320px;margin:.8rem 0 0}
+.foot-rg{border-top:1px solid var(--bdr2);padding-top:1.25rem;font-size:12px;color:var(--txt3);line-height:1.7;margin:0}
+.foot-rg strong{color:var(--txt2);font-weight:400}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:900px){.foot-cols{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.foot-cols{grid-template-columns:1fr}main{padding-top:6.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* long-form prose (Dec 8, 2026 readability pass) */
+main p{font-size:18px;line-height:1.78}
+main li{font-size:17px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261211">
+<style>
+.lede{font-size:20px}
+.lede::first-letter{font-family:'Archivo',sans-serif;font-weight:800;font-size:3.1em;float:left;line-height:.82;padding:.06em .12em 0 0;color:var(--g)}
+.tas-figure{margin:2.25rem 0}
+.tas-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--bdr2)}
+.tas-figure figcaption{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--txt3);margin-top:.55rem;line-height:1.6}
+.pullquote{font-family:'Instrument Serif',serif;font-style:normal;font-size:clamp(24px,3.4vw,32px);line-height:1.35;color:var(--txt);border-left:2px solid var(--g);padding:.25rem 0 .25rem 1.5rem;margin:2.25rem 0}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link">Tools</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
+    <a href="/account" class="nav-cta" data-signup>Join free →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="picks">Live Tracker</a>
+  <a href="courses">Courses</a>
+  <a href="players">Players</a>
+  <a href="tools">Tools</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot" class="active">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="/account" data-se-signin>Sign in</a>
+  <a href="/account" class="mob-cta" data-signup>Join free →</a>
+</div>
+<main>
+
+<div class="eyebrow">The Approach Shot · Tour News</div>
+<h1>The Masters 2027: a three-peat nobody has managed, and one big <span>Tiger question</span></h1>
+<p class="lede">The 91st Masters runs April 8 to 11, 2027 at Augusta National, and the defending champion is chasing a piece of history nobody owns: Rory McIlroy has won two straight green jackets, and no player has ever won three in a row. This is the full week schedule, the field and how every player in it earned his invitation, the ticket lottery as it really works, the course, past champions, the Tiger Woods question, and how to watch all four rounds.</p>
+<div class="meta">December 17, 2026 · 13 min read</div>
+
+<div class="stat-row">
+<div><b>91st</b><span>Edition of the tournament</span></div>
+<div><b>4</b><span>Rounds, Thursday to Sunday</span></div>
+<div><b>7,565</b><span>Yards, par 72</span></div>
+<div><b>26</b><span>Ways to earn an invitation</span></div>
+</div>
+
+<h2 id="event">What this event is</h2>
+<p>The Masters is the first of the four men's majors each year and the only one that never moves. Every edition is played at <strong>Augusta National Golf Club</strong> in Augusta, Georgia, a private club that opens its gates to the public for one week each spring. The 2027 tournament is the <strong>91st playing</strong>, running <strong>Thursday, April 8 to Sunday, April 11</strong>, with Masters week itself starting on Monday, April 5.</p>
+<p>The defending champion is <strong>Rory McIlroy</strong>, and the shape of the week is his three-peat bid. McIlroy completed the career Grand Slam by winning here in 2025, then defended the title in 2026, beating Scottie Scheffler by one shot at 12 under par, 276. He joined Jack Nicklaus, Nick Faldo and Tiger Woods as the only men to win back-to-back Masters titles. A third straight green jacket has never been won, by anyone, and that is the story hanging over the week.</p>
+<p>The field is the smallest in major championship golf, around 90 players, and there is no open entry: every player in it is there by invitation under the club's published criteria. The cut after Friday's second round takes the <strong>low 50 players and ties</strong>.</p>
+
+<h2 id="schedule">The schedule: Masters week, day by day</h2>
+<p>The gates open on Monday and the week builds from practice rounds to the Par 3 Contest to the four rounds that decide the green jacket:</p>
+<div class="tablewrap"><table>
+<tr><th>Day</th><th>Date</th><th>What happens</th></tr>
+<tr><td>Monday</td><td>April 5</td><td>Practice round</td></tr>
+<tr><td>Tuesday</td><td>April 6</td><td>Practice round; the Champions Dinner in the evening, hosted by McIlroy as defending champion</td></tr>
+<tr><td>Wednesday</td><td>April 7</td><td>Practice round and the Par 3 Contest on the par-3 course</td></tr>
+<tr><td>Thursday</td><td>April 8</td><td>Honorary starters ceremony, then Round 1</td></tr>
+<tr><td>Friday</td><td>April 9</td><td>Round 2, then the cut to the low 50 and ties</td></tr>
+<tr><td>Saturday</td><td>April 10</td><td>Round 3</td></tr>
+<tr><td>Sunday</td><td>April 11</td><td>Round 4, then the green jacket ceremony</td></tr>
+</table></div>
+<p>Thursday still begins the old way: the <strong>honorary starters ceremony</strong>, where past champions hit ceremonial tee shots on the first tee to open the tournament. In recent years the honors have fallen to Jack Nicklaus, Gary Player and Tom Watson. Tee times and pairings are published during the week itself, usually on Tuesday.</p>
+
+<h2 id="field">The field: how a player gets in</h2>
+<p>There are <strong>26 invitation categories</strong>, and they explain the unique mix of the Masters field: legends with lifetime invitations, the hottest players in the world, and a handful of amateurs. The headline routes:</p>
+<ul>
+<li><strong>Past Masters champions:</strong> a lifetime invitation, which is why champions from earlier eras share the field with the current stars.</li>
+<li><strong>The other majors:</strong> winners of the U.S. Open, The Open Championship and the PGA Championship from the last five years, and winners of The Players Championship from the last three.</li>
+<li><strong>Last year's Masters:</strong> the top 12 finishers, and those tying for 12th, at the 2026 Masters earn a return invitation.</li>
+<li><strong>Last year's other majors:</strong> the top four finishers, and those tying for fourth, in the 2026 U.S. Open, The Open and the PGA Championship.</li>
+<li><strong>Winning on Tour:</strong> winners of full-point PGA Tour events played since the 2026 Masters, and every player who qualified for the 2026 Tour Championship.</li>
+<li><strong>The national opens:</strong> winners of the Scottish Open, Spanish Open, Japan Open, Hong Kong Open, Australian Open and South African Open, a pathway Augusta National and The R&A confirmed in September 2026.</li>
+<li><strong>The amateurs:</strong> the U.S. Amateur champion and runner-up, plus the winners of the Amateur Championship, the Asia-Pacific Amateur, the Latin America Amateur, the U.S. Mid-Amateur and the NCAA individual championship.</li>
+<li><strong>The world ranking:</strong> the top 50 in the Official World Golf Ranking at the end of 2026, and the top 50 in the final ranking published before tournament week.</li>
+<li><strong>Plus:</strong> the reigning Olympic gold medalist, and any special invitations the Masters Committee chooses to issue.</li>
+</ul>
+<p>Names already locked in include McIlroy, two-time champion <strong>Scottie Scheffler</strong> and 2026 Players champion <strong>Cameron Young</strong>. The field is not final until the last world ranking places settle in the spring, and the club publishes the official field list in the weeks before the tournament.</p>
+
+<h2 id="tickets">Tickets: the lottery, the prices, and the resale warning</h2>
+<p>Masters tickets are not sold at a box office. The only official route is a <strong>free application at tickets.masters.com</strong>, open each year from <strong>June 1 to June 20</strong> for the following year's tournament. One application per household, applicants must be 21 or older, and you can apply for every day of the week but can win only one day. Winners are chosen by random selection, notified by the end of July, and pay by early August. The tickets themselves are mailed in mid-March.</p>
+<p>For 2027, that window has already closed: applications ran June 1 to 20, 2026, and every 2027 ticket has been allocated. The next chance is the 2028 lottery, which opens June 1, 2027. Anyone offering you a different official route into the 2027 Masters is not offering you an official route.</p>
+<p>Face value is famously low. The official 2027 prices are <strong>$125</strong> for the Monday and Tuesday practice rounds, <strong>$150</strong> for Wednesday, practice round and Par 3 Contest day, and <strong>$160</strong> for each tournament day, Thursday through Sunday. The four-day series badge is not sold to the public at all: it belongs to a patron list that has been closed since 1978.</p>
+<p>The resale market is where the plain warning belongs. Augusta National <strong>prohibits the resale of its tickets</strong>, full stop. A resold ticket can be canceled, and the original holder can lose their tickets permanently; the club canceled many resold badges in 2025 and 2026. None of that stops the listings: for the 2026 Masters, resale platforms were asking from about $2,000 for a Monday practice round ticket to more than $17,000 for a Thursday badge, figures reported by GOLF.com. Paying five figures for a ticket the club can void at the gate is a risk to price in before anything else.</p>
+<p>If you do get in: no phones on the grounds on any day, cameras are allowed only on the practice days, and one armless folding chair per person is still the Augusta way of holding a spot.</p>
+
+<h2 id="course">The course: Augusta National</h2>
+<p>Augusta National plays to a <strong>par of 72</strong> and measured <strong>7,565 yards</strong> at the 2026 Masters, out in 36 and back in 36. Every hole carries a plant name, from Tea Olive at the first to Carolina Cherry at the ninth and Holly at the last.</p>
+<p>The tournament turns on <strong>Amen Corner</strong>. The 11th, White Dogwood, is a 520-yard par 4 with a pond guarding the left side of the green. The 12th, Golden Bell, is a 155-yard par 3 over Rae's Creek to one of the shallowest greens in golf, where the wind swirls and Sunday leads have gone to die for 90 years. The 13th, Azalea, is a 545-yard par 5 that bends left around the creek and dares the field to go for the green in two. Behind them wait the par-5 15th, Firethorn at 550 yards, the par-3 16th, Redbud at 170, and the uphill 18th through its chute of trees.</p>
+<p>Augusta rewards the same things every year: position off the tee to attack the correct sections of heavily sloped greens, and full value from the par 5s. It is also the most familiar test in golf, the same course every April, which is why course history here counts for more than at any other major.</p>
+
+<h2 id="tiger">The Tiger question</h2>
+<p><strong>Tiger Woods</strong> is a five-time Masters champion holding a lifetime invitation, so the question is never whether he is allowed in. It is whether his body lets him play. He has not played the Masters since 2024, when he made the cut for a record 24th consecutive time.</p>
+<p>He missed 2025 after surgery on a ruptured Achilles tendon. He was on track to play in 2026, until a car crash in March and an arrest on suspicion of driving under the influence ended that plan, and he stepped away from the game to seek treatment and focus on his health. Behind all of it sits a seventh back surgery, a disc replacement in October 2025.</p>
+<p>The reason the question is live again is December. Woods returned to competition at the Hero World Challenge and finished all 72 holes, his first completed 72-hole tournament in more than two years. At his press conference there on December 1, he said he wants to play on both the PGA Tour and PGA Tour Champions in 2027, noted that he is exempt into three of the four majors, and talked about building a fuller schedule than he has managed since 2020. Every published prediction of his 2027 schedule since then has the Masters on it.</p>
+<p>The honest answer is that nobody knows, and on the public evidence that includes Woods. Augusta is four months of health holding together, and his last two Masters plans both ended before he reached the first tee. But if he is fit, a five-time champion who knows this course better than anyone alive does not skip it. Expect the answer in the spring, not before.</p>
+<blockquote class="pullquote">If he is healthy, he plays. Healthy is the entire question.</blockquote>
+
+<h2 id="watch">How to watch</h2>
+<p>Augusta National has not announced the 2027 broadcast windows yet. The table below is the <strong>2026 pattern</strong>, and the Masters has kept this structure for years: ESPN early in the week, CBS on the weekend, and streaming windows in front of both. Expect 2027 to look the same, with the exact windows confirmed closer to April.</p>
+<div class="tablewrap"><table>
+<tr><th>Day</th><th>Coverage (ET)</th><th>Where</th></tr>
+<tr><td>Wed, April 7</td><td>Par 3 Contest, 2 to 4 p.m.</td><td>ESPN; streaming from noon on the ESPN app and Masters.com</td></tr>
+<tr><td>Thu, April 8</td><td>Round 1, 1 to 3 p.m., then 3 to 7:30 p.m.</td><td>Prime Video, then ESPN</td></tr>
+<tr><td>Fri, April 9</td><td>Round 2, 1 to 3 p.m., then 3 to 7:30 p.m.</td><td>Prime Video, then ESPN</td></tr>
+<tr><td>Sat, April 10</td><td>Round 3, 12 to 2 p.m., then 2 to 7 p.m.</td><td>Paramount+, then CBS</td></tr>
+<tr><td>Sun, April 11</td><td>Round 4, 12 to 2 p.m., then 2 to 7 p.m.</td><td>Paramount+, then CBS</td></tr>
+</table></div>
+<p>The best seat is free. <strong>Masters.com and the Masters app</strong> stream the tournament all week at no cost: featured groups, Amen Corner, holes 4, 5 and 6, holes 15 and 16, and the full broadcast feed, plus Every Shot, Every Hole coverage and the My Group feature, which builds a feed around the players you choose. The honorary starters ceremony streams there on Thursday morning as well.</p>
+
+<h2 id="history">Past champions</h2>
+<div class="tablewrap"><table>
+<tr><th>Year</th><th>Champion</th><th>Winning score</th></tr>
+<tr><td>2026</td><td>Rory McIlroy</td><td>276, 12 under</td></tr>
+<tr><td>2025</td><td>Rory McIlroy</td><td>277, 11 under, won a playoff</td></tr>
+<tr><td>2024</td><td>Scottie Scheffler</td><td>277, 11 under</td></tr>
+<tr><td>2023</td><td>Jon Rahm</td><td>276, 12 under</td></tr>
+<tr><td>2022</td><td>Scottie Scheffler</td><td>278, 10 under</td></tr>
+<tr><td>2021</td><td>Hideki Matsuyama</td><td>278, 10 under</td></tr>
+<tr><td>2020</td><td>Dustin Johnson</td><td>268, 20 under</td></tr>
+<tr><td>2019</td><td>Tiger Woods</td><td>275, 13 under</td></tr>
+<tr><td>2018</td><td>Patrick Reed</td><td>273, 15 under</td></tr>
+<tr><td>2017</td><td>Sergio García</td><td>279, 9 under, won a playoff</td></tr>
+</table></div>
+<p>The record book in one breath: Jack Nicklaus won six green jackets, Tiger Woods five and Arnold Palmer four. McIlroy's defense in 2027 is a shot at a mark none of them reached: three in a row.</p>
+
+<h2 id="betting">The betting note, honestly</h2>
+<p>There is no Masters odds board to print in December for a tournament played in April, and we are not going to dress up a guess as one. The field is not final, nobody in it has played a competitive round in 2027 yet, and a number attached to a name this far out is decoration, not analysis.</p>
+<p>What we can tell you is what Masters week looks like here. Our model scores Augusta National the way it scores every event it covers: the full field ranked on course fit and current form, the picks card, the finish markets and the fades, published before the first round. Masters week is the model's biggest week of the year, because Augusta sets the same test every April and the course history data runs deeper there than anywhere else in golf. This page will be updated as the field settles, the tee times land and the model read firms up.</p>
+<p>StrokesEdge membership covers every week the model scores, the Masters included, with the full workbook, picks card and model rankings emailed before the first round of every event. Membership is free until February 1, 2027 under the current trial: <a href="https://strokesedge.com/membership">https://strokesedge.com/membership</a></p>
+<p>Not financial advice. Gamble responsibly.</p>
+
+<div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
+<p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. The Masters model rankings and picks card publish here in Masters week, and the full model cards run with membership from The American Express in January.</p>
+<a class="btn" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a></div>
+<div class="cta-box"><h2>Get the full model <span style="color:var(--g)">every week.</span></h2>
+<p>The weekly workbook, the full picks card and the model rankings, emailed before the first round.</p>
+<a class="btn" href="membership">See membership</a>
+<a class="btn ghost" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free</a></div>
+<h2>Keep reading</h2>
+<div class="related">
+<a href="the-approach-shot-tgl-season-3-2027">TGL Season 3, explained<small>The indoor league runs December 27 to March 23: seven teams, the full 14-match schedule, the Hammer explained, past champions, and whether Tiger Woods plays on opening night.</small></a>
+<a href="the-approach-shot-the-american-express-2027">The American Express 2027, explained<small>The season opens in the desert: Scheffler defends, Morikawa debuts, three courses in La Quinta, a pro-am inside the tournament and a 54-hole cut. The field, the format and how to watch.</small></a>
+<a href="the-approach-shot">The Approach Shot<small>All articles in the section.</small></a>
+</div>
+<p style="margin-top:2rem;font-size:13px;color:var(--txt3)">Not financial advice. Gamble responsibly.</p>
+<h2 id="comments">Comments</h2>
+<p>Questions, disagreements and model talk are welcome. Comments are moderated, so keep it civil and leave the spam at home.</p>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () { this.page.url = "https://strokesedge.com/the-approach-shot-the-masters-2027"; this.page.identifier = "the-approach-shot-the-masters-2027"; };
+(function() { var d = document, s = d.createElement('script'); s.src = 'https://strokesedge.disqus.com/embed.js'; s.setAttribute('data-timestamp', +new Date()); (d.head || d.body).appendChild(s); })();
+</script>
+<noscript>Comments are powered by Disqus and need JavaScript switched on.</noscript>
+</main>
+
+<div class="foot-wrap">
+  <div class="foot-cols">
+    <div><div class="foot-logo">Strokes<span>Edge</span></div><p class="foot-blurb">Quantitative PGA Tour betting analysis. A strokes gained model, course guides and a public bet tracker.</p></div>
+    <div><h3>Site</h3><a href="analysis">Analysis</a><a href="picks">Pick Tracker</a><a href="proof">Proof</a><a href="players">Players</a><a href="courses">Courses</a><a href="methodology">Methodology</a><a href="the-approach-shot">The Approach Shot</a></div>
+    <div><h3>Guides</h3><a href="pga-tour-betting-guide">PGA Tour Betting Guide</a><a href="strokes-gained-explained">Strokes Gained Explained</a><a href="how-to-bet-on-golf">How to Bet on Golf</a><a href="weekly-picks">Weekly Picks</a><a href="golf-odds-calculator">Odds Calculator</a><a href="each-way-calculator">Each-Way Calculator</a><a href="about">About</a><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    <div><h3>Follow</h3><a href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Substack</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X / Twitter</a><a href="membership">Membership</a></div>
+  </div>
+  <p class="foot-rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+</div>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}
+</script>
+
+<script src="se-signup.js?v=20261211" defer></script>
+</body>
+</html>
