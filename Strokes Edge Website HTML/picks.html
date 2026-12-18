@@ -719,7 +719,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 
   /* ==== WEEKLY CONFIG: the weekly site update changes this one block (event name),
      together with the MODEL card map below and the Worker tournament swap. ==== */
-  var WEEK = { event: "Grant Thornton Invitational 2026", rounds: 3 };
+  var WEEK = { event: "PNC Championship 2026", rounds: 2 };
 
   /* ==== pure helpers (also exercised by the offline logic test) ==== */
   var PICKS_KEY='se_my_picks:'+WEEK.event;
@@ -740,16 +740,11 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   }
   /* ==== end pure helpers ==== */
 
-  /* Model card, from the Grant Thornton team model (Picks Card sheet).
-     Keys are team names; the feed's "Korda / Brennan" order is matched by surname.
-     odds = FanDuel win price published Dec 8. min = shortest price worth betting.
-     tier: best | top3 | fade */
-  var MODEL = {
-    "Brennan / Korda":     {tier:"best", odds:"+450",  prob:25.5},
-    "Kim / Ryu":           {tier:"top3", odds:"+650",  prob:14.0, min:"+245"},
-    "Bridgeman / Henseleit": {tier:"top3", odds:"+1100", prob:7.1, min:"+450"},
-    "Conners / Henderson": {tier:"fade", odds:"+1400", prob:4.7}
-  };
+  /* Model card: none this week. The PNC Championship is an exhibition the
+     model does not score and StrokesEdge has no picks in it, so the live
+     chart carries no model overlay. The map returns with the next scored
+     event (The American Express, January 2027). */
+  var MODEL = {};
 
   function line(l){var r=[],c='',q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(ch==='"'){q=!q}else if(ch===','&&!q){r.push(c);c=''}else{c+=ch}}r.push(c);return r}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -1100,7 +1095,7 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
   function renderChart(){
     if(!feed)return;
     if(!hasField()){
-      mainEl().innerHTML='<p class="live-note">Next up: the Grant Thornton Invitational, December 11 to 13. Live team standings appear here once Friday&rsquo;s first round starts.</p>';
+      mainEl().innerHTML='<p class="live-note">Next up: the PNC Championship, December 19 to 20. Live team standings appear here once Saturday&rsquo;s first round starts.</p>';
       return;
     }
     var rows=tournRows();
