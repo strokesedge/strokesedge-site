@@ -358,13 +358,13 @@ h1 em{font:italic 400 1.04em/.9 var(--f-serif);letter-spacing:-.02em;color:var(-
    min-width:861px above), cutting off the eyebrow and the last H1 line and
    washing out the intro paragraph. The full-width 1:1 .stage square also
    left a tall empty band between the CTA buttons and the photo below.
-   Shrink and fade the disc, lift the copy above it, and cap the stage. */
+   Remove the disc and the WebGL stage on phones, and lift the copy above any remaining decoration. */
 @media(max-width:640px){
   .hero{padding-block:36px 14px}
-  .hero::before{width:80vw;height:80vw;right:-38%;top:-6%;opacity:.45}
+  .hero::before{display:none}
   .hero-grid{z-index:2}
   .copy{position:relative;z-index:3}
-  .stage{max-width:230px;z-index:1}
+  .stage{display:none}
   .src{margin-top:20px}
 }
 
