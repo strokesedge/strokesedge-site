@@ -444,6 +444,12 @@ footer a:hover{color:var(--g)}
 .tool-line{flex:1;min-width:220px;font-size:14px;color:var(--txt2);font-weight:300;line-height:1.55}
 .tool-go{font-family:'DM Mono',monospace;font-size:11px;color:var(--g);letter-spacing:.06em;white-space:nowrap}
 @media(max-width:640px){.tool-item{padding:.95rem 1rem}.tool-name{font-size:17px}}
+/* Top bar offset fix (Dec 28, 2026): the nav is position:fixed, and the
+   .top-bar pill row is the first element inside .wrap, before the .hero
+   section whose 7rem top padding is what normally clears the header. At
+   phone width the pill row therefore started at the top of the page half
+   hidden behind the fixed header. Push it clear of the header on phones. */
+@media(max-width:860px){.top-bar{margin-top:84px}}
 </style>
 <div class="top-bar">
   <div class="top-bar-label">Tools &middot; Free &middot; No account</div>
