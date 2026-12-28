@@ -272,6 +272,16 @@ th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-trans
 td{color:var(--txt2)}
 td:first-child{color:var(--txt)}
 .tablewrap{overflow-x:auto}
+/* Recent weeks table fix (Dec 28, 2026): this is the only table on the page
+   outside #pt-live, so it never got the Dec 4 mobile scroll treatment or a
+   min-width like #pt-table and .pt-picks. Its six columns cannot fit 390px,
+   so at phone width the Returned and Net columns ran off the right edge.
+   Give it a min-width so the wrapper scrolls it sideways instead, momentum
+   touch scrolling, tighter cells on phones, and an inset fade on the right
+   edge as the scroll cue. */
+.recentwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.recentwrap table{min-width:580px}
+@media(max-width:640px){.recentwrap{box-shadow:inset -18px 0 18px -18px rgba(0,230,118,.5)}.recentwrap table{font-size:13.5px}.recentwrap th,.recentwrap td{padding:.55rem .55rem}}
 .faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
 .faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
 .faq-item summary::-webkit-details-marker{display:none}
@@ -464,7 +474,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <p>Read it straight: after 452 settled bets, the record sits $87.10 down. Most golf betting records online show you the wins and hide the rest. This one shows everything, because a model you cannot check is just an opinion with a chart. Every row behind these numbers is on the <a href="picks">pick tracker</a>.</p>
 
 <h2>Recent weeks</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap recentwrap"><table>
 <thead><tr><th>Tournament</th><th>Bets</th><th>Won</th><th>Staked</th><th>Returned</th><th>Net</th></tr></thead>
 <tbody>
 <tr><td>Grant Thornton Invitational 2026</td><td>2</td><td>1</td><td>$51.98</td><td>$55.20</td><td>+$3.22</td></tr>
