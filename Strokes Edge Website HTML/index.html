@@ -313,7 +313,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{position:relative;overflow:hidden;padding-block:44px 28px}
 .hero::before{content:"";position:absolute;width:140vw;height:140vw;max-width:1500px;max-height:1500px;right:-45%;top:-8%;background:radial-gradient(closest-side,rgba(0,230,118,.22),rgba(0,230,118,.07) 45%,transparent 72%);pointer-events:none}
 .hero-grid{position:relative;display:grid;gap:20px}
-.kick{display:block;font:400 13px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+.kick{display:block;font:400 13px/1.4 var(--f-mono)!important;letter-spacing:.16em!important;font-style:normal!important;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
 h1{margin:0;font:800 clamp(46px,12.5vw,100px)/.9 var(--f-display);font-stretch:112%;letter-spacing:-.045em;text-wrap:balance}
 h1 em{font:italic 400 1.04em/.9 var(--f-serif);letter-spacing:-.02em;color:var(--mint);display:inline-block;animation:wipe 1.1s .35s cubic-bezier(.2,.7,.1,1) both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -566,7 +566,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
-<link rel="stylesheet" href="se-theme.css?v=20261228">
+<link rel="stylesheet" href="se-theme.css?v=20261228b">
 <style id="se-nav-layout">nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,.95);backdrop-filter:blur(16px)}.nav-links{display:flex;align-items:center;gap:1.5rem}.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}.nav-link.active{color:var(--txt)}.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;color:var(--txt);text-decoration:none}.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;z-index:201}.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px}.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}.mobile-menu.open{display:flex}.mobile-menu a{color:var(--txt2);text-decoration:none;padding:.45rem 0;font-size:15px}.mobile-menu a.active{color:var(--txt)}@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}.hero h1 strong{color:var(--mint)}</style>
 </head>
 <body>
@@ -627,7 +627,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="copy">
-      <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <strong>not the name.</strong></h1>
+      <h1><span class="kick">PGA Tour betting picks</span>Bet the course, <em>not the name.</em></h1>
       <p class="sub">Free weekly PGA Tour betting picks and odds analysis from a <strong>strokes gained model rebuilt for every course.</strong> Every bet we make goes on a public tracker.</p>
       <div class="ctas">
         <a class="btn fill" href="/account">Create free account <span class="a">→</span></a>
@@ -888,7 +888,7 @@ footer{margin-top:96px;border-top:1px solid var(--line2);padding-block:40px 56px
   load();setInterval(load,60000);
 })();
 </script>
-<script src="se-signup.js?v=20261228-2" defer></script>
+<script src="se-signup.js?v=20261228b-2" defer></script>
 <script>
 /* Account link state: reads "Sign in", becomes "Account" with a live session. */
 (function(){var ls=document.querySelectorAll('[data-se-signin]');if(!ls.length)return;
