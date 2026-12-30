@@ -433,17 +433,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h3>Membership<span>$19.99/mo</span></h3>
     <p class="plan-frame">The regular-season choice: every main event, every week you are a member.</p>
     <p>Start free: $0 until February 1, 2027, then $19.99 a month. Put a card on file and full access starts right away: everything in the free account, plus the full weekly model in the member portal, the workbook by email and the paid Substack articles included.</p>
-    <a class="btn" href="/account">Start free: $0 until Feb 1 &rarr;</a>
+    <a class="btn" href="/account" data-ga-cta="trial">Start free: $0 until Feb 1 &rarr;</a>
     <p style="font-size:14.5px;color:var(--txt2)">Starts with a free account: a few seconds, no card. The trial starts from there.</p>
     <p style="font-size:14.5px;color:var(--txt2)">Best value: one payment of $150 covers the full year.</p>
-    <a class="btn ghost" id="annual" href="https://buy.stripe.com/28E5kC5No8hn9va1R64Rq01" target="_blank" rel="noopener">Join for $150 a year &rarr;</a>
+    <a class="btn ghost" id="annual" href="https://buy.stripe.com/28E5kC5No8hn9va1R64Rq01" target="_blank" rel="noopener" data-ga-cta="yearly">Join for $150 a year &rarr;</a>
   </div>
   <div class="plan">
     <small>Level 3</small>
     <h3>Weekly Pass<span>$10</span></h3>
     <p class="plan-frame">For a single tournament weekend: one event, the full model, nothing after.</p>
     <p>One tournament week: that week&rsquo;s model in the portal and that week&rsquo;s workbook. One-time purchase, nothing recurring.</p>
-    <a class="btn" href="https://buy.stripe.com/eVqfZg5No9lr5eU1R64Rq02" target="_blank" rel="noopener">Get the Weekly Pass for $10 &rarr;</a>
+    <a class="btn" href="https://buy.stripe.com/eVqfZg5No9lr5eU1R64Rq02" target="_blank" rel="noopener" data-ga-cta="weekly">Get the Weekly Pass for $10 &rarr;</a>
   </div>
 </div>
 <h2>The three levels</h2>
@@ -616,5 +616,18 @@ document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.c
 </script>
 
 <script src="se-signup.js?v=20261228b" defer></script>
+<script>
+/* GA4 membership CTA clicks (Dec 30, 2026): one delegated listener for
+   the purchase CTAs tagged with data-ga-cta (trial / yearly / weekly).
+   The gtag tag (G-D398EHRP6Y) is loaded in this page's head.
+   transport_type beacon so the event survives the navigation away to
+   Stripe or the account page; guarded so a blocked tag never breaks
+   a purchase click. */
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-ga-cta]'):null;
+  if(!t)return;
+  try{ if(typeof gtag==='function') gtag('event','membership_cta_click',{cta:t.getAttribute('data-ga-cta'),transport_type:'beacon'}); }catch(err){}
+});
+</script>
 </body>
 </html>
