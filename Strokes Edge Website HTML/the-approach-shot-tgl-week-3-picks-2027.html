@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGL Picks: Atlanta Drive vs The Bay Prediction, Jan 5</title>
+<meta name="description" content="TGL picks for January 5: Atlanta Drive vs The Bay at the SoFi Center. The January 3 pick is still pending, no US line is posted, and the pick is Atlanta.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027">
+<meta property="og:title" content="TGL Picks: Atlanta Drive vs The Bay Prediction, Jan 5">
+<meta property="og:description" content="TGL picks for January 5: Atlanta Drive vs The Bay at the SoFi Center. The January 3 pick is still pending, no US line is posted, and the pick is Atlanta.">
+<meta property="og:image" content="https://strokesedge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StrokesEdge">
+<meta name="twitter:title" content="TGL Picks: Atlanta Drive vs The Bay Prediction, Jan 5">
+<meta name="twitter:description" content="TGL picks for January 5: Atlanta Drive vs The Bay at the SoFi Center. The January 3 pick is still pending, no US line is posted, and the pick is Atlanta.">
+<meta name="twitter:image" content="https://strokesedge.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StrokesEdge">
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+  var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+  if (path !== '/' && path !== '/picks' && path !== '/membership') return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || !!window.navigator.standalone;
+  var ua = window.navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+  function store(key) {
+    return {
+      get: function () { try { return !!localStorage.getItem(key); } catch (e) { return false; } },
+      set: function () { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    };
+  }
+  function makeBar(id, html, onClose) {
+    if (document.getElementById(id)) return null;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:12px;padding:12px 44px 12px 14px;font:14px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)');
+    d.innerHTML = html + '<button type="button" class="se-bar-close" aria-label="Close" style="position:absolute;top:4px;right:8px;background:none;border:0;color:#e8ede8;font-size:22px;line-height:1;cursor:pointer;padding:6px">&times;</button>';
+    d.querySelector('.se-bar-close').addEventListener('click', function () { if (onClose) onClose(); d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+
+  /* ---- Install prompt (hidden when already installed / standalone) ---- */
+  var installStore = store('se-pwa-dismissed');
+  var deferredPrompt = null;
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3.5"/><path d="M7 8L12 3l5 5"/><path d="M5 11.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-7.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00E676" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  var MENU_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="#00E676" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>';
+  function showInstallGuide() {
+    if (document.getElementById('se-install-guide')) return;
+    var step = 'display:flex;gap:12px;align-items:flex-start;margin:14px 0;text-align:left';
+    var icon = 'flex:0 0 auto;width:40px;height:40px;border:1px solid #6ab83a;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0a1a11';
+    var row = 'display:flex;align-items:center;gap:10px;background:#123524;border:1px solid #6ab83a;border-radius:10px;padding:10px 12px;margin:8px 0 2px;font-weight:600';
+    var steps;
+    if (isIOS) {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + SHARE_SVG + '</div><div><strong>1. Tap the Share icon</strong><br>It is in Safari\'s toolbar, at the bottom of the screen.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Tap Add to Home Screen</strong><br>Scroll down the menu and tap this row:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen</span></div>';
+    } else {
+      steps =
+        '<div style="' + step + '"><div style="' + icon + '">' + MENU_SVG + '</div><div><strong>1. Open your browser menu</strong><br>Tap the menu icon in your browser\'s toolbar.</div></div>' +
+        '<div style="' + step + '"><div style="' + icon + '">' + PLUS_SVG + '</div><div><strong>2. Add to Home Screen</strong><br>Choose the option that looks like this:</div></div>' +
+        '<div style="' + row + '">' + PLUS_SVG + '<span>Add to Home Screen / Install</span></div>';
+    }
+    var wrap = document.createElement('div');
+    wrap.id = 'se-install-guide';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:10001;background:rgba(4,12,8,.74);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.5 system-ui,-apple-system,sans-serif');
+    wrap.innerHTML = '<div style="position:relative;background:#0d2318;color:#e8ede8;border:1px solid #6ab83a;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5)">' +
+      '<button type="button" class="se-guide-x" aria-label="Close" style="position:absolute;top:6px;right:10px;background:none;border:0;color:#e8ede8;font-size:24px;line-height:1;cursor:pointer;padding:6px">&times;</button>' +
+      '<strong style="color:#00E676;font-size:17px">Add StrokesEdge to your home screen</strong>' +
+      steps +
+      '<div style="margin:14px 0 12px;color:#b9c8bc">Takes about 10 seconds.</div>' +
+      '<button type="button" class="se-guide-ok" style="background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%">Got it</button>' +
+      '</div>';
+    function closeGuide() { wrap.remove(); }
+    wrap.querySelector('.se-guide-x').addEventListener('click', closeGuide);
+    wrap.querySelector('.se-guide-ok').addEventListener('click', closeGuide);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeGuide(); });
+    document.body.appendChild(wrap);
+  }
+  function showInstallBar() {
+    var d = makeBar('se-install-banner', '<strong style="color:#00E676">Get the StrokesEdge app</strong><br>Install StrokesEdge like an app. No app store. <button type="button" class="se-install-go" style="margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer">Add to Home Screen</button>', function () { installStore.set(); });
+    if (!d) return null;
+    d.querySelector('.se-install-go').addEventListener('click', function () {
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        p.prompt();
+        p.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            installStore.set();
+            var b = document.getElementById('se-install-banner');
+            if (b) b.remove();
+          }
+        }).catch(function () {});
+      } else {
+        showInstallGuide();
+      }
+    });
+    return d;
+  }
+  if (!standalone && !installStore.get()) {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installStore.get()) return;
+      var ab = document.getElementById('se-alerts-bar');
+      if (ab && !document.getElementById('se-install-banner')) { ab.remove(); showInstallBar(); }
+    });
+    window.addEventListener('appinstalled', function () {
+      installStore.set();
+      var b = document.getElementById('se-install-banner');
+      if (b) b.remove();
+    });
+    window.addEventListener('load', function () { showInstallBar(); });
+  }
+
+  /* ---- Push alerts ---- */
+  var VAPID_PUBLIC_KEY = 'BMhOftypPpyaAm-BITsMoAe_f6AiPi3dw0nFGFb7uUemxO9fibF1eRYXnr90cz0C_8AYWu_sWNjA7hHBhxnfVec';
+  var alertsStore = store('se-alerts-dismissed');
+  var BTN_STYLE = 'margin-left:8px;background:#00E676;color:#0d2318;border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer';
+
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var rawData = window.atob(base64);
+    var outputArray = new Uint8Array(rawData.length);
+    for (var i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+    return outputArray;
+  }
+  function showAlertsBar(html, wire) {
+    var d = makeBar('se-alerts-bar', html, function () { alertsStore.set(); });
+    if (d && wire) wire(d);
+    return d;
+  }
+  function alertsMessage(html) {
+    var old = document.getElementById('se-alerts-bar');
+    if (old) old.remove();
+    showAlertsBar(html);
+  }
+  function postSubscription(sub) {
+    return fetch('/push/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('subscribe POST failed: ' + res.status);
+    });
+  }
+  function subscribe(reg) {
+    return reg.pushManager.getSubscription().then(function (existing) {
+      if (existing) return existing;
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }).then(function (sub) {
+      return postSubscription(sub).then(function () { return sub; });
+    });
+  }
+  function initAlerts() {
+    if (alertsStore.get()) return;
+    if (document.getElementById('se-install-banner')) return; /* one bar at a time */
+    if (isIOS && !standalone) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>On iPhone, alerts work from the installed app. Add StrokesEdge to your home screen first, then open it from there and turn on alerts.');
+      return;
+    }
+    var supported = ('Notification' in window) && ('PushManager' in window) && ('serviceWorker' in navigator);
+    if (!supported) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Push alerts are not supported in this browser.');
+      return;
+    }
+    if (window.Notification.permission === 'denied') {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts are blocked in your browser settings. Allow notifications for strokesedge.com to turn them on.');
+      return;
+    }
+    function showTurnOnBar(reg) {
+      showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Get the weekly model card and Sunday contention alerts. <button type="button" class="se-alerts-go" style="' + BTN_STYLE + '">Turn on alerts</button>', function (bar) {
+        bar.querySelector('.se-alerts-go').addEventListener('click', function () {
+          subscribe(reg).then(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          }).catch(function () {
+            alertsMessage('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Could not turn on alerts, try again later.');
+          });
+        });
+      });
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) {
+          postSubscription(existing).catch(function () {});
+          showAlertsBar('<strong style="color:#00E676">StrokesEdge alerts</strong><br>Alerts on. You will get the weekly model card and Sunday contention alerts.');
+          return;
+        }
+        showTurnOnBar(reg);
+      }).catch(function () { showTurnOnBar(reg); });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(initAlerts, 800); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "TGL Picks: Atlanta Drive vs The Bay Prediction, Jan 5", "description": "TGL picks for January 5: Atlanta Drive vs The Bay at the SoFi Center. The January 3 pick is still pending, no US line is posted, and the pick is Atlanta.", "url": "https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027", "mainEntityOfPage": "https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "image": "https://strokesedge.com/og-image.png", "author": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/"}, "publisher": {"@type": "Organization", "name": "StrokesEdge", "url": "https://strokesedge.com/", "logo": {"@type": "ImageObject", "url": "https://strokesedge.com/favicon-512x512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://strokesedge.com/"}, {"@type": "ListItem", "position": 2, "name": "The Approach Shot", "item": "https://strokesedge.com/the-approach-shot"}, {"@type": "ListItem", "position": 3, "name": "TGL Picks: Atlanta Drive vs The Bay Prediction, Jan 5", "item": "https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027"}]}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#00e676;--g2:#00b85c;--g3:#0b3d24;--r:#e05252;--y:#ffb547;--g-glow:rgba(0,230,118,0.12);--bg:#050807;--bg2:#09110d;--bg3:#0d1a14;--sur:#0d1a14;--bdr:rgba(0,230,118,0.18);--bdr2:rgba(255,255,255,0.07);--txt:#e8efe9;--txt2:#8da398;--txt3:#6b8076}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--bdr2);background:rgba(8,11,7,0.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:22px;letter-spacing:0.08em;color:var(--txt);text-decoration:none}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-link{font-size:12px;color:var(--txt2);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--txt)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:12px;padding:8px 18px;border:1px solid var(--g);border-radius:2px;color:var(--g);text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.nav-cta:hover{background:var(--g-glow)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt2);border-radius:2px;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--g)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--g)}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(8,11,7,.98);border-bottom:1px solid var(--bdr2);z-index:99;flex-direction:column;padding:1rem 1.5rem 1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--bdr2)}
+.mobile-menu a.active{color:var(--g)}
+.mob-cta{border-bottom:none!important;margin-top:.5rem;padding:.85rem 1rem!important;border:1px solid var(--g)!important;border-radius:2px;color:var(--g)!important;text-align:center}
+@media(max-width:860px){.nav-link,.nav-cta{display:none}.hamburger{display:flex}}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:7.5rem 1.5rem 3rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:.03em;margin-bottom:1.25rem}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:var(--txt2);line-height:1.75;margin-bottom:2rem;max-width:680px}
+.meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2.5rem}
+.toc{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.25rem 1.5rem;margin-bottom:3rem}
+.toc b{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400}
+.toc ol{margin:.6rem 0 0 1.2rem;font-size:14px}
+.toc a{color:var(--txt2);text-decoration:none}
+.toc a:hover{color:var(--g)}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:clamp(28px,4vw,40px);letter-spacing:.04em;line-height:1.05;margin:3rem 0 1rem;color:var(--txt)}
+h3{font-size:17px;font-weight:400;color:var(--txt);margin:1.75rem 0 .5rem}
+p{font-size:17px;color:var(--txt2);margin-bottom:1.1rem}
+p strong,li strong{color:var(--txt);font-weight:400}
+ul,ol{margin:0 0 1.25rem 1.3rem;color:var(--txt2);font-size:16px}
+li{margin-bottom:.45rem}
+a{color:var(--g)}
+.callout{background:rgba(0,230,118,.05);border-left:2px solid var(--g);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 3px 3px 0}
+.callout p{margin:0;color:var(--txt)}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:15px}
+th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--bdr2)}
+th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:400}
+td{color:var(--txt2)}
+td:first-child{color:var(--txt)}
+.tablewrap{overflow-x:auto}
+.faq-item{border-bottom:1px solid var(--bdr2);padding:1.1rem 0}
+.faq-item summary{cursor:pointer;list-style:none;font-size:16px;font-weight:400;color:var(--txt);display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--g);font-family:'DM Mono',monospace}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item p{margin-top:.7rem;font-size:15px}
+.cta-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:2.5rem 2rem;text-align:center;margin:3.5rem 0 1rem}
+.cta-box h2{margin:0 0 .75rem}
+.cta-box p{max-width:480px;margin:0 auto 1.5rem}
+.btn{display:inline-block;padding:13px 30px;background:var(--g);color:#031008;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;border-radius:2px;margin:.25rem}
+.btn:hover{background:#33ff94}
+.btn.ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.related a{display:block;text-decoration:none;background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1.4rem 1.5rem;font-size:20px;color:var(--txt)}
+.tas-hero{width:100%;height:auto;border-radius:6px;margin:1.5rem 0 .5rem;border:1px solid var(--bdr2)}
+.related a:hover{border-color:var(--bdr)}
+.related small{display:block;font-size:12px;color:var(--txt2);margin-top:.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr2);border:1px solid var(--bdr2);border-radius:4px;overflow:hidden;margin:1.5rem 0 2rem}
+.stat-row div{background:var(--bg2);padding:1.25rem .75rem;text-align:center}
+.stat-row b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:34px;font-weight:400;letter-spacing:.03em;line-height:1;color:var(--g)}
+.stat-row b.neg{color:var(--r)}
+.stat-row span{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2)}
+.chart{background:var(--sur);border:1px solid var(--bdr2);border-radius:4px;padding:1rem;margin:1rem 0 2rem}
+.chart svg{width:100%;height:auto;display:block}
+.foot-wrap{position:relative;z-index:2;border-top:1px solid var(--bdr2);max-width:1200px;margin:2rem auto 0;padding:2.5rem 1.5rem 2rem}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-logo{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:94%;font-size:18px;letter-spacing:.08em;color:var(--txt2)}
+.foot-logo span{color:var(--g)}
+.foot-cols h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:400;margin:0 0 .9rem}
+.foot-cols a{display:block;font-size:13px;color:var(--txt2);text-decoration:none;padding:.2rem 0}
+.foot-cols a:hover{color:var(--txt)}
+.foot-blurb{font-size:13px;color:var(--txt2);line-height:1.7;max-width:320px;margin:.8rem 0 0}
+.foot-rg{border-top:1px solid var(--bdr2);padding-top:1.25rem;font-size:12px;color:var(--txt3);line-height:1.7;margin:0}
+.foot-rg strong{color:var(--txt2);font-weight:400}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:900px){.foot-cols{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.foot-cols{grid-template-columns:1fr}main{padding-top:6.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* long-form prose (Dec 8, 2026 readability pass) */
+main p{font-size:18px;line-height:1.78}
+main li{font-size:17px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D398EHRP6Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D398EHRP6Y');</script>
+<link rel="stylesheet" href="se-theme.css?v=20261228b">
+<style>
+.lede{font-size:20px}
+.lede::first-letter{font-family:'Archivo',sans-serif;font-weight:800;font-size:3.1em;float:left;line-height:.82;padding:.06em .12em 0 0;color:var(--g)}
+.tas-figure{margin:2.25rem 0}
+.tas-figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--bdr2)}
+.tas-figure figcaption{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--txt3);margin-top:.55rem;line-height:1.6}
+.pullquote{font-family:'Instrument Serif',serif;font-style:normal;font-size:clamp(24px,3.4vw,32px);line-height:1.35;color:var(--txt);border-left:2px solid var(--g);padding:.25rem 0 .25rem 1.5rem;margin:2.25rem 0}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Strokes<span>Edge</span></a>
+  <div class="nav-links">
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-haspopup="true">Picks <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="analysis">This Week's Analysis</a>
+        <a href="picks">Pick Tracker</a>
+        <a href="weekly-picks">Weekly Picks</a>
+      </div>
+    </div>
+    <a href="picks" class="nav-link">Live Tracker</a>
+    <a href="courses" class="nav-link">Courses</a>
+    <a href="players" class="nav-link">Players</a>
+    <a href="tools" class="nav-link">Tools</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true">Learn <span class="nav-caret">▾</span></button>
+      <div class="nav-menu">
+        <a href="the-approach-shot">The Approach Shot</a>
+        <a href="pga-tour-betting-guide">Betting Guides</a>
+        <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+        <a href="strokes-gained-explained">Strokes Gained Explained</a>
+        <a href="methodology">Methodology</a>
+        <a href="golf-odds-calculator">Odds Calculator</a>
+      </div>
+    </div>
+    <a href="membership" class="nav-link">Membership</a>
+    <a href="/account" class="nav-link" data-se-signin>Sign in</a>
+    <a href="/account" class="nav-cta" data-signup>Join free →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mob-head">Picks</span>
+  <a href="analysis">This Week's Analysis</a>
+  <a href="picks">Pick Tracker</a>
+  <a href="weekly-picks">Weekly Picks</a>
+  <a href="picks">Live Tracker</a>
+  <a href="courses">Courses</a>
+  <a href="players">Players</a>
+  <a href="tools">Tools</a>
+  <span class="mob-head">Learn</span>
+  <a href="the-approach-shot" class="active">The Approach Shot</a>
+  <a href="pga-tour-betting-guide">Betting Guides</a>
+  <a href="how-to-bet-on-golf">How to Bet on Golf</a>
+  <a href="strokes-gained-explained">Strokes Gained Explained</a>
+  <a href="methodology">Methodology</a>
+  <a href="golf-odds-calculator">Odds Calculator</a>
+  <a href="membership">Membership</a>
+  <a href="/account" data-se-signin>Sign in</a>
+  <a href="/account" class="mob-cta" data-signup>Join free →</a>
+</div>
+<main>
+<div class="eyebrow">The Approach Shot · Picks</div>
+<h1>TGL picks: Atlanta Drive vs The Bay, <span>week 3</span></h1>
+<p class="lede">One match this week, and it is a scheduling spot as much as a golf match. Atlanta Drive GC opens its season against The Bay Golf Club on Tuesday, January 5 at 9 p.m. ET on ESPN2, at the SoFi Center. Atlanta is fresh. The Bay plays its second match in about 56 hours. First, the pending settlement. Then the rosters and the one pick.</p>
+<div class="meta">December 30, 2026 · 6 min read</div>
+
+<h2 id="results">Still pending: the January 3 pick</h2>
+<p>The season record has not moved since opening night. Our two opening picks split: Boston Common at -130 missed in the 9-3 loss to Motor City, and Los Angeles at -155 cashed in the 7-5 win over Jupiter Links. Season record on TGL analyst picks: <strong>1-1</strong>, settled here in the pieces all season.</p>
+<p>One pick is still open. The <a href="the-approach-shot-tgl-week-2-picks-2027">Week 2 piece</a> took New York Golf Club at -115 (Bovada) over The Bay on Sunday, January 3. That match is played before this one, so it settles at the top of this piece before publication, once the result is known. If New York won, the record line below moves to 2-1. If The Bay won, it moves to 1-2. The Los Angeles SoFi Cup futures ticket at +500 also stays open.</p>
+
+<div class="stat-row">
+<div><b>1-1</b><span>Season record on TGL picks, with the January 3 pick pending</span></div>
+<div><b>+500</b><span>Our Los Angeles futures price</span></div>
+<div><b>+350</b><span>Los Angeles now, Bovada</span></div>
+<div><b>No line</b><span>Posted for January 5 as of December 30</span></div>
+</div>
+
+<h2 id="honest">The honest part: there is no model for this</h2>
+<p>StrokesEdge has no TGL model, and nothing in this piece comes out of one. The model on this site scores 72-hole stroke play against a field of 150. TGL is 15 holes of indoor match play on a 40-second clock. These are analyst picks, made on roster strength, format scoring and schedule, with the reasoning in plain words. That was the deal in the <a href="the-approach-shot-tgl-opening-night-picks-2027">opening-night piece</a> and the <a href="the-approach-shot-tgl-week-2-picks-2027">Week 2 piece</a>, and it is the deal every week.</p>
+
+<h2 id="match">The match: fresh legs against a 56-hour turnaround</h2>
+<p>Atlanta has not played yet this season. The Bay plays New York on Sunday afternoon, January 3, then comes back Tuesday night, roughly 56 hours later, for its second match. Three of five play each night, so The Bay can rotate, but rotation has a cost here: the three who sit on Sunday are the three with no live reps in the building this season, and the three who play Sunday carry the short week. Atlanta gets neither problem. It picks its best three, rested, with a full week to prepare for one opponent.</p>
+<p>There is history, and it cuts both ways. In Season 1, The Bay handed Atlanta its only loss of the season, 6-5 in the regular season. Atlanta answered where it counted, beating The Bay 9-3 in the semifinal on the way to the SoFi Cup. Atlanta's core from that title team is back: Justin Thomas, Patrick Cantlay and Billy Horschel all return, and Horschel ranked second in TGL with six singles points in the 2026 regular season. In Season 1, Atlanta led the league in singles points in both the regular season and the playoffs, and in points won with the Hammer. That is the profile this format rewards, and Atlanta still has it.</p>
+
+<h2 id="price">The price check: no US line posted yet</h2>
+<p>As of December 30, 2026, no US sportsbook has posted a match line for January 5 that we can quote:</p>
+<ul>
+<li>FanDuel lists TGL outrights only in its golf section. No Atlanta vs The Bay match line.</li>
+<li>DraftKings has no TGL match line for this match in its golf listings.</li>
+<li>Bovada's board, updated December 30, still lists only the January 3 match (New York -115, The Bay -115). No January 5 price yet.</li>
+<li>The Kalshi prediction market has this match even, 50% each, updated December 30 at 11:15 a.m. ET. Treat that as a lean, not a price: it is a prediction market, not a sportsbook line you can bet at a posted number.</li>
+</ul>
+<p>So this week's pick runs without a price, for the record. If a US book posts a line before Tuesday, we will add it here before publication and grade the pick against it.</p>
+
+<h2 id="rosters">The rosters, and the lineup caveat</h2>
+<p>Three of five play each night, and neither team has announced its three for January 5. The Bay's Sunday lineup against New York will be public before this match, and it matters: who plays Sunday tells us who is likely fresh, and who is likely sitting, on Tuesday. The pick below is made on the full rosters, without confirmed lineups. If the announced lineups change the read, we will say so in this piece.</p>
+<ul>
+<li><strong>Atlanta Drive GC:</strong> Justin Thomas, Patrick Cantlay, Billy Horschel, Chris Gotterup, Michael Brennan</li>
+<li><strong>The Bay Golf Club:</strong> Ludvig Åberg, Wyndham Clark, Min Woo Lee, Ryan Fox, Blades Brown</li>
+</ul>
+<p>The shapes are opposites. Atlanta is depth with no drop-off: any three of Thomas, Cantlay, Horschel and Gotterup give it three proven singles players, and Brennan, a PGA Tour winner as a rookie last fall, is the fifth man. The Bay is ceiling first: Åberg is the best player in this match, and he can only play two of the six singles holes. Behind him, Clark is a streak scorer, Lee is volatile, and Fox and Brown are new to this team this season.</p>
+
+<h2 id="pick">The pick: Atlanta Drive GC (for the record, no price posted)</h2>
+<p>TGL matches are decided in singles, holes 10 to 15, two holes per player, head to head. That is where this pick is built, same as last week, except the depth edge now sits with Atlanta instead of against The Bay. Atlanta can run out three singles players with no weak slot. The Bay's singles strength still leans on Åberg, and this week he is either playing his second match in 56 hours or watching his replacement play cold.</p>
+<p>The schedule does the rest. One team is making its season debut rested and prepared. The other is on a short turnaround in the middle of a three-match month. In a 15-hole match with a shot clock, that gap shows up late, in singles, which is exactly where Atlanta has been the league's best team across two seasons.</p>
+<p><strong>Pick: Atlanta Drive GC, for the record.</strong> No US sportsbook price was posted as of December 30, 2026, so there is no number attached. Atlanta wins its opener on singles depth and the rest edge. The result settles at the top of the next piece, along with the January 3 settlement if it is not already added above before publication.</p>
+<p style="font-size:13px;color:var(--txt3)">Not financial advice. Gamble responsibly.</p>
+
+<h2 id="changes">What would change the pick</h2>
+<p>Two lineup cards can narrow this fast. If The Bay sits Åberg and Clark on Sunday against New York, its best two arrive Tuesday rested and the turnaround argument loses most of its force. And if Atlanta rests Thomas or Cantlay in its opener, its singles depth is no longer clear of The Bay's. Both at once and this becomes a coin flip we would pass on. Short of that combination, the read holds: the rested, deeper singles team over the top-heavy team on a short week.</p>
+
+<h2 id="futures">SoFi Cup futures: the board is unchanged</h2>
+<p>Bovada's futures prices as of December 30, 2026, unchanged since the Week 2 piece. Los Angeles stays the favorite after its opening-night win.</p>
+<div class="tablewrap"><table>
+<tr><th>Team</th><th>Odds</th></tr>
+<tr><td>Los Angeles Golf Club</td><td>+350</td></tr>
+<tr><td>Motor City Golf Club</td><td>+450</td></tr>
+<tr><td>New York Golf Club</td><td>+450</td></tr>
+<tr><td>Atlanta Drive GC</td><td>+500</td></tr>
+<tr><td>The Bay Golf Club</td><td>+500</td></tr>
+<tr><td>Boston Common Golf</td><td>+700</td></tr>
+<tr><td>Jupiter Links GC</td><td>+900</td></tr>
+</table></div>
+<p>FanDuel prices the same market a touch differently: Los Angeles +350, Motor City +400, and Atlanta, New York and The Bay all at +460, with Boston Common at +610.</p>
+<p>Our position is already placed: Los Angeles at +500, now the +350 favorite at Bovada. Nothing to add at the shorter price. Tuesday's winner shortens toward the +450 group, and the loser drifts.</p>
+<figure style="border:1px solid var(--bdr);border-radius:12px;padding:18px 20px;margin:22px 0"><p style="margin:0 0 10px"><strong>SoFi Cup futures: what the prices imply</strong></p><svg viewBox="0 0 640 324" width="100%" role="img" aria-label="Bar chart of TGL SoFi Cup futures implied probabilities from Bovada prices verified December 30, 2026: Los Angeles 22.2 percent, Motor City and New York 18.2 percent, Atlanta and The Bay 16.7 percent, Boston 12.5 percent, Jupiter 10 percent." style="display:block"><text x="0" y="13" fill="#e8efe9" font-size="14">Los Angeles Golf Club (+350)</text><rect x="0" y="20" width="470" height="16" rx="3" fill="#00e676"/><text x="480" y="33" fill="#e8efe9" font-size="14" font-weight="bold">22.2%</text><text x="0" y="59" fill="#e8efe9" font-size="14">Motor City Golf Club (+450)</text><rect x="0" y="66" width="385" height="16" rx="3" fill="#5f7a6a"/><text x="395" y="79" fill="#e8efe9" font-size="14" font-weight="bold">18.2%</text><text x="0" y="105" fill="#e8efe9" font-size="14">New York Golf Club (+450)</text><rect x="0" y="112" width="385" height="16" rx="3" fill="#5f7a6a"/><text x="395" y="125" fill="#e8efe9" font-size="14" font-weight="bold">18.2%</text><text x="0" y="151" fill="#e8efe9" font-size="14">Atlanta Drive GC (+500)</text><rect x="0" y="158" width="354" height="16" rx="3" fill="#5f7a6a"/><text x="364" y="171" fill="#e8efe9" font-size="14" font-weight="bold">16.7%</text><text x="0" y="197" fill="#e8efe9" font-size="14">The Bay Golf Club (+500)</text><rect x="0" y="204" width="354" height="16" rx="3" fill="#5f7a6a"/><text x="364" y="217" fill="#e8efe9" font-size="14" font-weight="bold">16.7%</text><text x="0" y="243" fill="#e8efe9" font-size="14">Boston Common Golf (+700)</text><rect x="0" y="250" width="265" height="16" rx="3" fill="#5f7a6a"/><text x="275" y="263" fill="#e8efe9" font-size="14" font-weight="bold">12.5%</text><text x="0" y="289" fill="#e8efe9" font-size="14">Jupiter Links GC (+900)</text><rect x="0" y="296" width="212" height="16" rx="3" fill="#5f7a6a"/><text x="222" y="309" fill="#e8efe9" font-size="14" font-weight="bold">10.0%</text></svg><figcaption style="margin-top:12px;color:var(--txt2);font-size:15px;line-height:1.55">Bovada's SoFi Cup futures prices, verified December 30, 2026 and unchanged since December 28, converted to implied probability; they sum to about 115%, the book's margin included. Our Los Angeles ticket was placed at +500, before the move to +350.</figcaption></figure>
+
+<h2 id="season">How this runs all season</h2>
+<p>One short picks piece per match week, each settling the last piece at the top and carrying the running record in the open. TGL picks and results never go on the proof page. The full schedule, rosters and format rules are in our <a href="the-approach-shot-tgl-season-3-2027">Season 3 explainer</a>.</p>
+
+<h2 id="membership">Where the model does run</h2>
+<p>TGL is the warm-up act. The 2027 PGA Tour season opens at The American Express, January 21 to 24 in La Quinta, and that is where the StrokesEdge model takes over: full field rankings, the weekly workbook, the picks card and the member portal. Membership is on trial right now: card in, $0 until February 1, 2027, then $19.99 a month unless you cancel.</p>
+<p>Membership: <a href="https://strokesedge.com/membership">https://strokesedge.com/membership</a></p>
+
+<div class="cta-box"><h2>Get the free preview <span style="color:var(--g)">every week</span></h2>
+<p>Every tournament week starts with a free preview on Substack: the course breakdown, the field, and the key stats the model leans on. The full picks card is with membership, free until February 1, 2027 with a card on file.</p>
+<a class="btn" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a></div>
+<div class="cta-box"><h2>Get the full model <span style="color:var(--g)">every week.</span></h2>
+<p>The trial is live: card up front, $0 until February 1, 2027, then $19.99 a month unless cancelled.</p>
+<a class="btn" href="membership">See membership</a>
+<a class="btn ghost" href="https://strokesedge.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free</a></div>
+<h2>Keep reading</h2>
+<div class="related">
+<a href="the-approach-shot-tgl-week-2-picks-2027">TGL picks: The Bay vs New York, week 2<small>New York at -115 in a Bovada pick'em, the opening-night settlement, and the updated SoFi Cup futures board.</small></a>
+<a href="the-approach-shot-tgl-opening-night-picks-2027">TGL picks: opening night<small>The opener settled 1-1: Motor City stunned Boston, Los Angeles beat Jupiter again, and the futures best bet from December 21.</small></a>
+<a href="the-approach-shot">The Approach Shot<small>All articles in the section.</small></a>
+</div>
+<h2 id="comments">Comments</h2>
+<p>Questions and disagreements are welcome. Comments are moderated.</p>
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () { this.page.url = "https://strokesedge.com/the-approach-shot-tgl-week-3-picks-2027"; this.page.identifier = "the-approach-shot-tgl-week-3-picks-2027"; };
+(function() { var d = document, s = d.createElement('script'); s.src = 'https://strokesedge.disqus.com/embed.js'; s.setAttribute('data-timestamp', +new Date()); (d.head || d.body).appendChild(s); })();
+</script>
+<noscript>Comments are powered by Disqus and need JavaScript switched on.</noscript>
+
+</main>
+
+<div class="foot-wrap">
+  <div class="foot-cols">
+    <div><div class="foot-logo">Strokes<span>Edge</span></div><p class="foot-blurb">Quantitative PGA Tour betting analysis. A strokes gained model, course guides and a public bet tracker.</p></div>
+    <div><h3>Site</h3><a href="analysis">Analysis</a><a href="picks">Pick Tracker</a><a href="proof">Proof</a><a href="players">Players</a><a href="courses">Courses</a><a href="methodology">Methodology</a><a href="the-approach-shot">The Approach Shot</a></div>
+    <div><h3>Guides</h3><a href="pga-tour-betting-guide">PGA Tour Betting Guide</a><a href="strokes-gained-explained">Strokes Gained Explained</a><a href="how-to-bet-on-golf">How to Bet on Golf</a><a href="weekly-picks">Weekly Picks</a><a href="golf-odds-calculator">Odds Calculator</a><a href="each-way-calculator">Each-Way Calculator</a><a href="about">About</a><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    <div><h3>Follow</h3><a href="https://strokesedge.substack.com" target="_blank" rel="noopener" data-signup>Substack</a><a href="https://x.com/StrokesEdge" target="_blank" rel="noopener">X / Twitter</a><a href="membership">Membership</a></div>
+  </div>
+  <p class="foot-rg"><strong>21+ only. Not financial advice. Gamble responsibly.</strong> Sports betting involves risk and no pick is guaranteed. If gambling is a problem, call 1-800-GAMBLER (US) for free, confidential help.</p>
+</div>
+<script>
+var hbg=document.getElementById('hamburger'),mob=document.getElementById('mobile-menu');
+if(hbg&&mob){hbg.addEventListener('click',function(e){e.stopPropagation();hbg.classList.toggle('open');mob.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!hbg.contains(e.target)&&!mob.contains(e.target)){hbg.classList.remove('open');mob.classList.remove('open');}});}
+</script>
+
+<script src="se-signup.js?v=20261228b" defer></script>
+</body>
+</html>
